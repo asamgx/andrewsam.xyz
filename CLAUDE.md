@@ -29,7 +29,7 @@ Portfolio site, being rebuilt from scratch on `asamgx/rebuild`. The old site is 
 
 1. Done: tag `v1`, clear old code
 2. Done: Next.js, Tailwind, shadcn, MDX, themes and analytics
-3. Next: agree on the UI/UX and design direction with Andrew
+3. In progress: look and feel. Andrew picks from live demos at `/lab` (round 1: Prism, Board, Big type, Ask). Delete `app/lab` before launch
 4. Content (current role, work since Jan 2025, projects), then pages
 5. Launch checks and redirects for old URLs
 
