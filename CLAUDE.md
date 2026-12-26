@@ -1,25 +1,37 @@
 # CLAUDE.md
 
+@AGENTS.md
+
 Portfolio site, being rebuilt from scratch on `asamgx/rebuild`. The old site is at tag `v1` and stays live from `main` until this branch is merged.
 
 ## Decisions
 
 - Next.js (App Router, TypeScript), every page static, hosted on Vercel
-- Tailwind 4, only the shadcn components actually used
+- Tailwind 4, with shadcn (Base UI) as the main component library. Add components as needed: `npx shadcn@latest add <name>`
 - Typed data files for experience, projects and resume; MDX for case studies and future posts
 - Motion for animation, CSS where it is enough
 - Vercel Analytics
 - Contact is a `mailto:` link
 - No database, auth, Resend, Contentlayer, pliny or Three.js
 - One data source feeds the homepage, resume page and print-ready PDF
-- Blog stays hidden until there are 2-3 posts
-- Design direction: simple, futuristic, easy to navigate. Settle it after the content.
+- Blog posts are MDX with embedded React components; blog stays hidden until there are 2-3 posts
+- Resume stays: a page plus PDF download
+- Salary calculator is dropped
+- Audience: a personal site for Andrew and anyone curious, not a job or client pitch. Open source tools and side projects matter as much as work.
+- Dark by default, with a light mode
+- Design direction: simple, futuristic, easy to navigate. Details still open.
+
+## Commands
+
+`npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`
 
 ## Status
 
 1. Done: tag `v1`, clear old code
-2. Next: scaffold Next.js, Tailwind and MDX (large download, wait for Wi-Fi)
-3. Content, then pages, then design, then launch checks and redirects for old URLs
+2. Done: Next.js, Tailwind, shadcn, MDX, themes and analytics
+3. Next: agree on the UI/UX and design direction with Andrew
+4. Content (current role, work since Jan 2025, projects), then pages
+5. Launch checks and redirects for old URLs
 
 `notes/old-content/` is outdated raw material for the rewrite. Delete it before launch.
 
