@@ -1,0 +1,6 @@
+.lost { position: relative; min-height: 100dvh; overflow: hidden; padding: 100px 2.6vw; }
+.lost h1 { font-size: clamp(64px, 14vw, 230px); line-height: .88; margin-left: -.04em; max-width: 5em; }
+.lost p { font-size: clamp(22px, 2.2vw, 34px); font-weight: 600; letter-spacing: -.02em; color: #fff; margin-top: 28px; }
+.lost a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.lost img { position: absolute; right: 0; bottom: 0; width: auto; height: 54vh; image-rendering: pixelated; }
+@media (max-width: 760px) { .lost { padding-inline: 18px; } .lost img { height: auto; width: 88vw; } }

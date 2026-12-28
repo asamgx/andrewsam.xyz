@@ -1,5 +1,13 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
+import { slugs } from "./components/blog/slugs";
+import { projects } from "./content/projects";
+
+// Addresses that do not exist get a real 404, instead of a page that says so with a 200.
+const missing = (folder: string, ids: string[]) => ({
+  source: `/${folder}/:id(${ids.length ? `(?!(?:${ids.join("|")})$)` : ""}[^/]+)`,
+  destination: "/not-here",
+});
 
 const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "mdx"],
@@ -8,6 +16,26 @@ const nextConfig: NextConfig = {
   env: { BUILD_MONTH: new Date().toISOString().slice(0, 7) },
   cacheComponents: true,
   partialPrefetching: true,
+  // Addresses of the previous site.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/", permanent: true },
+      { source: "/bits", destination: "/", permanent: true },
+      { source: "/auth/:path*", destination: "/", permanent: true },
+      { source: "/x/:path*", destination: "/", permanent: true },
+      { source: "/projects", destination: "/#projects", permanent: false },
+      { source: "/tags/:path*", destination: "/blog", permanent: false },
+      { source: "/blog/page/:page", destination: "/blog", permanent: false },
+    ];
+  },
+  async rewrites() {
+    if (process.env.NODE_ENV !== "production") return [];
+    return {
+      beforeFiles: [missing("blog", slugs()), missing("projects", projects.filter((p) => p.page).map((p) => p.id))],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   turbopack: {
     rules: {
       "*.css": {

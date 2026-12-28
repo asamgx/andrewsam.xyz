@@ -1,4 +1,4 @@
-import type { StoryId } from "@/app/lab/unwrapped/data";
+import type { StoryId } from "@/components/unwrapped/data";
 import { activeDays, hours, months, streak, total, weekdays } from "./numbers";
 
 // Worked out from the numbers, so the text stays right when they are updated.
@@ -7,8 +7,8 @@ const best = hours.indexOf(Math.max(...hours));
 export const peak = `${best % 12 || 12} ${best < 12 ? "am" : "pm"}`;
 export const busiest = [...weekdays].sort((a, b) => b[1] - a[1])[0][0];
 
-// The stories in the show, in any number. Their order is fixed in app/lab/unwrapped/data.ts.
-// Also available: hello, streak, languages, voice, work, built, school, now. Try them at /lab/unwrapped/pick.
+// The stories in the show, in any number. Their order is fixed in app/unwrapped/data.ts.
+// Also available: hello, streak, languages, voice, work, built, school, now. Try them at /unwrapped/pick.
 export const show: StoryId[] = ["start", "year", "day", "hour", "stars", "top", "simroll", "snitchy", "wtfsiw", "tools", "you", "hi"];
 
 // What each story says.

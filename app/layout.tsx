@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { ThemeProvider } from "@/components/theme-provider";
+import { slugs } from "@/components/blog/slugs";
+import { Menu } from "@/components/site/menu/menu";
 import { me } from "@/content/me";
 import { theme } from "@/data/theme";
 import "./globals.css";
+import "./palettes.css";
+import "@/components/unwrapped/glow.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,6 +29,18 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before the page paints. Starts from data/theme.ts. A palette tried in the menu
+// lasts for that tab only, so editing the file always shows up. Light or dark is remembered.
+const start = `(() => {
+  const root = document.documentElement.dataset;
+  const device = matchMedia("(prefers-color-scheme: dark)");
+  const mode = () => { root.mode = localStorage.getItem("mode") || ${JSON.stringify(theme.mode === "system" ? null : theme.mode)} || (device.matches ? "dark" : "light"); };
+  root.palette = sessionStorage.getItem("palette") || ${JSON.stringify(theme.palette)};
+  root.look = ${JSON.stringify(theme.look)};
+  mode();
+  device.addEventListener("change", mode);
+})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -35,7 +50,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
+        <script dangerouslySetInnerHTML={{ __html: start }} />
+        {children}
+        <Menu blog={slugs().length > 0} />
         <Analytics />
       </body>
     </html>

@@ -2,7 +2,7 @@ import { me } from "@/content/me";
 import { projects } from "@/content/projects";
 import type { Project } from "@/content/types";
 
-export const pageOf = (id: string) => `/lab/project/${id}`;
+export const pageOf = (id: string) => `/projects/${id}`;
 
 /** Where a project's name leads: its own page, then its website, then its code. */
 export const linkOf = (p: Project) => (p.page ? pageOf(p.id) : (p.site ?? p.code ?? me.github));

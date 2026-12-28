@@ -28,7 +28,7 @@ export type Company = {
 export type School = Omit<Job, "team"> & { place: string; short: string };
 
 export type Project = {
-  /** Also the address of its page, like /snitchy. Small letters, no spaces. */
+  /** Also the address of its page, like /projects/snitchy. Small letters, no spaces. */
   id: string;
   name: string;
   /** One line about it. */

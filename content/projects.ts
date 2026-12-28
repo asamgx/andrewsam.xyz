@@ -28,7 +28,7 @@ export const projects: Project[] = [
       ],
       screen: {
         title: "It names names.",
-        image: { src: "/lab/snitchy.png", alt: "Snitchy’s live view: apps with their speeds and countries, and the reason macOS is downloading", width: 1200, height: 736 },
+        image: { src: "/images/snitchy.png", alt: "Snitchy’s live view: apps with their speeds and countries, and the reason macOS is downloading", width: 1200, height: 736 },
       },
       chat: {
         title: "Ask the pigeon",

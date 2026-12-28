@@ -1,20 +1,77 @@
-import { buttonVariants } from "@/components/ui/button";
+import Link from "next/link";
+import { Newsreader, Rethink_Sans } from "next/font/google";
+import Image from "next/image";
 import { me } from "@/content/me";
+import { summary } from "@/lib/work";
+import { Page as Move } from "@/components/site/move/move";
+import { Nav } from "@/components/site/nav";
+import { Pyramid } from "@/components/site/pyramid";
+import { Sticker } from "@/components/site/sticker";
+import { Activity } from "@/components/home/activity";
+import { Address } from "@/components/home/address";
+import { Projects } from "@/components/home/projects";
+import s from "@/components/home/home.module.css";
 
-// Placeholder until the content and design are settled.
-export default function Home() {
+const sans = Rethink_Sans({ subsets: ["latin"] });
+const serif = Newsreader({ subsets: ["latin"], style: "italic", variable: "--serif" });
+
+const img = { draggable: false, unoptimized: true, loading: "eager" } as const;
+
+export default function Page() {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 px-6">
-      <h1 className="text-4xl font-semibold tracking-tight">{me.name}</h1>
-      <p className="text-lg text-muted-foreground">{me.description}</p>
-      <div className="flex gap-3">
-        <a className={buttonVariants()} href={`mailto:${me.email}`}>
-          Say hi
-        </a>
-        <a className={buttonVariants({ variant: "outline" })} href={me.github}>
-          GitHub
-        </a>
-      </div>
-    </main>
+    <Move><main className={`${s.page} ${sans.className} ${serif.variable}`}>
+      <Nav />
+      <Address />
+
+      <section id="top" className={s.opening}>
+        <Pyramid className={s.pyramid} weight={6} />
+        <div aria-hidden>
+          <Sticker className={`${s.sticker} ${s.print} ${s.night}`} turn={-7}><Image src="/images/night.jpg" alt="" width={418} height={560} {...img} /></Sticker>
+          <Sticker className={`${s.sticker} ${s.print} ${s.day}`} turn={5}><Image src="/images/day-classic-neg.jpg" alt="" width={580} height={384} {...img} /></Sticker>
+          <Sticker className={`${s.sticker} ${s.tile}`} turn={9}><Image src="/images/tile-velvia.png" alt="" width={158} height={220} {...img} /></Sticker>
+          <Sticker className={`${s.sticker} ${s.badge}`} turn={-6}><Image src="/images/pigeon-icon.png" alt="" width={512} height={512} {...img} /></Sticker>
+        </div>
+        <p>{me.intro}</p>
+        <h1>{me.name}</h1>
+      </section>
+
+      <Projects />
+
+      <section id="work" className={s.work}>
+        <h2>Work</h2>
+        <div>
+          {summary.map((w, i) => (
+            <details key={w.place} name="work" open={i === 0}>
+              <summary>
+                <strong>{w.place}</strong>
+                <span>{w.role}</span>
+                <span>{w.years}</span>
+              </summary>
+              <p>{w.text}</p>
+            </details>
+          ))}
+          <Link className={s.resume} href="/resume">Read the full resume</Link>
+        </div>
+      </section>
+
+      <Activity />
+
+      <section id="now" className={s.now}>
+        <p>{me.now.line}</p>
+        <div>
+          {me.now.boxes.map((b) => <div key={b.title}><h3>{b.title}</h3><p>{b.text} {b.link && <a href={b.link.href}>{b.link.text}</a>}</p></div>)}
+        </div>
+      </section>
+
+      <section id="hi" className={s.end}>
+        <div>
+          <a href={me.github}>GitHub</a>
+          <a href={me.linkedin}>LinkedIn</a>
+          <Link href="/resume">Resume</Link>
+        </div>
+        <Pyramid className={s.pyramid} weight={6} />
+        <a className={s.hi} href={`mailto:${me.email}`}>Say hi</a>
+      </section>
+    </main></Move>
   );
 }
