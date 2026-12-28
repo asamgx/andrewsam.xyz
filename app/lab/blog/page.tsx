@@ -9,7 +9,7 @@ export default async function Page() {
     <Frame>
       <div className={s.blog}>
         <h1>Writing</h1>
-        <div>{posts.map(({ slug, post }) => <PostBox key={slug} slug={slug} post={post} href={`/lab/blog/${slug}`} />)}</div>
+        <div>{posts.map(({ slug, post }) => <PostBox key={slug} post={post} href={`/lab/blog/${slug}`} />)}</div>
       </div>
     </Frame>
   );

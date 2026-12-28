@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { theme } from "@/data/theme";
 import { Menu } from "./menu/menu";
-import { Switcher } from "./switcher";
 import "../palettes.css";
 import "./unwrapped/glow.css";
 
@@ -16,8 +15,6 @@ const start = `(() => {
   const mode = () => { root.mode = localStorage.getItem("mode") || ${JSON.stringify(theme.mode === "system" ? null : theme.mode)} || (device.matches ? "dark" : "light"); };
   root.palette = sessionStorage.getItem("palette") || ${JSON.stringify(theme.palette)};
   root.look = ${JSON.stringify(theme.look)};
-  root.move = sessionStorage.getItem("move") || "slide";
-  root.menu = sessionStorage.getItem("menu") || "big";
   mode();
   device.addEventListener("change", mode);
 })()`;
@@ -28,7 +25,6 @@ export default function LabLayout({ children }: { children: React.ReactNode }) {
       <script dangerouslySetInnerHTML={{ __html: start }} />
       {children}
       <Menu />
-      <Switcher />
     </>
   );
 }

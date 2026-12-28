@@ -1,41 +1,16 @@
-/* How one page becomes the next. Chosen with data-move on <html>. */
+/* How one page becomes the next: they sit side by side and slide. The menu stays put. */
 ::view-transition { pointer-events: none; }
 .site-nav { view-transition-name: site-nav; }
-.demo-bar { view-transition-name: demo-bar; }
 ::view-transition-group(site-nav) { z-index: 100; }
-::view-transition-group(demo-bar) { z-index: 101; }
-::view-transition-old(site-nav), ::view-transition-old(demo-bar) { display: none; }
-::view-transition-new(site-nav), ::view-transition-new(demo-bar) { animation: none; }
+::view-transition-old(site-nav) { display: none; }
+::view-transition-new(site-nav) { animation: none; }
 
-/* Slide: pages sit next to each other. */
-:root[data-move="slide"] {
-  &::view-transition-old(.page-out) { animation: slide-out .6s cubic-bezier(.6, 0, .1, 1) both; }
-  &::view-transition-new(.page-in) { animation: slide-in .6s cubic-bezier(.6, 0, .1, 1) both; }
-  &::view-transition-old(.page-back), &::view-transition-new(.page-back) { --from: -100vw; --to: 30vw; }
-}
+::view-transition-group(.page-in) { z-index: 2; }
+::view-transition-old(.page-out) { animation: slide-out .6s cubic-bezier(.6, 0, .1, 1) both; }
+::view-transition-new(.page-in) { animation: slide-in .6s cubic-bezier(.6, 0, .1, 1) both; }
+::view-transition-old(.page-back), ::view-transition-new(.page-back) { --from: -100vw; --to: 30vw; }
 @keyframes slide-in { from { translate: var(--from, 100vw); } }
 @keyframes slide-out { to { translate: var(--to, -30vw); filter: brightness(.55); } }
-:root[data-move="slide"]::view-transition-group(.page-in) { z-index: 2; }
-
-/* Grow: what you clicked becomes the next page. */
-:root[data-move="grow"] {
-  &::view-transition-old(.page-out) { animation: gone .25s ease both; }
-  &::view-transition-new(.page-in) { animation: arrive .5s .12s cubic-bezier(.2, .8, .2, 1) both; }
-  &::view-transition-group(.carry), &::view-transition-group(.carry-text) { animation-duration: .65s; animation-timing-function: cubic-bezier(.5, 0, .1, 1); z-index: 3; }
-  &::view-transition-group(.carry-text) { z-index: 4; }
-  &::view-transition-old(.carry), &::view-transition-new(.carry) { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; animation-duration: .4s; }
-  &::view-transition-old(.carry-text), &::view-transition-new(.carry-text) { animation-duration: .3s; }
-}
-@keyframes gone { to { opacity: 0; } }
-@keyframes arrive { from { opacity: 0; translate: 0 40px; } }
-
-/* Ripple: the next page opens from the pointer. The opening itself is in move.tsx. */
-:root[data-move="ripple"] {
-  &::view-transition-old(.page-out) { animation: hold .95s both; }
-  &::view-transition-group(.page-in) { z-index: 2; background: var(--pick); opacity: 0; }
-  &::view-transition-new(.page-in) { animation: none; }
-}
-@keyframes hold { to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }

@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { links } from "../content";
 import { Looks } from "../looks";
-import { Carry } from "../move/move";
 import { Pigeon } from "../pigeon";
 import s from "./project.module.css";
 
@@ -37,11 +36,11 @@ const Next = () => (
 export function Poster() {
   return (
     <article className={s.poster}>
-      <Carry name="snitchy"><header>
-        <Carry name="snitchy-name" text><h1>Snitchy</h1></Carry>
+      <header>
+        <h1>Snitchy</h1>
         <Pigeon className={s.bird} line={s.line} />
         <div className={s.actions}><Copy /><a href="#ask">Ask the pigeon</a><a href={links.snitchy}>See the code</a></div>
-      </header></Carry>
+      </header>
       <section className={s.why}>
         <p>Your Mac is downloading at 5 MB/s. Other tools say it&apos;s <code>nsurlsessiond</code>. That&apos;s true, but it doesn&apos;t help.</p>
         <dl>{questions.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>

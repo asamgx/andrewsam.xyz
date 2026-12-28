@@ -21,5 +21,5 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   if (!slugs().includes(slug)) notFound();
   const { Body, post, headings } = await getPost(slug);
-  return <Frame><Article slug={slug} post={post} headings={headings}><Body /></Article></Frame>;
+  return <Frame><Article post={post} headings={headings}><Body /></Article></Frame>;
 }

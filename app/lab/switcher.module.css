@@ -1,9 +1,0 @@
-.bar { position: fixed; z-index: 100; bottom: 12px; left: 12px; padding: 4px; border-radius: 10px; background: #fff; color: #222; font: 500 13px/1 system-ui, sans-serif; box-shadow: 0 0 0 1px #0002, 0 6px 24px #0004; white-space: nowrap; }
-.bar div { display: flex; align-items: center; }
-.bar span { width: 46px; padding-left: 8px; opacity: .6; }
-.bar em { font-style: normal; }
-.bar button { padding: 8px 9px; border-radius: 7px; cursor: pointer; }
-.bar button[aria-pressed="true"] { background: #222; color: #fff; }
-.bar button:focus-visible { outline: 2px solid #06f; }
-@media (max-width: 1000px) { .bar { display: flex; bottom: auto; top: 62px; } .bar em { display: none; } }
-@media print { .bar { display: none; } }

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { links } from "../content";
 import { Looks } from "../looks";
-import { Carry } from "../move/move";
 import { Pigeon } from "../pigeon";
 import { Watch } from "../watch";
 import s from "./projects.module.css";
@@ -116,10 +115,10 @@ export function Projects() {
             <Looks />
             <a href={links.simroll}><h3>Simroll</h3><p>The Fuji look for any photo, free on your phone</p></a>
           </article>
-          <Carry name="snitchy"><article className={s.snitchy}>
-            <Link href="/lab/project"><Carry name="snitchy-name" text><h3>Snitchy</h3></Carry></Link>
+          <article className={s.snitchy}>
+            <Link href="/lab/project"><h3>Snitchy</h3></Link>
             <Pigeon className={s.pigeon} line={s.line} />
-          </article></Carry>
+          </article>
           <article className={s.wtfsiw}>
             <a href={links.wtfsiw}><p>What the f*** should I watch?</p></a>
             <Watch />

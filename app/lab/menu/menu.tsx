@@ -6,7 +6,7 @@ import { addTransitionType, startTransition, useEffect, useId, useRef, useState 
 import { site } from "@/data/site";
 import { palettes } from "@/data/theme";
 import { links } from "../content";
-import { flip, set, useSetting } from "../settings";
+import { flip, set } from "../settings";
 import s from "./menu.module.css";
 
 const sans = Rethink_Sans({ subsets: ["latin"] });
@@ -45,13 +45,12 @@ function find(text: string) {
   return items.filter((i) => score(i) < 9).sort((a, b) => score(a) - score(b));
 }
 
-/** Opens with Command or Control and K. Three looks, chosen with data-menu on <html>. */
+/** Opens with Command or Control and K. You finish the sentence "Take me to". */
 export function Menu() {
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const id = useId();
   const router = useRouter();
-  const look = useSetting("menu", "big");
   const [text, setText] = useState("");
   const [at, setAt] = useState(0);
   const [done, setDone] = useState("");
@@ -109,7 +108,6 @@ export function Menu() {
     <dialog
       ref={dialog}
       className={`${s.menu} ${sans.className}`}
-      data-look={look}
       aria-label="Quick menu"
       onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
       onKeyDown={(e) => {
@@ -129,12 +127,12 @@ export function Menu() {
     >
       <div>
         <label>
-          <span>{look === "sentence" ? "Take me to" : "Where to?"}</span>
+          <span>Take me to</span>
           <span className={s.type}>
             <input
               autoFocus value={text} role="combobox" aria-expanded aria-controls={id} aria-autocomplete="list"
               aria-activedescendant={item ? `${id}-${at}` : undefined} autoComplete="off" spellCheck={false}
-              placeholder={look === "sentence" ? item?.name.toLowerCase() : "Type a name"}
+              placeholder={item?.name.toLowerCase()}
               onChange={(e) => { setText(e.target.value); setAt(0); setDone(""); }}
             />
             {ghost && <i aria-hidden><b>{text}</b>{ghost}</i>}
