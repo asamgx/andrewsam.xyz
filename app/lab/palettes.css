@@ -1,0 +1,186 @@
+/* Every color on the page. Snitchy and the Simroll photo keep their own. */
+:root, :root[data-palette="sunflower"] {
+  color-scheme: light;
+  --page: #ecebe7;
+  --ink: #16141f;
+  --soft: #45424f;
+  --sheet: #ffffff;
+  --inset: #ecebe7;
+  --hero: #ffc936;
+  --name: #16141f;
+  --text: #16141f;
+  --art: #16141f;
+  --pulse: #ff5b3a;
+  --on-pulse: #16141f;
+  --mark: #ffffff;
+  --watch: #f6a9c0;
+  --on-watch: #16141f;
+  --disk: #12805a;
+  --on-disk: #eafbe9;
+  --block: #eafbe9;
+  --on-block: #0b4c36;
+  --pick: #ffc936;
+  --on-pick: #16141f;
+}
+:root[data-palette="sunflower"][data-mode="dark"] {
+  color-scheme: dark;
+  --page: #17151c;
+  --ink: #f3f0e8;
+  --soft: #b5b0bd;
+  --sheet: #292631;
+  --inset: #17151c;
+  --hero: #211e29;
+  --name: #ffc936;
+  --text: #f3f0e8;
+  --art: #ff6b4a;
+  --pulse: #3d150d;
+  --on-pulse: #ff7f61;
+  --mark: #ffffff;
+  --watch: #512236;
+  --on-watch: #f9b6cb;
+  --disk: #0c4a35;
+  --on-disk: #d8f5e2;
+  --block: #1a7454;
+  --on-block: #f0fff6;
+  --pick: #ffc936;
+  --on-pick: #16141f;
+}
+:root[data-palette="pigeon"] {
+  color-scheme: light;
+  --page: #ebe9f2;
+  --ink: #1b1b2e;
+  --soft: #4a4963;
+  --sheet: #ffffff;
+  --inset: #ebe9f2;
+  --hero: #c9aaf8;
+  --name: #1b1b2e;
+  --text: #1b1b2e;
+  --art: #1b1b2e;
+  --pulse: #ffb27a;
+  --on-pulse: #1b1b2e;
+  --mark: #465ea8;
+  --watch: #465ea8;
+  --on-watch: #ffffff;
+  --disk: #ff7b8a;
+  --on-disk: #1b1b2e;
+  --block: #ffe3e6;
+  --on-block: #1b1b2e;
+  --pick: #ffb27a;
+  --on-pick: #1b1b2e;
+}
+:root[data-palette="pigeon"][data-mode="dark"] {
+  color-scheme: dark;
+  --page: #12121c;
+  --ink: #efeaff;
+  --soft: #aeaac6;
+  --sheet: #26263c;
+  --inset: #12121c;
+  --hero: #1d1a33;
+  --name: #c9aaf8;
+  --text: #efeaff;
+  --art: #ffb27a;
+  --pulse: #3b2413;
+  --on-pulse: #ffb27a;
+  --mark: #ffffff;
+  --watch: #28376b;
+  --on-watch: #c9d5ff;
+  --disk: #4b1c29;
+  --on-disk: #ffb3bd;
+  --block: #8a3347;
+  --on-block: #fff0f2;
+  --pick: #ffb27a;
+  --on-pick: #1b1b2e;
+}
+:root[data-palette="velvia"] {
+  color-scheme: light;
+  --page: #e9ede6;
+  --ink: #10241b;
+  --soft: #41524a;
+  --sheet: #ffffff;
+  --inset: #e9ede6;
+  --hero: #0b6b49;
+  --name: #f8b0c5;
+  --text: #ffffff;
+  --art: #f8b0c5;
+  --pulse: #f6a9c0;
+  --on-pulse: #10241b;
+  --mark: #0b6b49;
+  --watch: #f0583c;
+  --on-watch: #10241b;
+  --disk: #9fc7f0;
+  --on-disk: #10241b;
+  --block: #e9f4fe;
+  --on-block: #10241b;
+  --pick: #f8b0c5;
+  --on-pick: #10241b;
+}
+:root[data-palette="velvia"][data-mode="dark"] {
+  color-scheme: dark;
+  --page: #0e1713;
+  --ink: #eaf4ec;
+  --soft: #a5b5ab;
+  --sheet: #1e2d26;
+  --inset: #0e1713;
+  --hero: #0b3a29;
+  --name: #f8b0c5;
+  --text: #eaf4ec;
+  --art: #4fc794;
+  --pulse: #47212f;
+  --on-pulse: #f8b0c5;
+  --mark: #ffffff;
+  --watch: #5a1d12;
+  --on-watch: #ffb5a3;
+  --disk: #1a3450;
+  --on-disk: #c4e0fb;
+  --block: #35638f;
+  --on-block: #ffffff;
+  --pick: #f8b0c5;
+  --on-pick: #10241b;
+}
+:root[data-palette="desert"] {
+  color-scheme: light;
+  --page: #eceeef;
+  --ink: #14202b;
+  --soft: #445160;
+  --sheet: #ffffff;
+  --inset: #eceeef;
+  --hero: #8cc3f2;
+  --name: #7a2611;
+  --text: #14202b;
+  --art: #7a2611;
+  --pulse: #e2703f;
+  --on-pulse: #14202b;
+  --mark: #ffffff;
+  --watch: #f4d7b0;
+  --on-watch: #7a2611;
+  --disk: #5a6b3c;
+  --on-disk: #fbf8e6;
+  --block: #f0eed2;
+  --on-block: #2f3a1c;
+  --pick: #f0895a;
+  --on-pick: #14202b;
+}
+:root[data-palette="desert"][data-mode="dark"] {
+  color-scheme: dark;
+  --page: #101820;
+  --ink: #e9f0f6;
+  --soft: #a3b1be;
+  --sheet: #1f2c39;
+  --inset: #101820;
+  --hero: #14283b;
+  --name: #f0895a;
+  --text: #e9f0f6;
+  --art: #8cc3f2;
+  --pulse: #44200f;
+  --on-pulse: #f59a6c;
+  --mark: #ffffff;
+  --watch: #4a3a24;
+  --on-watch: #f4d7b0;
+  --disk: #2c3a1c;
+  --on-disk: #dfe8bd;
+  --block: #556b35;
+  --on-block: #ffffff;
+  --pick: #f0895a;
+  --on-pick: #14202b;
+}
+html, body { background: var(--page); }

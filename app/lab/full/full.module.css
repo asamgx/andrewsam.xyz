@@ -1,18 +1,18 @@
-.page { background: #ecebe7; color: #16141f; --yellow: #ffc936; }
+.page { background: var(--page); color: var(--ink); }
 .page h1, .page h2, .page h3 { font-weight: 800; letter-spacing: -.045em; }
-.page :focus-visible { outline: 3px solid #4b5bff; outline-offset: 4px; }
-.nav { position: fixed; z-index: 20; top: 18px; right: 2.6vw; display: flex; gap: 2px; padding: 5px; background: #16141f; color: #fff; border-radius: 8px; font-size: 15px; font-weight: 600; }
+.page :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.nav { position: fixed; z-index: 20; top: 18px; right: 2.6vw; display: flex; gap: 2px; padding: 5px; background: var(--ink); color: var(--page); border-radius: 8px; font-size: 15px; font-weight: 600; }
 .nav a { padding: 8px 13px; border-radius: 5px; transition: background .15s, color .15s; }
-.nav a:hover { background: var(--yellow); color: #16141f; }
+.nav a:hover { background: var(--pick); color: var(--on-pick); }
 .sticker { position: absolute; z-index: 2; cursor: grab; touch-action: none; user-select: none; transition: transform .3s cubic-bezier(.2, 1.4, .4, 1); }
 .sticker[data-held="true"] { cursor: grabbing; z-index: 6; transition: none; }
 .sticker img { width: 100%; height: auto; }
 .print { background: #fff; padding: 10px 10px 34px; box-shadow: 0 1px 2px #0003, 0 14px 34px #0003; }
 
-.opening { position: relative; height: 100dvh; min-height: 600px; overflow: hidden; background: var(--yellow); padding: 26px 2.6vw; display: flex; flex-direction: column; justify-content: flex-end; }
-.opening h1 { font-size: 15.1vw; line-height: .82; margin: 0 0 .13em -.05em; white-space: nowrap; }
+.opening { position: relative; height: 100dvh; min-height: 600px; overflow: hidden; background: var(--hero); color: var(--text); padding: 26px 2.6vw; display: flex; flex-direction: column; justify-content: flex-end; }
+.opening h1 { color: var(--name); font-size: 15.1vw; line-height: .82; margin: 0 0 .13em -.05em; white-space: nowrap; }
 .opening > p { font-size: clamp(18px, 1.65vw, 25px); line-height: 1.32; letter-spacing: -.015em; font-weight: 500; max-width: 24em; margin-bottom: 5vh; }
-.pyramid { position: absolute; right: 3vw; top: 11vh; height: 50vh; }
+.pyramid { color: var(--art); position: absolute; right: 3vw; top: 11vh; height: 50vh; }
 .night { width: 13vw; min-width: 130px; left: 5vw; top: 9vh; }
 .day { width: 20vw; min-width: 190px; left: 20vw; top: 16vh; }
 .tile { width: 8vw; min-width: 84px; left: 44vw; top: 8vh; }
@@ -20,35 +20,35 @@
 
 .work { display: grid; grid-template-columns: 5fr 7fr; gap: 4vw; padding: 17vh 2.6vw 15vh; }
 .work h2 { font-size: clamp(56px, 9vw, 150px); line-height: .85; }
-.work details { border-top: 2px solid #16141f; }
-.work details:last-of-type { border-bottom: 2px solid #16141f; }
+.work details { border-top: 2px solid var(--ink); }
+.work details:last-of-type { border-bottom: 2px solid var(--ink); }
 .work summary { display: grid; grid-template-columns: 1.35fr 1fr auto; gap: 20px; align-items: baseline; padding: 24px 0; cursor: pointer; list-style: none; font-size: 17px; }
 .work summary::-webkit-details-marker { display: none; }
 .work summary strong { font-size: clamp(22px, 2vw, 31px); letter-spacing: -.035em; line-height: 1.1; transition: translate .3s cubic-bezier(.2, .8, .2, 1); }
 .work summary:hover strong { translate: 10px 0; }
-.work details p { font-size: 19px; line-height: 1.5; max-width: 34em; padding: 0 0 30px; color: #45424f; }
+.work details p { font-size: 19px; line-height: 1.5; max-width: 34em; padding: 0 0 30px; color: var(--soft); }
 .work details::details-content { height: 0; overflow: clip; transition: height .35s cubic-bezier(.2, .8, .2, 1), content-visibility .35s allow-discrete; interpolate-size: allow-keywords; }
 .work details[open]::details-content { height: auto; }
 .resume, .now a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .resume { display: inline-block; margin-top: 28px; font-size: 19px; }
 
-.activity { background: #ff5b3a; padding: 9vh 0 0; overflow: hidden; }
+.activity { background: var(--pulse); color: var(--on-pulse); padding: 9vh 0 0; overflow: hidden; }
 .activity p { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 0 26px; padding: 0 2.6vw; }
 .activity strong { font-size: clamp(90px, 17vw, 290px); line-height: .8; letter-spacing: -.055em; font-weight: 800; font-variant-numeric: tabular-nums; }
 .activity span { font-size: clamp(18px, 1.65vw, 25px); font-weight: 500; line-height: 1.2; max-width: 13em; }
 .bars { height: 40vh; margin-top: 7vh; display: flex; align-items: flex-end; cursor: crosshair; touch-action: pan-y; }
-.bars i { flex: 1; background: #16141f; }
-.bars i[data-on="true"] { background: #fff; }
+.bars i { flex: 1; background: var(--on-pulse); }
+.bars i[data-on="true"] { background: var(--mark); }
 
 .now { padding: 19vh 2.6vw 17vh; max-width: 1500px; margin: 0 auto; }
 .now > p { font-family: var(--serif); font-style: italic; font-size: clamp(34px, 5.3vw, 88px); line-height: 1.06; letter-spacing: -.03em; max-width: 17em; text-wrap: balance; }
 .now > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; margin-top: 11vh; font-size: 18px; line-height: 1.5; }
 .now h3 { font-size: 22px; letter-spacing: -.03em; margin-bottom: 6px; }
 
-.end { position: relative; height: 100dvh; min-height: 560px; overflow: hidden; background: var(--yellow); }
+.end { position: relative; height: 100dvh; min-height: 560px; overflow: hidden; background: var(--hero); color: var(--text); }
 .end > div { position: absolute; left: 2.6vw; top: 26px; display: flex; gap: 26px; font-size: 18px; font-weight: 600; }
 .end > div a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.hi { position: absolute; left: 1.6vw; bottom: 13vh; font-size: 29vw; line-height: .75; font-weight: 800; letter-spacing: -.05em; white-space: nowrap; transition: letter-spacing .45s cubic-bezier(.2, .8, .2, 1); }
+.hi { color: var(--name); position: absolute; left: 1.6vw; bottom: 13vh; font-size: 29vw; line-height: .75; font-weight: 800; letter-spacing: -.05em; white-space: nowrap; transition: letter-spacing .45s cubic-bezier(.2, .8, .2, 1); }
 .hi:hover { letter-spacing: -.02em; }
 
 @media (max-width: 760px) {

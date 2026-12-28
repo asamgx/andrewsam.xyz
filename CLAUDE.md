@@ -29,7 +29,7 @@ Portfolio site, being rebuilt from scratch on `asamgx/rebuild`. The old site is 
 
 1. Done: tag `v1`, clear old code
 2. Done: Next.js, Tailwind, shadcn, MDX, themes and analytics
-3. In progress: look and feel. Andrew picks from live demos at `/lab` (round 1 was rejected; round 2: Strip, Posters, Quiet page). Andrew liked all of round 2 but found each too simple alone, so `/lab/full` combines them as sections of one homepage; awaiting feedback. Loves: rauno.me, tucciostudio.com, paco.me. Dislikes: dark 3D or immersive sites, and pages that are too bare. The projects bring the color, the site is the frame. Delete `app/lab` and `public/lab` before launch. wtfsiw's web app is private: only show the public `wtfsiw-cli`
+3. In progress: look and feel. Andrew picks from live demos at `/lab` (round 1 was rejected; round 2: Strip, Posters, Quiet page). Andrew liked all of round 2 but found each too simple alone, so `/lab/full` combines them as sections of one homepage. **Chosen as the base layout.** Now picking colors there: Sunflower, Pigeon, Velvia or Desert, each light and dark (`app/lab/palettes.css` holds every color). Then inside pages, then movement. The real build must stay easy to change: content in data files, colors and fonts in one place, one component per section. Loves: rauno.me, tucciostudio.com, paco.me. Dislikes: dark 3D or immersive sites, and pages that are too bare. The projects bring the color, the site is the frame. Delete `app/lab` and `public/lab` before launch. wtfsiw's web app is private: only show the public `wtfsiw-cli`
 4. Content (current role, work since Jan 2025, projects), then pages
 5. Launch checks and redirects for old URLs
 

@@ -1,4 +1,8 @@
 .bar { position: fixed; z-index: 100; bottom: 12px; left: 50%; translate: -50% 0; display: flex; padding: 4px; border-radius: 10px; background: #fff; color: #222; font: 500 13px/1 system-ui, sans-serif; box-shadow: 0 0 0 1px #0002, 0 6px 24px #0004; white-space: nowrap; }
-.bar a { padding: 9px 12px; border-radius: 7px; }
-.bar a[aria-current] { background: #222; color: #fff; }
-.bar a:focus-visible { outline: 2px solid #06f; }
+.bar button { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 7px; cursor: pointer; }
+.bar button[aria-pressed="true"] { background: #222; color: #fff; }
+.bar button:focus-visible { outline: 2px solid #06f; }
+.bar i { display: flex; border-radius: 3px; overflow: hidden; }
+.bar b { width: 9px; height: 14px; }
+.mode { margin-left: 4px; box-shadow: -1px 0 #0002; }
+@media (max-width: 760px) { .bar span { display: none; } .bar b { width: 11px; height: 18px; } }
