@@ -50,7 +50,15 @@ function Panel({ project: p }: { project: Project }) {
   const title = <Link href={linkOf(p)}><h3>{p.name}</h3>{p.toy !== "pigeon" && <p>{p.line}</p>}</Link>;
   switch (p.toy) {
     case "looks":
-      return <article className={s.simroll}><Looks />{title}</article>;
+      // Pointing at the photo already opens a slice, so a mouse click can follow the link. A tap opens the slice.
+      return (
+        <article className={s.simroll} onClick={(e) => {
+          const mouse = (e.nativeEvent as PointerEvent).pointerType === "mouse";
+          if (mouse && !(e.target as Element).closest("a")) e.currentTarget.querySelector("a")?.click();
+        }}>
+          <Looks />{title}
+        </article>
+      );
     case "pigeon":
       return <article className={`${s.snitchy} ${tone}`}>{title}<Pigeon className={s.pigeon} line={s.line} /></article>;
     case "films":

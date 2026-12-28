@@ -11,7 +11,8 @@
 .track h3 { font-size: min(10vw, 19vh); line-height: .95; }
 .track a > p { font-size: 19px; font-weight: 500; line-height: 1.35; margin-top: 10px; }
 .track .simroll { width: min(86vw, 1360px); padding: 0; background: #000; }
-.simroll > a { position: absolute; left: 2.4vw; bottom: 2.6vw; color: #fff; text-shadow: 0 2px 22px #0007; pointer-events: none; }
+.simroll > a { position: absolute; left: 2.4vw; bottom: 2.6vw; color: #fff; text-shadow: 0 2px 22px #0007; z-index: 1; }
+@media (hover: hover) { .simroll button { cursor: pointer; } }
 .simroll [class*="looks"] span { top: 14px; bottom: auto; }
 .snitchy { width: min(70vw, 1100px); }
 .plain { width: min(58vw, 900px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
