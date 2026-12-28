@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import s from "./switcher.module.css";
 
 const options = [
+  ["full", "All together"],
   ["strip", "Strip"],
   ["posters", "Posters"],
   ["quiet", "Quiet page"],
