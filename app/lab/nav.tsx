@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { me } from "@/content/me";
 import { UnwrappedLink } from "./unwrapped/door";
 import { openMenu } from "./menu/open";
 import s from "./nav.module.css";
@@ -10,7 +11,7 @@ export function Nav() {
   const back = ["back"];
   return (
     <nav className={`${s.nav} site-nav`} aria-label="Main">
-      <Link href="/lab/full" transitionTypes={back}>Andrew</Link>
+      <Link href="/lab/full" transitionTypes={back}>{me.first}</Link>
       <Link href="/lab/full#projects" transitionTypes={back}>Projects</Link>
       <Link href="/lab/resume">Resume</Link>
       <UnwrappedLink />

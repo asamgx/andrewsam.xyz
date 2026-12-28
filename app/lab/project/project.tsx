@@ -2,89 +2,101 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { links } from "../content";
+import type { Project, ProjectPage } from "@/content/types";
+import { after, linkOf } from "@/lib/projects";
 import { Looks } from "../looks";
 import { Pigeon } from "../pigeon";
 import s from "./project.module.css";
 
-// Facts come from Snitchy's README.
-const install = "curl -fsSL https://github.com/asamgx/snitchy/releases/latest/download/snitchy-macos-arm64.tar.gz | tar -xz -C ~/.local/bin snitchy";
-const questions = [
-  ["Who?", "The app you know, not a process name. Tools you run in a terminal show up underneath it."],
-  ["Where?", "Every address, who owns it, and which country it's in."],
-  ["Why?", "A plain reason with its evidence. When Snitchy doesn't know, it says so."],
-];
+const img = { unoptimized: true, loading: "eager" } as const;
 
-function Copy() {
+function Copy({ text }: { text: string }) {
   const [done, setDone] = useState(false);
   return (
-    <button className={s.button} onClick={() => navigator.clipboard.writeText(`mkdir -p ~/.local/bin\n${install}\n~/.local/bin/snitchy`).then(() => setDone(true))}>
+    <button className={s.button} onClick={() => navigator.clipboard.writeText(text).then(() => setDone(true))}>
       {done ? "Copied" : "Copy install command"}
     </button>
   );
 }
 
-const Screen = () => <Image className={s.screen} src="/lab/snitchy.png" alt="Snitchy's live view: apps with their speeds and countries, and the reason macOS is downloading" width={1200} height={736} unoptimized loading="eager" />;
+/** Text between backticks becomes code. */
+const rich = (text: string) => text.split("`").map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part));
 
-const Next = () => (
-  <a className={s.next} href={links.simroll}>
-    <Looks />
-    <span><small>Next project</small>Simroll</span>
-  </a>
-);
+function Next({ id }: { id: string }) {
+  const next = after(id);
+  if (!next) return null;
+  const photo = next.toy === "looks";
+  return (
+    <a className={`${s.next} tone-${next.color}`} data-photo={photo} href={linkOf(next)}>
+      {photo && <Looks />}
+      <span><small>Next project</small>{next.name}</span>
+    </a>
+  );
+}
 
-export function Poster() {
+/** The page of one project. All its words are in content/projects.ts. */
+export function Poster({ project, page }: { project: Project; page: ProjectPage }) {
+  const { name, line, toy, image, color, site, code } = project;
   return (
     <article className={s.poster}>
-      <header>
-        <h1>Snitchy</h1>
-        <Pigeon className={s.bird} line={s.line} />
-        <div className={s.actions}><Copy /><a href="#ask">Ask the pigeon</a><a href={links.snitchy}>See the code</a></div>
+      <header className={`tone-${color}`} data-photo={toy === "looks"}>
+        {toy === "looks" && <Looks className={s.photo} />}
+        <h1>{name}</h1>
+        {toy === "pigeon" ? <Pigeon className={s.bird} line={s.line} /> : <p className={s.line}>{line}</p>}
+        {toy !== "pigeon" && toy !== "looks" && image && <Image className={s.picture} {...image} alt={image.alt} {...img} />}
+        <div className={s.actions}>
+          {page.install && <Copy text={page.install} />}
+          {site && <a href={site}>Open it</a>}
+          {page.chat && <a href="#ask">{page.chat.title}</a>}
+          {code && <a href={code}>See the code</a>}
+        </div>
       </header>
       <section className={s.why}>
-        <p>Your Mac is downloading at 5 MB/s. Other tools say it&apos;s <code>nsurlsessiond</code>. That&apos;s true, but it doesn&apos;t help.</p>
-        <dl>{questions.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+        <p>{rich(page.problem)}</p>
+        <dl>{page.points.map((p) => <div key={p.title}><dt>{p.title}</dt><dd>{p.text}</dd></div>)}</dl>
       </section>
-      <section className={s.stage}><h2>It names names.</h2><Screen /></section>
-      <AskThePigeon />
+      {page.screen && (
+        <section className={s.stage}>
+          <h2>{page.screen.title}</h2>
+          <Image className={s.screen} {...page.screen.image} alt={page.screen.image.alt} {...img} />
+        </section>
+      )}
+      {page.chat && <Chat chat={page.chat} install={page.install} pigeon={toy === "pigeon"} code={code} />}
       <section className={s.facts}>
-        <h2>It only watches.</h2>
-        <p>Read-only, no sudo, no account. It never looks up your connections online, and your history stays on your Mac.</p>
-        <p>Written in Rust, free, MIT licensed. Needs macOS 27 and Apple silicon.</p>
+        <h2>{page.closing.title}</h2>
+        {page.closing.text.map((t) => <p key={t}>{t}</p>)}
       </section>
-      <Next />
+      <Next id={project.id} />
     </article>
   );
 }
 
-const chat: { q: string; a: React.ReactNode }[] = [
-  { q: "What do you do?", a: "I watch your Mac's network and tell you which app is talking, where it's calling, and why. Quietly. Mostly." },
-  { q: "Can't my Mac tell me that?", a: "Your Mac says “nsurlsessiond”. That's a middleman. I tell you it's Apple Intelligence downloading, and it's 66% done." },
-  { q: "Who looks suspicious?", a: "Menu Weather. It runs from your Downloads folder and just called a network it never used before. I'm not accusing anyone. I'm just saying." },
-  { q: "Do you snitch on me?", a: "Never. I only read, I need no account, I don't look anything up online, and my notes stay on your Mac." },
-  { q: "How do I hire you?", a: <>I&apos;m free. You need macOS 27 on Apple silicon. <Copy /></> },
-];
-
-function AskThePigeon() {
+function Chat({ chat, install, pigeon, code }: { chat: NonNullable<ProjectPage["chat"]>; install?: string; pigeon: boolean; code?: string }) {
+  const { questions } = chat;
   const [asked, setAsked] = useState([0]);
   const end = useRef<HTMLDivElement>(null);
-  const left = chat.map((_, i) => i).filter((i) => !asked.includes(i));
+  const left = questions.map((_, i) => i).filter((i) => !asked.includes(i));
   useEffect(() => {
     if (asked.length > 1) end.current?.scrollIntoView({ block: "end", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [asked]);
   return (
     <section id="ask" className={s.ask}>
       <header>
-        <h2>Ask the pigeon</h2>
-        <Image key={asked.length} src="/lab/pigeon.png" alt="" width={690} height={600} unoptimized loading="eager" />
+        <h2>{chat.title}</h2>
+        {pigeon && <Image key={asked.length} src="/lab/pigeon.png" alt="" width={690} height={600} {...img} />}
       </header>
       <div className={s.talk}>
         <div aria-live="polite">
-          {asked.map((i) => <div key={i}><p className={s.q}>{chat[i].q}</p><div className={s.a}>{chat[i].a}</div></div>)}
+          {asked.map((i) => (
+            <div key={i}>
+              <p className={s.q}>{questions[i].q}</p>
+              <div className={s.a}>{questions[i].a} {questions[i].install && install && <Copy text={install} />}</div>
+            </div>
+          ))}
         </div>
         <div ref={end} className={s.choices}>
-          {left.map((i) => <button key={i} onClick={() => setAsked([...asked, i])}>{chat[i].q}</button>)}
-          {!left.length && <p>That&apos;s all I know. <a href={links.snitchy}>Read the full manual</a></p>}
+          {left.map((i) => <button key={i} onClick={() => setAsked([...asked, i])}>{questions[i].q}</button>)}
+          {!left.length && <p>{chat.end} {code && <a href={code}>Read the full manual</a>}</p>}
         </div>
       </div>
     </section>

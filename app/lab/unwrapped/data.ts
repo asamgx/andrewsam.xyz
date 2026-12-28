@@ -1,45 +1,5 @@
 import type { View } from "./glow";
 
-// Real numbers, collected 28 December 2026.
-// Contributions: Andrew's public GitHub profile. Hours and projects: commits in public repos only.
-export const total = 4139;
-export const months = [
-  ["Dec", 36], ["Jan", 149], ["Feb", 65], ["Mar", 73], ["Apr", 47], ["May", 40], ["Jun", 38],
-  ["Jul", 21], ["Aug", 80], ["Sep", 214], ["Oct", 629], ["Nov", 1092], ["Dec", 1655],
-] as const;
-export const weekdays = [
-  ["Monday", 507], ["Tuesday", 644], ["Wednesday", 956], ["Thursday", 791], ["Friday", 849], ["Saturday", 260], ["Sunday", 132],
-] as const;
-export const hours = [13, 10, 6, 9, 6, 9, 7, 5, 12, 7, 7, 9, 3, 3, 7, 11, 3, 2, 7, 9, 9, 10, 17, 15];
-export const top = [
-  { name: "dotfiles", commits: 79, href: "https://github.com/asamgx/dotfiles" },
-  { name: "Storix", commits: 65, story: "tools" },
-  { name: "Snitchy", commits: 18, story: "snitchy" },
-  { name: "Simroll", commits: 17, story: "simroll" },
-  { name: "BrewSync", commits: 7, story: "tools" },
-];
-// From the January 2025 resume. To be rewritten with current details.
-export const eras = [
-  { name: "Support", years: "2019 to 2022", place: "Vodafone UK", text: "Resolution manager for a team of 17. Learned what people sound like when software lets them down." },
-  { name: "Product", years: "2022 to now", place: "Valsoft, Aspire Software", text: "Django product work and AI prototypes on DockMaster, plus a documentation chat and automatic first replies for support." },
-  { name: "AI", years: "2023 to 2024", place: "FlairsTech", text: "Built Quality AI from the first commit. It scores support calls and cut review time by up to 80%." },
-];
-
-// Commits in public repos this year, by each repo's main language.
-export const languages = [["Shell", 79], ["Go", 77], ["Rust", 18], ["Python", 17], ["TypeScript", 3]] as const;
-export const streak = 13;
-export const activeDays = 244;
-// The next three come from the January 2025 resume and need a check.
-export const built = [
-  { name: "Quality AI", text: "Listens to support calls, scores them, and cut review time by up to 80%." },
-  { name: "FlowPandas", text: "Ask your reports a question, get an answer with charts." },
-  { name: "Support Helper", text: "Reads new tickets and suggests a fix before a person opens them." },
-  { name: "DocChat", text: "A chat that has read all the documentation, so you don't have to." },
-  { name: "Backlog Classifier", text: "Sorts a messy backlog into groups and names them." },
-  { name: "Tendering App", text: "Runs tenders between clients, contractors and suppliers." },
-];
-export const courses = ["CCNA", "Udacity, data analysis", "Udacity, web development", "ALX, data science", "McKinsey Forward"];
-
 type Item = { id: string; title: string; group: string; from: string; what: string; seconds: number; bg: string; ink: string; glow: View };
 const base = { bg: "--hero", ink: "--text" };
 

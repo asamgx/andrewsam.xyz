@@ -17,11 +17,12 @@
 .timeline header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
 .timeline h1 { font-size: clamp(50px, 8.6vw, 146px); line-height: .88; }
 .chart { position: relative; display: grid; gap: 6px; margin-top: 8vh; padding-top: 40px; }
-.years { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(11, 1fr); font-size: 16px; font-weight: 600; pointer-events: none; }
+.years { position: absolute; inset: 0; display: grid; font-size: 16px; font-weight: 600; pointer-events: none; }
 .years span { border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); padding-left: 8px; }
 .chart button { position: relative; height: 56px; text-align: left; padding: 0 12px; background: var(--ink); color: var(--page); font-size: 17px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; cursor: pointer; transform-origin: 0 50%; animation: draw .7s cubic-bezier(.2, .8, .2, 1) backwards; }
 .chart button span { display: block; }
 .chart button[data-short="true"] span { position: absolute; right: calc(100% + 10px); color: var(--ink); }
+.chart button[data-short="true"][data-side="right"] span { right: auto; left: calc(100% + 10px); }
 .chart button[aria-pressed="true"] { background: var(--pulse); color: var(--on-pulse); }
 .detail { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; margin-top: 7vh; min-height: 230px; animation: in .3s; }
 .detail h2 { font-size: clamp(34px, 4.2vw, 68px); line-height: .95; }
@@ -61,7 +62,7 @@
   .years span:nth-child(4n + 1) { font-size: 14px; }
   .chart button { padding: 0; height: 46px; overflow: visible; }
   .chart button span { position: absolute; right: calc(100% + 8px); top: 13px; color: var(--ink); font-size: 15px; }
-  .chart button:nth-of-type(-n + 2) span { right: auto; left: calc(100% + 8px); }
+  .chart button[data-side="right"] span, .chart button[data-short="true"][data-side="right"] span { right: auto; left: calc(100% + 8px); }
   .detail { grid-template-columns: 1fr; gap: 20px; }
   .timeline dl, .big dl { grid-template-columns: 1fr; gap: 20px; }
   .big header { padding-inline: 18px; min-height: 56vh; }

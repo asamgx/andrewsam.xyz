@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
 import { useCut, useLook } from "./cut";
 import { useClose } from "./door";
-import { hours, months, stories, type StoryId, type Visit } from "./data";
+import { hours, months } from "@/content/numbers";
+import { stories, type StoryId, type Visit } from "./data";
 import { Glow } from "./glow";
 import { Story } from "./stories";
 import s from "./player.module.css";

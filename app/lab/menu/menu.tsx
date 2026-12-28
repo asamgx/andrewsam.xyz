@@ -3,9 +3,10 @@
 import { Rethink_Sans } from "next/font/google";
 import { useRouter } from "next/navigation";
 import { addTransitionType, startTransition, useEffect, useId, useRef, useState } from "react";
-import { site } from "@/data/site";
+import { me } from "@/content/me";
+import { projects } from "@/content/projects";
 import { palettes } from "@/data/theme";
-import { links } from "../content";
+import { linkOf } from "@/lib/projects";
 import { flip, set } from "../settings";
 import s from "./menu.module.css";
 
@@ -21,16 +22,15 @@ const repaint = () => {
 const items: Item[] = [
   { name: "Home", hint: "The front page", words: "andrew start", href: "/lab/full" },
   { name: "Projects", hint: "Everything I build", words: "work apps tools", href: "/lab/full#projects" },
-  { name: "Snitchy", hint: "Ask the pigeon", words: "network mac bird", href: "/lab/project" },
+  ...projects.map((p) => ({ name: p.name, hint: p.line, words: "project", href: linkOf(p) })),
   { name: "Resume", hint: "In 10 seconds or all day", words: "cv work jobs experience", href: "/lab/resume" },
   { name: "Writing", hint: "The blog", words: "blog posts", href: "/lab/blog" },
   { name: "Unwrapped", hint: "Play my year", words: "year story stats", href: "/lab/unwrapped" },
   { name: "Lights", hint: "Switch light and dark", words: "dark light mode theme", run: flip },
   { name: "Repaint", hint: "Try other colors", words: "palette theme colors", run: repaint, stay: "Repainted" },
-  { name: "Copy email", hint: site.email, words: "contact hi mail", run: () => navigator.clipboard.writeText(site.email), stay: "Copied" },
-  { name: "GitHub", hint: "All the code", words: "code source", href: links.github },
-  { name: "Simroll", hint: "Film looks for any photo", words: "photo fuji camera", href: links.simroll },
-  { name: "LinkedIn", hint: "The formal version", words: "contact", href: site.linkedin },
+  { name: "Copy email", hint: me.email, words: "contact hi mail", run: () => navigator.clipboard.writeText(me.email), stay: "Copied" },
+  { name: "GitHub", hint: "All the code", words: "code source", href: me.github },
+  { name: "LinkedIn", hint: "The formal version", words: "contact", href: me.linkedin },
 ];
 
 function find(text: string) {

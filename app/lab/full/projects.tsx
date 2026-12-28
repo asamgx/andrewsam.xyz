@@ -1,14 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
-import { links } from "../content";
+import { projects } from "@/content/projects";
+import type { Project } from "@/content/types";
+import { linkOf } from "@/lib/projects";
 import { Looks } from "../looks";
 import { Pigeon } from "../pigeon";
 import { Watch } from "../watch";
 import s from "./projects.module.css";
 
-const names = ["Simroll", "Snitchy", "wtfsiw", "Storix", "BrewSync"];
+const names = projects.map((p) => p.name);
 
 const disk = [
   ["Personal files", 30],
@@ -39,6 +42,26 @@ export function Brew() {
       </ul>
     </div>
   );
+}
+
+/** One project in the strip. Those with a toy show it, the others show their picture. */
+function Panel({ project: p }: { project: Project }) {
+  const tone = `tone-${p.color}`;
+  const title = <Link href={linkOf(p)}><h3>{p.name}</h3>{p.toy !== "pigeon" && <p>{p.line}</p>}</Link>;
+  switch (p.toy) {
+    case "looks":
+      return <article className={s.simroll}><Looks />{title}</article>;
+    case "pigeon":
+      return <article className={`${s.snitchy} ${tone}`}>{title}<Pigeon className={s.pigeon} line={s.line} /></article>;
+    case "films":
+      return <article className={`${s.wtfsiw} ${tone}`}><Link href={linkOf(p)}><p>{p.line}</p></Link><Watch /></article>;
+    case "disk":
+      return <article className={`${s.storix} ${tone}`}>{title}<Disk /><small>Sample data</small></article>;
+    case "sync":
+      return <article className={`${s.brewsync} ${tone}`}>{title}<Brew /></article>;
+    default:
+      return <article className={`${s.plain} ${tone}`}>{title}{p.image && <Image {...p.image} alt={p.image.alt} unoptimized />}</article>;
+  }
 }
 
 /** On wide screens the section pins and scrolling down moves the strip sideways. */
@@ -111,27 +134,7 @@ export function Projects() {
           const i = [...e.currentTarget.children].findIndex((c) => c.contains(e.target));
           if (i >= 0 && i !== current) go(i);
         }}>
-          <article className={s.simroll}>
-            <Looks />
-            <a href={links.simroll}><h3>Simroll</h3><p>The Fuji look for any photo, free on your phone</p></a>
-          </article>
-          <article className={s.snitchy}>
-            <Link href="/lab/project"><h3>Snitchy</h3></Link>
-            <Pigeon className={s.pigeon} line={s.line} />
-          </article>
-          <article className={s.wtfsiw}>
-            <a href={links.wtfsiw}><p>What the f*** should I watch?</p></a>
-            <Watch />
-          </article>
-          <article className={s.storix}>
-            <a href="https://github.com/asamgx/storix"><h3>Storix</h3><p>Where your disk space went, down to the last byte</p></a>
-            <Disk />
-            <small>Sample data</small>
-          </article>
-          <article className={s.brewsync}>
-            <a href="https://github.com/asamgx/brewsync"><h3>BrewSync</h3><p>The same apps on every Mac you own</p></a>
-            <Brew />
-          </article>
+          {projects.map((p) => <Panel key={p.id} project={p} />)}
         </div>
       </div>
     </section>

@@ -25,15 +25,13 @@ Portfolio site, being rebuilt from scratch on `asamgx/rebuild`. The old site is 
 
 `npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`
 
-## Writing a post
+## Content
 
-Add `content/posts/<address>.mdx`, starting with:
+All words live in `content/`; `content/README.md` explains it for Andrew. `me.ts`, `work.ts`, `projects.ts`, `unwrapped.ts` and `posts/*.mdx` are his to edit, and `types.ts` describes the fields. Never write site text, jobs, projects or links in a component: add a field instead. `lib/work.ts` works out dates, order and the timeline; `lib/projects.ts` works out links. `numbers.ts` and `activity.json` come from GitHub.
 
-```
-export const post = { title: "...", summary: "...", style: "quiet", date: "3 January 2027" };
-```
+Things that need Andrew are marked `TODO` in those files (`npm run todo`). He will fill them in later: do not invent facts about him.
 
-`style` is `quiet`, `margins` or `loud`; the build fails on anything else. Loud can also have a `cover` picture. `draft: true` marks a draft and adds a bar to try it in every style. The blog page's box follows the same style. React components work inside the text: `<Note>` (side comment) and `<Suspects />` exist; add more in `components/blog` and list them in `mdx-components.tsx`. The three posts there now are samples written by Claude: replace them before launch, and hide drafts on the real site.
+Posts: `style` is `quiet`, `margins` or `loud`, and the build fails on anything else. `draft: true` adds a bar to try each style. Components usable in posts are listed in `mdx-components.tsx`. The three posts are samples written by Claude. Hide drafts on the real site.
 
 ## Status
 
@@ -42,11 +40,11 @@ export const post = { title: "...", summary: "...", style: "quiet", date: "3 Jan
 3. Done, all choices made: look and feel. Andrew picks from live demos at `/lab` (round 1 was rejected; round 2: Strip, Posters, Quiet page). Andrew liked all of round 2 but found each too simple alone, so `/lab/full` combines them as sections of one homepage. **Chosen as the base layout.** **Palette: Sunflower**, set in `data/theme.ts` (one line to switch; also light/dark, which follows the device). Pigeon, Velvia, Desert and Catppuccin (Mocha/Latte, mauve first, as in Andrew's dotfiles) stay available. All colors are in `app/palettes.css`: never hard-code a color elsewhere. Then inside pages, then movement. The real build must stay easy to change: content in data files, colors and fonts in one place, one component per section. Loves: rauno.me, tucciostudio.com, paco.me. Dislikes: dark 3D or immersive sites, and pages that are too bare. The projects bring the color, the site is the frame. Delete `app/lab` and `public/lab` before launch. wtfsiw's web app is private: only show the public `wtfsiw-cli`
    - "Andrew, unwrapped" (`/lab/unwrapped`, final address `/unwrapped`): a story show like Spotify Wrapped, as an extra page next to the homepage. Never use Spotify's name or branding. Opened from the menu and the "Play my year" door in the activity section (`door.tsx`). Glow look is a WebGL contour map (`glow.tsx`). It plays 12 stories for now; Andrew settles the list when the content is final, using `/lab/unwrapped/pick`. Ideas not built yet are in `data.ts`; trading cards first. Stats are real, from public GitHub data on 2026-12-28.
    - Inside pages, chosen by Andrew:
-     - Project (`/lab/project`): the Poster layout for every project. Snitchy also gets "Ask the pigeon" as a section inside it.
+     - Project (`/lab/project/<id>`, for projects with a `page` in `content/projects.ts`): the Poster layout for every project. Snitchy also gets "Ask the pigeon" as a section inside it.
      - Resume (`/lab/resume`): all three views stay (Big type, Timeline, Paper), Timeline first, and visitors switch between them. Jobs fly between views (`morph.css`). The switch is the time slider ("I have 10 seconds / a minute / all day"), chosen by Andrew. Every view prints the same one-page A4 sheet. Resume facts are from January 2025.
      - Blog (`/lab/blog`): each post picks its own style. See "Writing a post".
    - Movement, chosen by Andrew: pages slide side by side (`app/lab/move`), and Command K opens a "Take me to ___" bar (`app/lab/menu`, new pages and actions go in its `items` list). Wrap every new page in `Page` from `move.tsx`, use the shared `Nav`, and give links towards the homepage `transitionTypes={["back"]}`.
-4. Content (current role, work since Jan 2025, projects), then pages
+4. Content: the structure is done, Andrew fills it in later. Then move the pages from `/lab` to their real addresses
 5. Launch checks and redirects for old URLs. Known: in the built site, a blog address that does not exist answers 200 instead of 404
 
 `notes/old-content/` is outdated raw material for the rewrite. Delete it before launch.

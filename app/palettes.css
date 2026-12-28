@@ -240,3 +240,11 @@
 :root[data-palette="catppuccin"] { --night: #11111b; --moon: #eff1f5; --g1: #8839ef; --g2: #89b4fa; --g3: #f5c2e7; --g4: #f9e2af; }
 
 html, body { background: var(--page); }
+
+/* Panel colors, for the `color` of a project in content/projects.ts. */
+.tone-yellow { background: var(--hero); color: var(--name); }
+.tone-coral { background: var(--pulse); color: var(--on-pulse); }
+.tone-pink { background: var(--watch); color: var(--on-watch); }
+.tone-green { background: var(--disk); color: var(--on-disk); }
+.tone-white { background: var(--sheet); color: var(--ink); }
+.tone-night { background: var(--pigeon, #1b1b2e); color: #c9aaf8; }

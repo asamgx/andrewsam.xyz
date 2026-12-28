@@ -2,8 +2,17 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { looks } from "./content";
 import s from "./looks.module.css";
+
+// Files are public/lab/day-<name>.jpg.
+const looks = [
+  ["original", "Original"],
+  ["velvia", "Velvia"],
+  ["chrome", "Classic Chrome"],
+  ["classic-neg", "Classic Neg."],
+  ["nostalgic", "Nostalgic Neg."],
+  ["acros", "Acros"],
+] as const;
 
 /** One photo cut into six film looks. Point at a slice to open it. */
 export function Looks({ className = "", onLook }: { className?: string; onLook?: (name: string) => void }) {

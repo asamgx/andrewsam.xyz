@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { gossip } from "./content";
+import { gossip } from "@/content/projects";
 
 /** Snitchy's pigeon. Click it for more gossip. */
 export function Pigeon({ className, line, onHear }: { className: string; line: string; onHear?: () => void }) {

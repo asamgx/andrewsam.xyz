@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { activeDays, built, courses, languages, streak } from "./data";
+import { me } from "@/content/me";
+import { activeDays, languages, stars } from "@/content/numbers";
+import { built, courses, say } from "@/content/unwrapped";
 import type { Props } from "./stories";
 import s from "./more.module.css";
 
@@ -10,9 +12,8 @@ const late = (i: number) => ({ animationDelay: `${350 + i * 90}ms` });
 export function Hello() {
   return (
     <div className={s.story}>
-      <h2>Hi, I&apos;m Andrew.</h2>
-      <p>I studied electronics, ran a support team, then taught myself to build the software I kept wishing they had.</p>
-      <p>Now I make AI and web products in Cairo, and small tools for myself at night.</p>
+      <h2>{say.hello.title}</h2>
+      {say.hello.text.map((t) => <p key={t}>{t}</p>)}
     </div>
   );
 }
@@ -21,7 +22,7 @@ export function Streak() {
   return (
     <div className={s.story}>
       <h2 className={s.number}>{activeDays}</h2>
-      <p>days with code in them. The longest run was {streak} days in a row. The other {366 - activeDays} days, I went outside.</p>
+      <p>{say.streak}</p>
     </div>
   );
 }
@@ -33,7 +34,7 @@ export function Languages() {
       <ol className={s.languages}>
         {languages.map(([name, n], i) => <li key={name} style={{ ...late(i), fontSize: `${1 - i * 0.15}em` }}>{name}<span>{n}</span></li>)}
       </ol>
-      <p>Commits in my public repos. At work it&apos;s Python, Django, FastAPI, Next.js, Postgres and AWS.</p>
+      <p>{say.languages}</p>
     </div>
   );
 }
@@ -41,8 +42,8 @@ export function Languages() {
 export function Stars() {
   return (
     <div className={s.story}>
-      <h2 className={s.number}>73</h2>
-      <p>stars on my most popular project: my old website. So naturally, I deleted it and started again. <a href="https://github.com/asamgx/andrewsam.xyz">Star it anyway</a></p>
+      <h2 className={s.number}>{stars}</h2>
+      <p>{say.stars} <a href="https://github.com/asamgx/andrewsam.xyz">Star it anyway</a></p>
     </div>
   );
 }
@@ -50,8 +51,8 @@ export function Stars() {
 export function Voice() {
   return (
     <div className={`${s.story} ${s.apart}`}>
-      <h2>&ldquo;Hi, can I book the cinema for Friday?&rdquo;</h2>
-      <p>Voice Assistant takes bookings for a private cinema over a real voice call. No menus, no &ldquo;press 2&rdquo;. <a href="https://github.com/asamgx/VoiceAssistant-Backend">See how it works</a></p>
+      <h2>{say.voice.title}</h2>
+      <p>{say.voice.text} <a href={say.voice.href}>See how it works</a></p>
     </div>
   );
 }
@@ -76,8 +77,8 @@ export function Built({ use }: Props) {
 export function School() {
   return (
     <div className={s.story}>
-      <h2>Before code, there were circuits.</h2>
-      <p>I have a degree in Electronics and Communication Engineering. My final project was a greenhouse that looked after its own plants. It was graded excellent. The plants had no comment.</p>
+      <h2>{say.school.title}</h2>
+      <p>{say.school.text}</p>
       <p>Then came the courses: {courses.join("; ")}.</p>
     </div>
   );
@@ -86,8 +87,8 @@ export function School() {
 export function Now() {
   return (
     <div className={`${s.story} ${s.apart}`}>
-      <h2>Right now I&apos;m matching film looks to real cameras, and teaching a pigeon to read network traffic.</h2>
-      <p>First blog post soon. It&apos;s probably about the pigeon.</p>
+      <h2>{me.now.line}</h2>
+      <p>{say.now}</p>
     </div>
   );
 }

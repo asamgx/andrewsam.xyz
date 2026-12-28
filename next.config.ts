@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "mdx"],
   devIndicators: false,
+  // Used for "now" on the resume timeline.
+  env: { BUILD_MONTH: new Date().toISOString().slice(0, 7) },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

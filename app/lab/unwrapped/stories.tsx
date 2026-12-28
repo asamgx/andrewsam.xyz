@@ -1,13 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { links } from "../content";
+import { me } from "@/content/me";
+import { hours, months, top, total, weekdays } from "@/content/numbers";
+import { busiest, eras, peak, say } from "@/content/unwrapped";
+import { outside } from "@/lib/projects";
 import { Brew, Disk } from "../full/projects";
 import { Looks } from "../looks";
 import { Pigeon } from "../pigeon";
 import { Pyramid } from "../pyramid";
 import { Watch } from "../watch";
-import { eras, hours, months, top, total, weekdays, type StoryId, type Visit } from "./data";
+import type { StoryId, Visit } from "./data";
 import { Built, Hello, Languages, Now, School, Stars, Streak, Voice } from "./more";
 import { You } from "./you";
 import s from "./stories.module.css";
@@ -37,9 +41,9 @@ function Start({ go }: Props) {
   return (
     <div className={s.start}>
       <Pyramid className={s.pyramid} weight={6} />
-      <p>One year of an engineer in Cairo, told the way your music app does it every December.</p>
-      <h1>Andrew,<br />unwrapped</h1>
-      <button className={s.button} onClick={() => go("next")}>Unwrap it</button>
+      <p>{say.start.line}</p>
+      <h1>{me.first},<br />unwrapped</h1>
+      <button className={s.button} onClick={() => go("next")}>{say.start.button}</button>
     </div>
   );
 }
@@ -50,7 +54,7 @@ function Year() {
     <div className={s.year}>
       <div className={s.copy}>
         <h2><Count to={total} /></h2>
-        <p>contributions on GitHub this year. 40% of them in December, so I may have found a new hobby.</p>
+        <p>{say.year}</p>
       </div>
       <div className={s.months} aria-hidden>
         {months.map(([name, n], i) => (
@@ -66,7 +70,7 @@ function Day({ visit, use }: Props) {
   const { guess } = visit;
   return (
     <div className={s.day}>
-      <h2>{!guess ? "Guess my busiest day." : guess === "Wednesday" ? "Wednesday. You got it." : `Not ${guess}. It's Wednesday.`}</h2>
+      <h2>{!guess ? "Guess my busiest day." : guess === busiest ? `${busiest}. You got it.` : `Not ${guess}. It’s ${busiest}.`}</h2>
       <div className={s.days}>
         {weekdays.map(([name, n], i) => (
           <button key={name} disabled={!!guess} data-pick={guess === name} style={late(i)} onClick={() => use(() => ({ guess: name }))}>
@@ -85,10 +89,10 @@ function Hour() {
   return (
     <div className={s.hour}>
       <div className={s.copy}>
-        <h2>10 pm</h2>
-        <p>is my peak hour for open source. Nobody books a meeting at 10 pm.</p>
+        <h2>{peak}</h2>
+        <p>{say.hour}</p>
       </div>
-      <svg viewBox="-110 -110 220 220" role="img" aria-label="Commits by hour of the day, with the peak at 10 pm">
+      <svg viewBox="-110 -110 220 220" role="img" aria-label={`Commits by hour of the day, with the peak at ${peak}`}>
         {hours.map((n, h) => (
           <line key={h} x1="0" x2="0" y1="-30" y2={-34 - (n / max) * 62} transform={`rotate(${h * 15})`} data-peak={n === max} style={late(h, 35, 300)} pathLength={1} />
         ))}
@@ -110,7 +114,7 @@ function Top({ go }: Props) {
           </li>
         ))}
       </ol>
-      <p>Yes, number one is my settings files.</p>
+      <p>{say.top}</p>
     </div>
   );
 }
@@ -119,7 +123,7 @@ function Simroll({ use }: Props) {
   return (
     <div className={s.simroll}>
       <Looks onLook={(look) => use(() => ({ look }))} />
-      <div><h2>Simroll</h2><p>One photo, six film looks. Pick your favorite.</p><a href={links.simroll}>Try it on your own photo</a></div>
+      <div><h2>Simroll</h2><p>{say.simroll}</p><a href={outside("simroll")}>Try it on your own photo</a></div>
     </div>
   );
 }
@@ -129,7 +133,7 @@ function Snitchy({ use }: Props) {
     <div className={s.snitchy}>
       <h2>Snitchy</h2>
       <Pigeon className={s.pigeon} line={s.line} onHear={() => use((v) => ({ gossip: v.gossip + 1 }))} />
-      <p>Tells you what your Mac is up to on the network. Tap the pigeon, it knows more. <a href={links.snitchy}>Get Snitchy</a></p>
+      <p>{say.snitchy} <a href={outside("snitchy")}>Get Snitchy</a></p>
     </div>
   );
 }
@@ -137,7 +141,7 @@ function Snitchy({ use }: Props) {
 function Film({ use }: Props) {
   return (
     <div className={s.film}>
-      <p>What the f*** should you watch tonight? <a href={links.wtfsiw}>Ask wtfsiw</a></p>
+      <p>{say.wtfsiw} <a href={outside("wtfsiw")}>Ask wtfsiw</a></p>
       <Watch onPick={(film) => use(() => ({ film }))} />
     </div>
   );
@@ -146,8 +150,8 @@ function Film({ use }: Props) {
 function Tools({ use }: Props) {
   return (
     <div className={s.tools} onClick={(e) => (e.target as Element).closest("button") && use(() => ({}))}>
-      <article><h2><a href="https://github.com/asamgx/storix">Storix</a></h2><p>Where your disk space went</p><Disk /></article>
-      <article><h2><a href="https://github.com/asamgx/brewsync">BrewSync</a></h2><p>The same apps on every Mac</p><Brew /></article>
+      <article><h2><a href={outside("storix")}>Storix</a></h2><p>{say.storix}</p><Disk /></article>
+      <article><h2><a href={outside("brewsync")}>BrewSync</a></h2><p>{say.brewsync}</p><Brew /></article>
     </div>
   );
 }
@@ -156,7 +160,7 @@ function Work({ use }: Props) {
   const [open, setOpen] = useState(1);
   return (
     <div className={s.work}>
-      <h2>I&apos;ve had three eras</h2>
+      <h2>{say.work}</h2>
       <div>
         {eras.map((e, i) => (
           <button key={e.name} aria-expanded={open === i} style={late(i, 120)} onClick={() => { setOpen(i); use(() => ({})); }}>
@@ -175,12 +179,12 @@ function Hi({ go }: Props) {
     <div className={s.hi}>
       <Pyramid className={s.pyramid} weight={6} />
       <nav aria-label="Links">
-        <a href={links.github}>GitHub</a>
-        <a href="https://www.linkedin.com/in/andrewsameh/">LinkedIn</a>
-        <a href="#hi">Resume</a>
+        <a href={me.github}>GitHub</a>
+        <a href={me.linkedin}>LinkedIn</a>
+        <Link href="/lab/resume">Resume</Link>
         <button onClick={() => go("start")}>Play again</button>
       </nav>
-      <a className={s.big} href={links.email}>Say hi</a>
+      <a className={s.big} href={`mailto:${me.email}`}>Say hi</a>
     </div>
   );
 }

@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "todo": "grep -rn --include='*.ts' --include='*.mdx' TODO content",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit"
   },

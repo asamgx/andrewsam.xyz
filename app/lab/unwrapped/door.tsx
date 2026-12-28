@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { months } from "./data";
+import { months } from "@/content/numbers";
 import { Glow, type View } from "./glow";
 import s from "./door.module.css";
 

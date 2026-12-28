@@ -13,20 +13,22 @@
 .track .simroll { width: min(86vw, 1360px); padding: 0; background: #000; }
 .simroll > a { position: absolute; left: 2.4vw; bottom: 2.6vw; color: #fff; text-shadow: 0 2px 22px #0007; pointer-events: none; }
 .simroll [class*="looks"] span { top: 14px; bottom: auto; }
-.snitchy { width: min(70vw, 1100px); background: var(--pigeon, #1b1b2e); color: #c9aaf8; }
+.snitchy { width: min(70vw, 1100px); }
+.plain { width: min(58vw, 900px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.plain img { width: 100%; height: auto; min-height: 0; object-fit: contain; object-position: 0 100%; border-radius: 8px; }
 .line { margin-top: 3vh; font-size: min(2.3vw, 32px); line-height: 1.15; letter-spacing: -.025em; max-width: 11.5em; color: #fff; font-weight: 600; }
 .pigeon { position: absolute; right: 0; bottom: 0; height: 74%; aspect-ratio: 690 / 600; cursor: pointer; transform-origin: 60% 100%; transition: transform .35s cubic-bezier(.2, 1.6, .4, 1); }
 .pigeon img { width: 100%; height: 100%; image-rendering: pixelated; }
 .pigeon:hover { transform: translateX(-3%) rotate(-3deg); }
-.wtfsiw { width: min(72vw, 1120px); background: var(--watch); color: var(--on-watch); display: flex; flex-direction: column; justify-content: space-between; font-size: min(9vw, 17vh); font-weight: 800; letter-spacing: -.045em; }
+.wtfsiw { width: min(72vw, 1120px); display: flex; flex-direction: column; justify-content: space-between; font-size: min(9vw, 17vh); font-weight: 800; letter-spacing: -.045em; }
 .track .wtfsiw a > p { font-size: min(2.3vw, 32px); font-weight: 700; margin: 0; letter-spacing: -.03em; }
-.storix { width: min(64vw, 1000px); background: var(--disk); color: var(--on-disk); display: flex; flex-direction: column; }
+.storix { width: min(64vw, 1000px); display: flex; flex-direction: column; }
 .disk { flex: 1; display: flex; gap: 5px; margin-top: 4vh; min-height: 0; }
 .disk div { flex-basis: 0; min-width: 0; background: var(--block); color: var(--on-block); display: flex; align-items: flex-end; padding: 12px; transition: flex-grow .5s cubic-bezier(.2, .8, .2, 1), background .3s; }
 .disk div:hover { flex-grow: 60 !important; background: var(--pick); color: var(--on-pick); }
 .disk span { font-size: 16px; font-weight: 700; line-height: 1.1; }
 .storix small { font-size: 14px; margin-top: 10px; }
-.brewsync { width: min(58vw, 900px); background: var(--sheet); display: flex; flex-direction: column; justify-content: space-between; }
+.brewsync { width: min(58vw, 900px); display: flex; flex-direction: column; justify-content: space-between; }
 .brew { display: grid; grid-template-columns: 1fr auto 1fr; gap: 26px; align-items: center; }
 .brew ul { background: var(--inset); padding: 18px 20px; font-size: min(2vw, 26px); line-height: 1.55; font-weight: 700; letter-spacing: -.03em; }
 .brew li { transition: opacity .3s, translate .4s cubic-bezier(.2, 1.4, .4, 1); }

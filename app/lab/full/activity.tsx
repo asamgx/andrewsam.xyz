@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PlayMyYear } from "../unwrapped/door";
-import data from "./activity.json";
+import data from "@/content/activity.json";
 import s from "./full.module.css";
 
 const start = new Date(`${data.start}T00:00:00Z`);

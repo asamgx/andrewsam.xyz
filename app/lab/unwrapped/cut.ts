@@ -1,10 +1,10 @@
 import { useSyncExternalStore } from "react";
+import { show } from "@/content/unwrapped";
 import type { StoryId } from "./data";
 
 // Which stories are in, kept in this browser only.
 const key = "unwrapped-stories";
-// The show for now. To be settled once the content is final.
-const chosen: string[] = ["start", "year", "day", "hour", "stars", "top", "simroll", "snitchy", "wtfsiw", "tools", "you", "hi"] satisfies StoryId[];
+const chosen: string[] = show;
 let raw: string | null = null;
 let saved = chosen;
 
