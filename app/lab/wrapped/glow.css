@@ -1,0 +1,14 @@
+/* The contour colors for each palette, from the edge of a shape to its peak. */
+:root, :root[data-palette="sunflower"] { --g1: #6a2bd9; --g2: #ff5b3a; --g3: #ffc936; --g4: #d8ffe6; }
+:root[data-palette="pigeon"] { --g1: #3f4fd8; --g2: #c9aaf8; --g3: #ffb27a; --g4: #fff4ea; }
+:root[data-palette="velvia"] { --g1: #0a7a50; --g2: #7fe6b4; --g3: #f8a0c0; --g4: #f0583c; }
+:root[data-palette="desert"] { --g1: #1c5fdc; --g2: #8cc3f2; --g3: #f0895a; --g4: #ffe6bd; }
+:root[data-look="glow"] .unwrapped {
+  color-scheme: dark;
+  --page: #09090c; --ink: #f7f5f1; --soft: #b9b6c0; --sheet: #17171d; --inset: #17171d;
+  --plain: transparent; --hero: transparent; --pulse: transparent; --watch: transparent; --disk: transparent; --snitchy: transparent;
+  --name: #f7f5f1; --text: #f7f5f1; --art: #f7f5f1; --on-pulse: #f7f5f1; --on-watch: #f7f5f1; --on-disk: #f7f5f1; --on-snitchy: #f7f5f1;
+  --block: #f7f5f1; --on-block: #09090c; --pick: var(--g3); --on-pick: #09090c; --mark: var(--g3);
+}
+:root[data-look="glow"] .unwrapped :is(p, nav, header, li > span) { text-shadow: 0 0 5px #09090c, 0 0 14px #09090c, 0 0 26px #09090c; }
+:root[data-look="glow"] .unwrapped dialog p { text-shadow: none; }

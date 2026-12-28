@@ -88,8 +88,9 @@
 .you h2 { font-size: min(8.4vw, 15vh); max-width: 7em; margin-bottom: 5vh; }
 .you .copy p { font-size: 16px; margin-top: 16px; }
 .card { position: relative; container-type: size; height: min(76vh, 760px); aspect-ratio: 4 / 5; background: var(--hero); color: var(--name); padding: 6cqw; display: flex; flex-direction: column; rotate: 3deg; animation: deal .7s .3s cubic-bezier(.2, 1.2, .3, 1) both; }
+.card > *:not(canvas) { position: relative; }
 .card > * { font-size: 3.7cqw; }
-.card svg { position: absolute; right: 5cqw; top: 41cqw; width: 32cqw; }
+.card > svg:not(canvas) { position: absolute; right: 5cqw; top: 41cqw; width: 32cqw; }
 .card { padding: 0; }
 .card h3 { font-size: 15.5cqw; padding: 6cqw 6cqw 0 5cqw; }
 .card h3 span { display: block; }
@@ -163,3 +164,31 @@
   .big { left: 14px; bottom: 20vh; }
 }
 @media (prefers-reduced-motion: reduce) { .start *, .year *, .day *, .hour *, .top *, .snitchy *, .work *, .you *, .hi * { animation: none !important; transition: none !important; } }
+
+/* Glow look: wide type that stretches into place, and thin marks over the landscape. */
+:global([data-look="glow"]) :is(.start h1, .year h2, .day h2, .hour h2, .top h2, .simroll h2, .snitchy h2, .tools h2, .work h2, .you h2, .you h3, .big, .film [class*="title"]) { font-family: var(--wide); font-weight: 850; font-stretch: 108%; letter-spacing: -.055em; animation: stretch 1s .1s cubic-bezier(.2, .9, .2, 1) backwards; }
+@keyframes stretch { from { font-stretch: 62%; } }
+:global([data-look="glow"]) .months i { width: 2px; align-self: center; }
+:global([data-look="glow"]) .months span { text-align: center; }
+:global([data-look="glow"]) .hour line { stroke-width: 1; }
+:global([data-look="glow"]) .hour line[data-peak="true"] { stroke: var(--ink); stroke-width: 3; }
+:global([data-look="glow"]) .work button { background: #09090cd9; color: var(--ink); }
+:global([data-look="glow"]) .work button[aria-expanded="true"] { background: var(--ink); color: var(--page); }
+:global([data-look="glow"]) .start .pyramid { display: none; }
+:global([data-look="glow"]) .hi .pyramid { display: none; }
+:global([data-look="glow"]) .card { background: #09090c; color: #f7f5f1; }
+:global([data-look="glow"]) .card svg { display: none; }
+.map { position: absolute; inset: 0; width: 100%; height: 100%; }
+:global([data-look="flat"]) .map { display: none; }
+@media (prefers-reduced-motion: reduce) { :global([data-look="glow"]) * { animation: none !important; } }
+:global([data-look="glow"]) .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 47%, #09090ce6 61%); }
+:global([data-look="glow"]) .card :is(h3, p, dl) { z-index: 1; }
+:global([data-look="glow"]) :is(.top li a, .top li button, .days button, .work strong) { font-family: var(--wide); font-weight: 850; font-stretch: 104%; letter-spacing: -.055em; }
+:global([data-look="glow"]) .work strong { font-size: min(4vw, 8vh); }
+@media (max-width: 760px) {
+  :global([data-look="glow"]) .start h1 { font-size: 15.6vw; }
+  :global([data-look="glow"]) .top li:first-child :is(a, button) { font-size: 16vw; }
+  :global([data-look="glow"]) .work strong { font-size: 9vw; }
+  :global([data-look="glow"]) .year h2 { font-size: 30vw; }
+}
+:global([data-look="glow"]) .card h3 { font-size: 12.4cqw; }

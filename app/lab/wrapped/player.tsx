@@ -1,45 +1,62 @@
 "use client";
 
 import { useEffect, useReducer, useRef, useState } from "react";
-import { stories, type Visit } from "./data";
+import { useCut, useLook } from "./cut";
+import { hours, months, stories, type StoryId, type Visit } from "./data";
+import { Glow } from "./glow";
 import { Story } from "./stories";
 import s from "./player.module.css";
 
 type State = {
   /** The story on screen, with the one it is covering underneath. */
-  layers: { i: number; id: number }[];
+  layers: { story: StoryId; id: number }[];
   touched: boolean;
   startedAt: number;
   visit: Visit;
 };
-type Action = { type: "go"; to: number; now: number } | { type: "use"; change: (v: Visit) => Partial<Visit> };
+type Action = { type: "go"; to: StoryId; now: number } | { type: "use"; change: (v: Visit) => Partial<Visit> };
 
 function reduce(state: State, action: Action): State {
   if (action.type === "use") return { ...state, touched: true, visit: { ...state.visit, ...action.change(state.visit) } };
   const last = state.layers[state.layers.length - 1];
-  if (action.to === last.i || !stories[action.to]) return state;
+  if (action.to === last.story) return state;
   const startedAt = state.startedAt || action.now;
-  const seconds = stories[action.to].id === "you" ? Math.max(1, Math.round((action.now - startedAt) / 1000)) : state.visit.seconds;
-  return { layers: [last, { i: action.to, id: last.id + 1 }], touched: false, startedAt, visit: { ...state.visit, seconds } };
+  const seconds = action.to === "you" ? Math.max(1, Math.round((action.now - startedAt) / 1000)) : state.visit.seconds;
+  return { layers: [last, { story: action.to, id: last.id + 1 }], touched: false, startedAt, visit: { ...state.visit, seconds } };
 }
 
-const find = (id: string) => stories.findIndex((x) => x.id === id);
+const clock = () => Date.now();
+
+const byId = (id: string) => stories.find((x) => x.id === id);
+
+// Two stories lend their numbers to the landscape behind them.
+const scale = (n: readonly number[]) => n.map((v) => v / Math.max(...n));
+const heights: Partial<Record<StoryId, number[]>> = { year: scale(months.map((m) => m[1])), hour: scale(hours) };
 
 export function Player({ className }: { className: string }) {
-  const [state, dispatch] = useReducer(reduce, { layers: [{ i: 0, id: 0 }], touched: false, startedAt: 0, visit: { seconds: 0, gossip: 0 } });
+  const [state, dispatch] = useReducer(reduce, { layers: [{ story: "start", id: 0 }], touched: false, startedAt: 0, visit: { seconds: 0, gossip: 0 } });
   const [paused, setPaused] = useState(false);
   const [pressing, setPressing] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
   const press = useRef({ at: 0, x: 0, y: 0 });
   const wheel = useRef(0);
   const now = state.layers[state.layers.length - 1];
-  const story = stories[now.i];
+  const story = byId(now.story) ?? stories[0];
+  const cut = useCut();
+  const glow = useLook() === "glow";
+  const list = stories.filter((x) => cut.includes(x.id) || x.id === now.story);
+  const i = list.findIndex((x) => x.id === now.story);
+  const before = list[i - 1]?.id;
+  const after = list[i + 1]?.id;
 
-  const go = (to: number) => dispatch({ type: "go", to, now: Date.now() });
+  const go = (to?: StoryId) => to && dispatch({ type: "go", to, now: clock() });
 
   // Every story has its own link, such as #simroll.
   useEffect(() => {
-    const read = () => dispatch({ type: "go", to: find(location.hash.slice(1)), now: Date.now() });
+    const read = () => {
+      const to = byId(location.hash.slice(1));
+      if (to) dispatch({ type: "go", to: to.id, now: Date.now() });
+    };
     read();
     addEventListener("hashchange", read);
     return () => removeEventListener("hashchange", read);
@@ -51,8 +68,8 @@ export function Player({ className }: { className: string }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (menu.current?.open || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "ArrowRight") dispatch({ type: "go", to: now.i + 1, now: Date.now() });
-      if (e.key === "ArrowLeft") dispatch({ type: "go", to: now.i - 1, now: Date.now() });
+      const to = e.key === "ArrowRight" ? after : e.key === "ArrowLeft" ? before : undefined;
+      if (to) dispatch({ type: "go", to, now: Date.now() });
       if (e.key === " " && !(e.target as Element).closest("button, a")) {
         e.preventDefault();
         setPaused((p) => !p);
@@ -60,13 +77,13 @@ export function Player({ className }: { className: string }) {
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [now.i]);
+  }, [before, after]);
 
   const stopped = paused || pressing;
 
   return (
     <main
-      className={`${s.player} ${className}`}
+      className={`${s.player} unwrapped ${className}`}
       style={{ color: `var(${story.ink})` }}
       onWheel={(e) => {
         const by = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -74,9 +91,10 @@ export function Player({ className }: { className: string }) {
         // One story per scroll gesture, however long the trackpad keeps coasting.
         const quiet = e.timeStamp - wheel.current > 160;
         wheel.current = e.timeStamp;
-        if (quiet) go(now.i + Math.sign(by));
+        if (quiet) go(by > 0 ? after : before);
       }}
     >
+      {glow && <Glow className={s.glow} view={story.glow} data={heights[story.id]} paused={paused} />}
       <div
         className={s.stage}
         onPointerDown={(e) => {
@@ -88,46 +106,49 @@ export function Player({ className }: { className: string }) {
         onPointerLeave={() => setPressing(false)}
         onTouchEnd={(e) => {
           const dx = e.changedTouches[0].clientX - press.current.x;
-          if (Math.abs(dx) > 50) go(now.i - Math.sign(dx));
+          if (Math.abs(dx) > 50) go(dx < 0 ? after : before);
         }}
         onClick={(e) => {
           const held = e.timeStamp - press.current.at > 350;
           const moved = Math.abs(e.clientX - press.current.x) > 12;
           if (held || moved || (e.target as Element).closest("button, a")) return;
-          go(now.i + (e.clientX < innerWidth * 0.3 ? -1 : 1));
+          go(e.clientX < innerWidth * 0.3 ? before : after);
         }}
       >
-        {state.layers.map(({ i, id }) => (
-          <section
-            key={id}
-            className={s.layer}
-            data-first={id === 0}
-            inert={id !== now.id}
-            aria-label={stories[i].title}
-            style={{ background: `var(${stories[i].bg})`, color: `var(${stories[i].ink})` }}
-          >
-            <Story id={stories[i].id} visit={state.visit} go={(to) => go(find(to))} use={(change) => dispatch({ type: "use", change })} />
-          </section>
-        ))}
+        {state.layers.map((layer) => {
+          const x = byId(layer.story) ?? stories[0];
+          return (
+            <section
+              key={layer.id}
+              className={s.layer}
+              data-first={layer.id === 0}
+              inert={layer.id !== now.id}
+              aria-label={x.title}
+              style={{ background: `var(${x.bg})`, color: `var(${x.ink})` }}
+            >
+              <Story id={x.id} visit={state.visit} go={(to) => go(to === "next" ? after : byId(to)?.id)} use={(change) => dispatch({ type: "use", change })} />
+            </section>
+          );
+        })}
       </div>
 
       <header className={s.top}>
         <div className={s.progress} aria-hidden>
-          {stories.map((x, i) => (
+          {list.map((x, n) => (
             <i key={x.id}>
-              {i <= now.i && (
+              {n <= i && (
                 <b
-                  key={i === now.i ? now.id : "done"}
-                  data-running={i === now.i && !!x.seconds && !state.touched}
+                  key={n === i ? now.id : "done"}
+                  data-running={n === i && !!x.seconds && !state.touched}
                   style={{ animationDuration: `${x.seconds}s`, animationPlayState: stopped ? "paused" : "running" }}
-                  onAnimationEnd={() => go(now.i + 1)}
+                  onAnimationEnd={() => go(after)}
                 />
               )}
             </i>
           ))}
         </div>
         <div className={s.bar}>
-          <button onClick={() => go(0)}>Andrew, unwrapped</button>
+          <button onClick={() => go("start")}>Andrew, unwrapped</button>
           <span>
             <button onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>
             <button onClick={() => { setPaused(true); menu.current?.showModal(); }}>All stories</button>
@@ -135,21 +156,21 @@ export function Player({ className }: { className: string }) {
         </div>
       </header>
 
-      <p className={s.quiet} aria-live="polite">{story.title}, {now.i + 1} of {stories.length}</p>
-      {now.i > 0 && <button className={`${s.step} ${s.back}`} onClick={() => go(now.i - 1)}>Back</button>}
-      {now.i < stories.length - 1 && now.i > 0 && <button className={`${s.step} ${s.next}`} onClick={() => go(now.i + 1)}>Next</button>}
+      <p className={s.quiet} aria-live="polite">{story.title}, {i + 1} of {list.length}</p>
+      {before && <button className={`${s.step} ${s.back}`} onClick={() => go(before)}>Back</button>}
+      {before && after && <button className={`${s.step} ${s.next}`} onClick={() => go(after)}>Next</button>}
 
       <dialog ref={menu} className={s.menu} aria-label="All stories" onClose={() => setPaused(false)} onClick={(e) => e.target === e.currentTarget && menu.current?.close()}>
         <div>
           <button className={s.close} onClick={() => menu.current?.close()}>Close</button>
           <ul>
-            {stories.map((x, i) => (
+            {list.map((x, n) => (
               <li key={x.id}>
-                <button aria-current={i === now.i ? "true" : undefined} onClick={() => { menu.current?.close(); go(i); }}>{x.title}</button>
+                <button aria-current={n === i ? "true" : undefined} onClick={() => { menu.current?.close(); go(x.id); }}>{x.title}</button>
               </li>
             ))}
           </ul>
-          <p>In a hurry? <a href="/lab/full">See it as a normal page</a></p>
+          <p><a href="/lab/wrapped/pick">Choose what goes in</a> or <a href="/lab/full">see it as a normal page</a></p>
         </div>
       </dialog>
     </main>

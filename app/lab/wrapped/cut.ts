@@ -1,0 +1,43 @@
+import { useSyncExternalStore } from "react";
+import { stories, type StoryId } from "./data";
+
+// Which stories are in, kept in this browser only.
+const key = "unwrapped-cut";
+const everything: string[] = stories.map((x) => x.id);
+let raw: string | null = null;
+let saved = everything;
+
+function read() {
+  const next = localStorage.getItem(key);
+  if (next !== raw) {
+    raw = next;
+    saved = next ? next.split(",") : everything;
+  }
+  return saved;
+}
+
+function subscribe(update: () => void) {
+  addEventListener("storage", update);
+  addEventListener(key, update);
+  return () => {
+    removeEventListener("storage", update);
+    removeEventListener(key, update);
+  };
+}
+
+/** Ids of the chosen stories and ideas. */
+export const useCut = () => useSyncExternalStore(subscribe, read, () => everything);
+
+export function saveCut(ids: string[]) {
+  localStorage.setItem(key, ids.join(","));
+  dispatchEvent(new Event(key));
+}
+
+function watchLook(update: () => void) {
+  const observer = new MutationObserver(update);
+  observer.observe(document.documentElement, { attributeFilter: ["data-look"] });
+  return () => observer.disconnect();
+}
+export const useLook = () => useSyncExternalStore(watchLook, () => document.documentElement.dataset.look, () => "glow");
+
+export type { StoryId };

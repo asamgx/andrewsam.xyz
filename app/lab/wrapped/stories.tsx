@@ -7,11 +7,12 @@ import { Looks } from "../looks";
 import { Pigeon } from "../pigeon";
 import { Pyramid } from "../pyramid";
 import { Watch } from "../watch";
-import { eras, hours, months, stories, top, total, weekdays, type Visit } from "./data";
+import { eras, hours, months, top, total, weekdays, type StoryId, type Visit } from "./data";
+import { Built, Hello, Languages, Now, School, Stars, Streak, Voice } from "./more";
 import { You } from "./you";
 import s from "./stories.module.css";
 
-type Props = { visit: Visit; go: (id: string) => void; use: (change: (v: Visit) => Partial<Visit>) => void };
+export type Props = { visit: Visit; go: (id: string) => void; use: (change: (v: Visit) => Partial<Visit>) => void };
 
 const late = (i: number, step = 60, from = 350) => ({ animationDelay: `${from + i * step}ms` });
 
@@ -38,7 +39,7 @@ function Start({ go }: Props) {
       <Pyramid className={s.pyramid} weight={6} />
       <p>One year of an engineer in Cairo, told the way your music app does it every December.</p>
       <h1>Andrew,<br />unwrapped</h1>
-      <button className={s.button} onClick={() => go("year")}>Unwrap it</button>
+      <button className={s.button} onClick={() => go("next")}>Unwrap it</button>
     </div>
   );
 }
@@ -184,11 +185,12 @@ function Hi({ go }: Props) {
   );
 }
 
-const views: Record<(typeof stories)[number]["id"], (p: Props) => React.ReactNode> = {
+const views: Record<StoryId, (p: Props) => React.ReactNode> = {
+  hello: Hello, streak: Streak, languages: Languages, stars: Stars, voice: Voice, built: Built, school: School, now: Now,
   start: Start, year: Year, day: Day, hour: Hour, top: Top, simroll: Simroll, snitchy: Snitchy, wtfsiw: Film, tools: Tools, work: Work, you: You, hi: Hi,
 };
 
-export function Story({ id, ...props }: Props & { id: keyof typeof views }) {
+export function Story({ id, ...props }: Props & { id: StoryId }) {
   const View = views[id];
   return <View {...props} />;
 }

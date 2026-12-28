@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { Pyramid } from "../pyramid";
 import type { Visit } from "./data";
+import { Glow, type View } from "./glow";
 import s from "./stories.module.css";
 
 function read(v: Visit) {
@@ -14,7 +15,12 @@ function read(v: Visit) {
   return ["The Quiet One", "You watched, you touched nothing. I respect it."];
 }
 
-const time = (n: number) => (n < 60 ? `${n} seconds` : `${Math.floor(n / 60)} min ${n % 60} s`);
+const time = (n: number) => (n < 60 ? `${n} ${n === 1 ? "second" : "seconds"}` : `${Math.floor(n / 60)} min ${n % 60} s`);
+
+const map: View = [0, 0.5, 0.62, 0.85, 0.56, 0.3];
+
+/** Same visit, same map. A different visit gives a different one. */
+const seed = (v: Visit) => [...JSON.stringify(v)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) / 10;
 
 /** The visitor's own card. It is worked out in the browser and never sent anywhere. */
 export function You({ visit }: { visit: Visit }) {
@@ -39,6 +45,16 @@ export function You({ visit }: { visit: Visit }) {
     const font = (weight: number, size: number) => { c.font = `${weight} ${size}px ${css.fontFamily}`; c.letterSpacing = `${size * -0.035}px`; };
     c.fillStyle = css.backgroundColor;
     c.fillRect(0, 0, 1080, 1350);
+    const art = el.querySelector("canvas");
+    const glow = document.documentElement.dataset.look === "glow";
+    if (glow && art) {
+      c.drawImage(art, 0, 0, 1080, 1350);
+      const shade = c.createLinearGradient(0, 640, 0, 820);
+      shade.addColorStop(0, "#09090c00");
+      shade.addColorStop(1, "#09090ce6");
+      c.fillStyle = shade;
+      c.fillRect(0, 0, 1080, 1350);
+    }
     c.fillStyle = c.strokeStyle = css.color;
     font(800, 172);
     name.split(" ").forEach((w, i) => c.fillText(w, 64, 220 + i * 160, 950));
@@ -58,7 +74,7 @@ export function You({ visit }: { visit: Visit }) {
     font(800, 38);
     c.fillText("andrewsam.xyz", 72, 1296);
     const path = el.querySelector("path")?.getAttribute("d");
-    if (path) {
+    if (path && !glow) {
       c.translate(640, 380);
       c.scale(1.85, 1.85);
       c.lineWidth = 7;
@@ -83,6 +99,7 @@ export function You({ visit }: { visit: Visit }) {
         <p>Made in your browser. Nothing was sent or stored.</p>
       </div>
       <div ref={card} className={s.card}>
+        <Glow className={s.map} view={map} seed={seed(visit)} />
         <Pyramid weight={7} />
         <h3>{name.split(" ").map((w) => <span key={w}>{w} </span>)}</h3>
         <p>{line}</p>

@@ -1,6 +1,7 @@
 @property --slat { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
-.player { --photo: #111; --on-photo: #fff; --snitchy: #1b1b2e; --on-snitchy: #c9aaf8; position: fixed; inset: 0; overflow: hidden; user-select: none; transition: color .3s .2s; }
+.player { background: var(--page); --plain: var(--page); --photo: #111; --on-photo: #fff; --snitchy: #1b1b2e; --on-snitchy: #c9aaf8; position: fixed; inset: 0; overflow: hidden; user-select: none; transition: color .3s .2s; }
 .player :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.glow { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage { position: absolute; inset: 0; touch-action: none; cursor: pointer; }
 .layer { position: absolute; inset: 0; overflow: hidden; }
 /* Each story opens in six slats, like the six film looks in Simroll. */
@@ -27,9 +28,9 @@
 .menu { margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--ink); color: var(--page); overflow: auto; }
 .menu > div { min-height: 100%; padding: 26px 2.6vw 80px; display: flex; flex-direction: column; }
 .close { align-self: flex-end; font-size: 16px; font-weight: 700; padding: 8px 0; cursor: pointer; }
-.menu ul { columns: 2; column-gap: 4vw; margin: auto 0; }
+.menu ul { columns: 3; column-gap: 3vw; margin: auto 0; }
 .menu li { break-inside: avoid; }
-.menu li button { font-size: min(5.4vw, 10.5vh); line-height: 1.12; font-weight: 800; letter-spacing: -.045em; text-align: left; cursor: pointer; transition: translate .25s cubic-bezier(.2, .8, .2, 1); }
+.menu li button { font-size: min(3.3vw, 8.5vh); line-height: 1.2; font-weight: 800; letter-spacing: -.045em; text-align: left; cursor: pointer; transition: translate .25s cubic-bezier(.2, .8, .2, 1); }
 .menu li button:hover { translate: 12px 0; }
 .menu li button[aria-current] { color: var(--pick); }
 .menu p { font-size: 18px; margin-top: 24px; }
@@ -41,6 +42,12 @@
   .back { left: 18px; } .next { right: 18px; }
   .menu > div { padding: 20px 18px 90px; }
   .menu ul { columns: 1; }
-  .menu li button { font-size: min(9.6vw, 5.4vh); }
+  .menu li button { font-size: min(7.6vw, 3.5vh); }
 }
 @media (prefers-reduced-motion: reduce) { .layer:not([data-first="true"]), .progress b[data-running="true"] { animation: none; } }
+
+/* In the glow look the landscape does the transition, so the words only fade. */
+:global([data-look="glow"]) .layer { mask: none; animation: arrive .6s .15s both; }
+:global([data-look="glow"]) .layer[inert] { opacity: 0; animation: leave .25s both; }
+@keyframes arrive { from { opacity: 0; } }
+@keyframes leave { from { opacity: 1; } }
