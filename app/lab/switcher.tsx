@@ -6,10 +6,9 @@ import { useEffect } from "react";
 import s from "./switcher.module.css";
 
 const options = [
-  ["prism", "Prism"],
-  ["board", "Board"],
-  ["type", "Big type"],
-  ["ask", "Ask"],
+  ["strip", "Strip"],
+  ["posters", "Posters"],
+  ["quiet", "Quiet page"],
 ] as const;
 
 export function Switcher() {

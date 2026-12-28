@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function Lab() {
-  redirect("/lab/prism");
+  redirect("/lab/strip");
 }

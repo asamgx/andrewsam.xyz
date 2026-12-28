@@ -1,0 +1,9 @@
+.looks { position: relative; display: flex; width: 100%; height: 100%; container-type: size; overflow: hidden; }
+.looks button { position: relative; flex: 1 1 0; min-width: 0; height: 100%; overflow: hidden; cursor: crosshair; transition: flex-grow .6s cubic-bezier(.2, .8, .2, 1); }
+.looks button + button { border-left: 2px solid #fff; }
+.looks button[data-open="true"] { flex-grow: 5; }
+.looks img { object-fit: cover; }
+.looks span { position: absolute; left: 14px; bottom: 12px; color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; text-shadow: 0 1px 8px #0009; opacity: 0; transition: opacity .2s; }
+.looks button[data-open="true"] span { opacity: 1; }
+.looks button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+@media (prefers-reduced-motion: reduce) { .looks button { transition: none; } }

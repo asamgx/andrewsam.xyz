@@ -1,0 +1,8 @@
+.watch { display: grid; gap: .28em; font-size: inherit; }
+.title { font-size: 1em; line-height: .95; animation: flip .35s cubic-bezier(.2, .8, .2, 1); }
+.moods { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 17px; line-height: 1.4; letter-spacing: 0; }
+.moods button { padding: 6px 0; cursor: pointer; border-bottom: 2px solid transparent; font-weight: 500; opacity: .7; }
+.moods button:hover, .moods button[aria-pressed="true"] { border-color: currentColor; opacity: 1; }
+.moods button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@keyframes flip { from { transform: translateY(.35em) rotateX(-70deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .title { animation: none; } }

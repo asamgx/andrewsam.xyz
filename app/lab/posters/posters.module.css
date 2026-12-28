@@ -1,0 +1,58 @@
+.page { background: #ffc936; color: #16141f; }
+.page section { position: sticky; top: 0; height: 100dvh; min-height: 560px; overflow: hidden; padding: 26px 2.6vw; }
+.page h1, .page h2 { font-weight: 800; letter-spacing: -.04em; line-height: .82; }
+.page p { font-size: clamp(17px, 1.6vw, 24px); line-height: 1.32; letter-spacing: -.015em; font-weight: 500; }
+.page :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.intro { background: #ffc936; display: flex; flex-direction: column; justify-content: space-between; }
+.intro header { display: flex; gap: 28px; font-size: 18px; font-weight: 600; }
+.intro header a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.intro p { max-width: 25em; margin-top: auto; margin-bottom: 5vh; }
+.intro h1 { font-size: 15.1vw; margin: 0 0 .1em -.05em; white-space: nowrap; }
+.pyramid { position: absolute; right: 2vw; top: 3vh; height: 56vh; }
+.page .simroll { padding: 0; background: #000; color: #fff; }
+.over { position: absolute; inset: auto 2.6vw 5vh; pointer-events: none; text-shadow: 0 2px 26px #0007; }
+.over a { pointer-events: auto; }
+.over p { max-width: 24em; margin-bottom: 3vh; }
+.over h2, .snitchy h2 { font-size: 21vw; margin-left: -.05em; }
+.snitchy { background: #1b1b2e; color: #c9aaf8; }
+.snitchy h2 { line-height: 1.15; margin-top: -4vw; }
+.page .line { position: absolute; left: 2.6vw; bottom: 20vh; max-width: 11em; font-size: clamp(24px, 3.2vw, 50px); line-height: 1.05; letter-spacing: -.035em; font-weight: 700; color: #fff; }
+.about { position: absolute; left: 2.6vw; bottom: 5vh; max-width: 24em; }
+.pigeon { position: absolute; right: 0; bottom: 0; height: 72vh; aspect-ratio: 690 / 600; cursor: pointer; transform-origin: 60% 100%; transition: transform .35s cubic-bezier(.2, 1.6, .4, 1); }
+.pigeon img { width: 100%; height: 100%; image-rendering: pixelated; }
+.pigeon:hover { transform: translateX(-3%) rotate(-3deg); }
+.wtfsiw { background: #ff5b3a; display: flex; flex-direction: column; justify-content: space-between; font-size: min(14.5vw, 30vh); font-weight: 800; letter-spacing: -.04em; padding-bottom: 12vh !important; }
+.wtfsiw p { max-width: 24em; }
+.wtfsiw p a { text-decoration: underline; text-underline-offset: 4px; }
+.page .wtfsiw div > p { max-width: none; font-size: 1em; line-height: .88; letter-spacing: inherit; font-weight: 800; }
+.more { background: #eceae4; }
+.more ul { height: 100%; display: flex; flex-direction: column; justify-content: space-evenly; padding-bottom: 7vh; }
+.more li { display: flex; justify-content: space-between; align-items: flex-end; gap: 4vw; }
+.more h2 { font-size: min(9.6vw, 17vh); white-space: nowrap; }
+.more li p { width: 17em; flex: none; }
+.more a:hover, .over a:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .08em; }
+.end { background: #ffc936; }
+.end > a { position: absolute; left: 1.6vw; bottom: 12vh; font-size: 29vw; line-height: .75; font-weight: 800; letter-spacing: -.05em; transition: letter-spacing .45s cubic-bezier(.2, .8, .2, 1); }
+.end > a:hover { letter-spacing: -.02em; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .over h2, .snitchy h2 { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    @keyframes rise { from { transform: translateY(45%); } }
+  }
+}
+@media (max-width: 760px) {
+  .page section { padding: 20px 18px; min-height: 0; }
+  .intro h1 { font-size: 27vw; white-space: normal; margin-bottom: 9vh; }
+  .intro p { margin-bottom: 3vh; }
+  .pyramid { height: 34vh; top: 60px; right: 0; }
+  .over { inset: auto 18px 11vh; }
+  .over h2, .snitchy h2 { font-size: 26vw; }
+  .page .line { bottom: auto; top: calc(26vw + 50px); left: 18px; font-size: 28px; }
+  .about { left: 18px; bottom: auto; top: calc(26vw + 175px); max-width: 17em; }
+  .pigeon { height: auto; width: 92vw; bottom: 64px; }
+  .wtfsiw { font-size: 19vw; }
+  .more li { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .more h2 { font-size: 12.5vw; }
+  .more li p { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .pigeon, .end > a { transition: none; } }
