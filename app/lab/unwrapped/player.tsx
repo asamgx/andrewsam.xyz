@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
 import { useCut, useLook } from "./cut";
+import { useClose } from "./door";
 import { hours, months, stories, type StoryId, type Visit } from "./data";
 import { Glow } from "./glow";
 import { Story } from "./stories";
@@ -14,9 +15,12 @@ type State = {
   startedAt: number;
   visit: Visit;
 };
-type Action = { type: "go"; to: StoryId; now: number } | { type: "use"; change: (v: Visit) => Partial<Visit> };
+type Action = { type: "reset" } | { type: "go"; to: StoryId; now: number } | { type: "use"; change: (v: Visit) => Partial<Visit> };
+
+const fresh: State = { layers: [{ story: "start", id: 0 }], touched: false, startedAt: 0, visit: { seconds: 0, gossip: 0 } };
 
 function reduce(state: State, action: Action): State {
+  if (action.type === "reset") return fresh;
   if (action.type === "use") return { ...state, touched: true, visit: { ...state.visit, ...action.change(state.visit) } };
   const last = state.layers[state.layers.length - 1];
   if (action.to === last.story) return state;
@@ -34,7 +38,7 @@ const scale = (n: readonly number[]) => n.map((v) => v / Math.max(...n));
 const heights: Partial<Record<StoryId, number[]>> = { year: scale(months.map((m) => m[1])), hour: scale(hours) };
 
 export function Player({ className }: { className: string }) {
-  const [state, dispatch] = useReducer(reduce, { layers: [{ story: "start", id: 0 }], touched: false, startedAt: 0, visit: { seconds: 0, gossip: 0 } });
+  const [state, dispatch] = useReducer(reduce, fresh);
   const [paused, setPaused] = useState(false);
   const [pressing, setPressing] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
@@ -50,6 +54,18 @@ export function Player({ className }: { className: string }) {
   const after = list[i + 1]?.id;
 
   const go = (to?: StoryId) => to && dispatch({ type: "go", to, now: clock() });
+
+  const close = useClose();
+
+  // Next.js keeps this page alive after someone leaves. Rewind it, so it opens from the start.
+  useLayoutEffect(() => {
+    const dialog = menu.current;
+    return () => {
+      dialog?.close();
+      setPaused(false);
+      dispatch({ type: "reset" });
+    };
+  }, []);
 
   // Every story has its own link, such as #simroll.
   useEffect(() => {
@@ -70,6 +86,7 @@ export function Player({ className }: { className: string }) {
       if (menu.current?.open || e.metaKey || e.ctrlKey || e.altKey) return;
       const to = e.key === "ArrowRight" ? after : e.key === "ArrowLeft" ? before : undefined;
       if (to) dispatch({ type: "go", to, now: Date.now() });
+      if (e.key === "Escape") close();
       if (e.key === " " && !(e.target as Element).closest("button, a")) {
         e.preventDefault();
         setPaused((p) => !p);
@@ -77,7 +94,7 @@ export function Player({ className }: { className: string }) {
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [before, after]);
+  });
 
   const stopped = paused || pressing;
 
@@ -152,6 +169,7 @@ export function Player({ className }: { className: string }) {
           <span>
             <button onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>
             <button onClick={() => { setPaused(true); menu.current?.showModal(); }}>All stories</button>
+            <button onClick={close}>Close</button>
           </span>
         </div>
       </header>
@@ -170,7 +188,7 @@ export function Player({ className }: { className: string }) {
               </li>
             ))}
           </ul>
-          <p><a href="/lab/wrapped/pick">Choose what goes in</a> or <a href="/lab/full">see it as a normal page</a></p>
+          <p><a href="/lab/unwrapped/pick">Choose what goes in</a></p>
         </div>
       </dialog>
     </main>

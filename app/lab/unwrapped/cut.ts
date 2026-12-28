@@ -1,17 +1,18 @@
 import { useSyncExternalStore } from "react";
-import { stories, type StoryId } from "./data";
+import type { StoryId } from "./data";
 
 // Which stories are in, kept in this browser only.
-const key = "unwrapped-cut";
-const everything: string[] = stories.map((x) => x.id);
+const key = "unwrapped-stories";
+// The show for now. To be settled once the content is final.
+const chosen: string[] = ["start", "year", "day", "hour", "stars", "top", "simroll", "snitchy", "wtfsiw", "tools", "you", "hi"] satisfies StoryId[];
 let raw: string | null = null;
-let saved = everything;
+let saved = chosen;
 
 function read() {
   const next = localStorage.getItem(key);
   if (next !== raw) {
     raw = next;
-    saved = next ? next.split(",") : everything;
+    saved = next ? next.split(",") : chosen;
   }
   return saved;
 }
@@ -26,7 +27,7 @@ function subscribe(update: () => void) {
 }
 
 /** Ids of the chosen stories and ideas. */
-export const useCut = () => useSyncExternalStore(subscribe, read, () => everything);
+export const useCut = () => useSyncExternalStore(subscribe, read, () => chosen);
 
 export function saveCut(ids: string[]) {
   localStorage.setItem(key, ids.join(","));

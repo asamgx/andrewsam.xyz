@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Switcher } from "./switcher";
 import "./palettes.css";
-import "./wrapped/glow.css";
+import "./unwrapped/glow.css";
 
 // Temporary design demos. Delete app/lab before launch.
 export const metadata: Metadata = { title: "Design lab", robots: { index: false } };

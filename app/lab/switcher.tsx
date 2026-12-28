@@ -33,7 +33,7 @@ export function Switcher() {
 
   const look = useSyncExternalStore(subscribe, () => root().dataset.look, () => "glow");
   const pathname = usePathname();
-  const show = pathname === "/lab/wrapped";
+  const show = pathname === "/lab/unwrapped";
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -47,7 +47,7 @@ export function Switcher() {
     return () => removeEventListener("keydown", onKey);
   }, [show]);
 
-  if (pathname === "/lab/wrapped/pick") return null;
+  if (pathname === "/lab/unwrapped/pick") return null;
 
   return (
     <div className={s.bar} role="group" aria-label="Color options">

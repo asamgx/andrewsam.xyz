@@ -116,8 +116,13 @@ export function Glow({ view, data, seed = 0, paused = false, className }: { view
     let colors: number[] | null = null, goal: number[] = [];
     let heights = new Array<number>(24).fill(0);
 
+    let seen = true;
+    const watcher = new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; });
+    watcher.observe(el);
+
     const draw = (now: number) => {
       frame = requestAnimationFrame(draw);
+      if (!seen) return;
       const dt = Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
       const w = want.current;
@@ -155,7 +160,7 @@ export function Glow({ view, data, seed = 0, paused = false, className }: { view
       pointer[1] = 1 - (e.clientY - r.top) / r.height;
     };
     if (!still) addEventListener("pointermove", onMove);
-    return () => { cancelAnimationFrame(frame); removeEventListener("pointermove", onMove); };
+    return () => { cancelAnimationFrame(frame); watcher.disconnect(); removeEventListener("pointermove", onMove); };
   }, []);
 
   return <canvas ref={canvas} className={className} aria-hidden />;

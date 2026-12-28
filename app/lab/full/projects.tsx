@@ -61,6 +61,8 @@ export function Projects() {
       setCurrent(x >= distance - 2 && distance ? names.length - 1 : Math.max(0, i));
     };
     const measure = () => {
+      // Next.js keeps this page alive but hidden behind other pages. Its size is zero then.
+      if (!el.offsetWidth) return;
       distance = wide.matches ? Math.max(0, el.scrollWidth - innerWidth) : 0;
       setTravel(distance);
       move();

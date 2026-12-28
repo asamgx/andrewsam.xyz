@@ -33,9 +33,10 @@
 .resume { display: inline-block; margin-top: 28px; font-size: 19px; }
 
 .activity { background: var(--pulse); color: var(--on-pulse); padding: 9vh 0 0; overflow: hidden; }
-.activity p { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 0 26px; padding: 0 2.6vw; }
-.activity strong { font-size: clamp(90px, 17vw, 290px); line-height: .8; letter-spacing: -.055em; font-weight: 800; font-variant-numeric: tabular-nums; }
-.activity span { font-size: clamp(18px, 1.65vw, 25px); font-weight: 500; line-height: 1.2; max-width: 13em; }
+.numbers { display: grid; grid-template-columns: 1fr minmax(320px, 35vw); gap: 4vw; align-items: end; padding: 0 2.6vw; }
+.activity p { display: grid; gap: 26px; }
+.activity p strong { font-size: clamp(90px, 17vw, 290px); line-height: .8; letter-spacing: -.055em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.activity p span { font-size: clamp(18px, 1.65vw, 25px); font-weight: 500; line-height: 1.2; max-width: 22em; }
 .bars { height: 40vh; margin-top: 7vh; display: flex; align-items: flex-end; cursor: crosshair; touch-action: pan-y; }
 .bars i { flex: 1; background: var(--on-pulse); }
 .bars i[data-on="true"] { background: var(--mark); }
@@ -53,7 +54,7 @@
 
 @media (max-width: 760px) {
   .nav { left: 10px; right: 10px; top: 10px; justify-content: space-between; font-size: 14px; }
-  .nav a { padding: 9px 9px; }
+  .nav a { padding: 9px 6px; }
   .opening h1 { font-size: 27vw; white-space: normal; margin-bottom: 78px; }
   .opening > p { margin-bottom: 3vh; }
   .pyramid { height: 24vh; top: 84px; right: 4px; }
@@ -64,7 +65,8 @@
   .work { grid-template-columns: 1fr; padding: 90px 18px; }
   .work summary { grid-template-columns: 1fr auto; gap: 4px 14px; }
   .work summary strong { grid-column: 1 / -1; }
-  .activity p { padding: 0 18px; gap: 12px; }
+  .numbers { grid-template-columns: 1fr; gap: 30px; padding: 0 18px; }
+  .activity p { gap: 12px; }
   .bars { height: 26vh; }
   .now { padding: 100px 18px; }
   .now > div { grid-template-columns: 1fr; gap: 26px; margin-top: 60px; }

@@ -17,7 +17,7 @@ function Row({ id, title, what, from, on, flip }: { id: string; title: string; w
         <span>{what}</span>
         {from && <em>{from}</em>}
       </label>
-      {from && <a href={`/lab/wrapped#${id}`} aria-label={`See ${title}`}>See it</a>}
+      {from && <a href={`/lab/unwrapped#${id}`} aria-label={`See ${title}`}>See it</a>}
     </li>
   );
 }
@@ -43,7 +43,7 @@ export function Picker({ className }: { className: string }) {
     <main className={`${s.page} ${className}`}>
       <header>
         <h1>What goes in?</h1>
-        <p>Untick anything you don&apos;t want. It changes the show straight away.</p>
+        <p>Tick what you want in the show. It changes straight away.</p>
       </header>
       {groups.map((g) => (
         <section key={g}>
@@ -58,7 +58,7 @@ export function Picker({ className }: { className: string }) {
       <footer>
         <p><strong>{playing.length} stories</strong>, about {minutes < 1.25 ? "a minute" : `${Math.round(minutes * 2) / 2} minutes`}{wanted.length > 0 && `, plus ${wanted.length} to build`}</p>
         <button onClick={() => navigator.clipboard.writeText(text).then(() => setCopied("Copied. Paste it in the chat."), () => setCopied(text))}>Copy my choices</button>
-        <Link href="/lab/wrapped">Play it</Link>
+        <Link href="/lab/unwrapped">Play it</Link>
         <p role="status">{copied}</p>
       </footer>
     </main>

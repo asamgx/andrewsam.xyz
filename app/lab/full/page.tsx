@@ -3,6 +3,7 @@ import Image from "next/image";
 import { links } from "../content";
 import { Pyramid } from "../pyramid";
 import { Sticker } from "../sticker";
+import { UnwrappedLink } from "../unwrapped/door";
 import { Activity } from "./activity";
 import { Projects } from "./projects";
 import s from "./full.module.css";
@@ -27,6 +28,7 @@ export default function Page() {
         <a href="#projects">Projects</a>
         <a href="#work">Work</a>
         <a href="#now">Now</a>
+        <UnwrappedLink />
         <a href="#hi">Say hi</a>
       </nav>
 

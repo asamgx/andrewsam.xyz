@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PlayMyYear } from "../unwrapped/door";
 import data from "./activity.json";
 import s from "./full.module.css";
 
@@ -14,10 +15,13 @@ export function Activity() {
   const date = day === null ? null : format.format(new Date(start.getTime() + day * 864e5));
   return (
     <section className={s.activity}>
-      <p aria-hidden={day !== null}>
-        <strong>{(day === null ? total : data.counts[day]).toLocaleString("en")}</strong>
-        <span>{date ? `contributions on ${date}` : "contributions on GitHub in the last year"}</span>
-      </p>
+      <div className={s.numbers}>
+        <p aria-hidden={day !== null}>
+          <strong>{(day === null ? total : data.counts[day]).toLocaleString("en")}</strong>
+          <span>{date ? `contributions on ${date}` : "contributions on GitHub in the last year"}</span>
+        </p>
+        <PlayMyYear />
+      </div>
       <div
         className={s.bars}
         aria-hidden
