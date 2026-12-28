@@ -1,9 +1,0 @@
-.nav { position: fixed; z-index: 20; top: 18px; right: 2.6vw; display: flex; gap: 2px; padding: 5px; background: var(--ink); color: var(--page); border-radius: 8px; font-size: 15px; font-weight: 600; }
-.nav :is(a, button) { padding: 8px 13px; border-radius: 5px; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
-.nav button { background: color-mix(in srgb, var(--page) 16%, transparent); }
-.nav :is(a, button):hover { background: var(--pick); color: var(--on-pick); }
-@media (max-width: 760px) {
-  .nav { left: 10px; right: 10px; top: 10px; gap: 0; justify-content: space-between; font-size: 13.5px; }
-  .nav :is(a, button) { padding: 9px 6px; }
-}
-@media print { .nav { display: none; } }

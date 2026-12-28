@@ -3,6 +3,7 @@
 import { Rethink_Sans } from "next/font/google";
 import { useRouter } from "next/navigation";
 import { addTransitionType, startTransition, useEffect, useId, useRef, useState } from "react";
+import { match, type Listed } from "@/components/blog/styles";
 import { me } from "@/content/me";
 import { projects } from "@/content/projects";
 import { palettes } from "@/data/theme";
@@ -45,18 +46,28 @@ function find(items: Item[], text: string) {
   return items.filter((i) => score(i) < 9).sort((a, b) => score(a) - score(b));
 }
 
+/** Posts show up once you type, after the pages. */
+const findPosts = (posts: Listed[], text: string): Item[] =>
+  text.trim().length < 2 ? [] : posts
+    .map((p) => ({ p, score: match(p, text) }))
+    .filter((x) => x.score)
+    .sort((a, b) => a.score! - b.score!)
+    .map(({ p }) => ({ name: p.post.title, hint: "Post", href: `/blog/${p.slug}` }));
+
 /** Opens with Command or Control and K. You finish the sentence "Take me to". */
 export function Menu({ blog }: { blog: boolean }) {
   // The blog stays out of the menu until it has a post.
   const items = blog ? everything : everything.filter((i) => i.href !== "/blog");
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLUListElement>(null);
+  const asked = useRef(false);
   const id = useId();
   const router = useRouter();
   const [text, setText] = useState("");
   const [at, setAt] = useState(0);
   const [done, setDone] = useState("");
-  const found = find(items, text);
+  const [posts, setPosts] = useState<Listed[]>([]);
+  const found = [...find(items, text), ...findPosts(posts, text)];
   const item = found[at];
 
   useEffect(() => {
@@ -66,6 +77,11 @@ export function Menu({ blog }: { blog: boolean }) {
       setAt(0);
       setDone("");
       dialog.current?.showModal();
+      // The posts load the first time the menu opens. Without them the rest still works.
+      if (blog && !asked.current) {
+        asked.current = true;
+        fetch("/posts.json").then((r) => r.json()).then(setPosts).catch(() => { asked.current = false; });
+      }
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() !== "k" || !(e.metaKey || e.ctrlKey) || e.repeat) return;
@@ -78,7 +94,7 @@ export function Menu({ blog }: { blog: boolean }) {
       removeEventListener("keydown", onKey);
       removeEventListener("open-menu", open);
     };
-  }, []);
+  }, [blog]);
 
   useEffect(() => {
     list.current?.children[at]?.scrollIntoView({ block: "nearest" });

@@ -23,6 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(me.url),
   title: { default: me.name, template: `%s | ${me.name}` },
   description: me.description,
+  ...(slugs().length > 0 && { alternates: { types: { "application/rss+xml": "/feed.xml" } } }),
   icons: {
     icon: "/static/favicons/favicon-32x32.png",
     apple: "/static/favicons/apple-touch-icon.png",

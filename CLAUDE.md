@@ -31,7 +31,7 @@ All words live in `content/`; `content/README.md` explains it for Andrew. `me.ts
 
 Things that need Andrew are marked `TODO` in those files (`npm run todo`). He will fill them in later: do not invent facts about him.
 
-Posts: `style` is `quiet`, `margins` or `loud`, and the build fails on anything else. `draft: true` adds a bar to try each style. Components usable in posts are listed in `mdx-components.tsx`, live in `components/blog/pieces`, and are all shown in `everything-a-post-can-do.mdx`: add new ones there and to `content/README.md`. One-off components for a single post go in `components/blog/demos`. Code and chart colors are in `app/palettes.css`. The five posts are samples written by Claude. Drafts only show in `npm run dev`.
+Posts: `style` is `quiet`, `margins` or `loud`, and the build fails on anything else. `draft: true` adds a bar to try each style. Components usable in posts are listed in `mdx-components.tsx`, live in `components/blog/pieces`, and are all shown in `everything-a-post-can-do.mdx`: add new ones there and to `content/README.md`. One-off components for a single post go in `components/blog/demos`. Code and chart colors are in `app/palettes.css`. The five posts are samples written by Claude. Drafts only show in `npm run dev`. A published post needs a `date`; `tags` are optional. `listPosts()` feeds the blog page (search and tags in `finder.tsx`), the homepage Writing section, `/feed.xml` and `/posts.json`, which the Command K menu searches. Andrew does not want likes, view counts, comments, a newsletter, Spotify or live GitHub stars.
 
 ## Look and feel
 
@@ -39,12 +39,13 @@ All chosen by Andrew from live demos. Offer several live options before changing
 
 - Loves: rauno.me, tucciostudio.com, paco.me. Dislikes: dark 3D or immersive sites, and pages that are too bare. The projects bring the color, the site is the frame.
 - Palette: Sunflower, set in `data/theme.ts`. Pigeon, Velvia, Desert and Catppuccin stay available. All colors are in `app/palettes.css`: never hard-code one elsewhere.
-- Homepage (`/`, `components/home`): opening poster, sideways Projects strip, Work, Activity, Now, Say hi.
+- Homepage (`/`, `components/home`): opening poster, sideways Projects strip, Work, Activity, Writing (only with a published post), Now, Say hi.
 - Projects (`/projects/<id>`, `components/project`): the Poster layout, for projects with a `page` in `content/projects.ts`. Snitchy also has "Ask the pigeon".
 - Resume (`/resume`, `components/resume`): Big type, Timeline (first) and Paper, switched with the time slider. Jobs fly between views (`morph.css`). Every view prints the same one-page A4 sheet.
 - Blog (`/blog`, `components/blog`): each post picks its own style.
 - Unwrapped (`/unwrapped`, `components/unwrapped`): a story show like Spotify Wrapped. Never use Spotify's name or branding. 12 stories for now, listed in `content/unwrapped.ts`; Andrew settles them when the content is final, using `/unwrapped/pick`, which only exists in development. Ideas not built yet are in `data.ts`; trading cards first. Stats are real, from public GitHub data on 2026-12-28.
 - Movement: pages slide side by side (`components/site/move`), and Command K opens a "Take me to ___" bar (`components/site/menu`). Wrap every new page in `Page` from `move.tsx`, use the shared `Nav`, and give links towards the homepage `transitionTypes={["back"]}`.
+- Top bar: **still being chosen**. Andrew dislikes the current one. Four live options in `components/site/nav/view.tsx`, switched at the bottom left while developing. Once chosen, set it, delete the others and the switcher.
 - wtfsiw's web app is private: only show the public `wtfsiw-cli`.
 
 ## Status

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { styles, type Post, type PostStyle } from "./styles";
 import s from "./post.module.css";
@@ -27,7 +28,10 @@ export function Article({ post, headings, children }: Props) {
       <article className={s.post} data-style={style}>
         <header>
           <h1>{post.title}</h1>
-          <p>{post.draft ? "Sample draft" : post.date}</p>
+          <p>
+            {post.draft ? "Sample draft" : post.date}
+            {post.tags?.map((t) => <Link key={t} className={s.tag} href={`/blog?tag=${encodeURIComponent(t)}`} transitionTypes={["back"]}>{t}</Link>)}
+          </p>
           {post.cover && style === "loud" && <Image src={post.cover} alt="" width={690} height={600} unoptimized loading="eager" />}
         </header>
         {style === "margins" && headings.length > 1 && (

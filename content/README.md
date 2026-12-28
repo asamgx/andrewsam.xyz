@@ -56,12 +56,15 @@ export const post = {
   summary: "One line for the blog page.",
   style: "quiet",
   date: "3 January 2027",
+  tags: ["mac", "networks"],
 };
 
 Write here. <Note>This is a side comment.</Note>
 ```
 
 `style` is `quiet`, `margins` or `loud`. Add `draft: true` to try all three on the page.
+
+A post needs a `date` once it is no longer a draft. `tags` are optional: readers can filter by them, so reuse the same few words. The homepage, the search and the RSS feed (`/feed.xml`) update by themselves.
 
 ### What a post can hold
 

@@ -25,7 +25,8 @@ const nextConfig: NextConfig = {
       { source: "/auth/:path*", destination: "/", permanent: true },
       { source: "/x/:path*", destination: "/", permanent: true },
       { source: "/projects", destination: "/#projects", permanent: false },
-      { source: "/tags/:path*", destination: "/blog", permanent: false },
+      { source: "/tags/:tag", destination: "/blog?tag=:tag", permanent: false },
+      { source: "/tags", destination: "/blog", permanent: false },
       { source: "/blog/page/:page", destination: "/blog", permanent: false },
     ];
   },

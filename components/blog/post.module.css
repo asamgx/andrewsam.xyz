@@ -30,6 +30,7 @@
 .body :global(.footnotes) { font-size: .82em; color: var(--soft); border-top: 2px solid color-mix(in srgb, var(--ink) 20%, transparent); padding-top: 20px; margin-top: 3em; }
 .body :global(.footnotes) ol { list-style: decimal; padding-left: 1.3em; }
 .body :global(.sr-only) { position: absolute; width: 1px !important; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tag { margin-left: 14px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .suspects { background: var(--pulse); color: var(--on-pulse); padding: 22px; line-height: 1.3; }
 .suspects figcaption { font-size: 18px; font-weight: 600; margin-bottom: 14px; }
 .suspects button { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: baseline; width: 100%; padding: 15px 16px; margin-top: 5px; text-align: left; cursor: pointer; overflow: hidden; background: color-mix(in srgb, var(--on-pulse) 12%, transparent); }

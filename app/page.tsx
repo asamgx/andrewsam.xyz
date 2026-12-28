@@ -10,10 +10,11 @@ import { Sticker } from "@/components/site/sticker";
 import { Activity } from "@/components/home/activity";
 import { Address } from "@/components/home/address";
 import { Projects } from "@/components/home/projects";
+import { Writing } from "@/components/home/writing";
 import s from "@/components/home/home.module.css";
 
 const sans = Rethink_Sans({ subsets: ["latin"] });
-const serif = Newsreader({ subsets: ["latin"], style: "italic", variable: "--serif" });
+const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--serif" });
 
 const img = { draggable: false, unoptimized: true, loading: "eager" } as const;
 
@@ -55,6 +56,8 @@ export default function Page() {
       </section>
 
       <Activity />
+
+      <Writing />
 
       <section id="now" className={s.now}>
         <p>{me.now.line}</p>
