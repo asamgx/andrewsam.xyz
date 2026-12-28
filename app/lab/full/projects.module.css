@@ -13,7 +13,7 @@
 .track .simroll { width: min(86vw, 1360px); padding: 0; background: #000; }
 .simroll > a { position: absolute; left: 2.4vw; bottom: 2.6vw; color: #fff; text-shadow: 0 2px 22px #0007; pointer-events: none; }
 .simroll [class*="looks"] span { top: 14px; bottom: auto; }
-.snitchy { width: min(70vw, 1100px); background: #1b1b2e; color: #c9aaf8; }
+.snitchy { width: min(70vw, 1100px); background: var(--pigeon, #1b1b2e); color: #c9aaf8; }
 .line { margin-top: 3vh; font-size: min(2.3vw, 32px); line-height: 1.15; letter-spacing: -.025em; max-width: 11.5em; color: #fff; font-weight: 600; }
 .pigeon { position: absolute; right: 0; bottom: 0; height: 74%; aspect-ratio: 690 / 600; cursor: pointer; transform-origin: 60% 100%; transition: transform .35s cubic-bezier(.2, 1.6, .4, 1); }
 .pigeon img { width: 100%; height: 100%; image-rendering: pixelated; }

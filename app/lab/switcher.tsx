@@ -2,20 +2,14 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
+import { palettes, theme } from "@/data/theme";
 import s from "./switcher.module.css";
-
-const palettes = [
-  ["sunflower", "Sunflower", ["#ffc936", "#ff5b3a", "#12805a"]],
-  ["pigeon", "Pigeon", ["#c9aaf8", "#ffb27a", "#465ea8"]],
-  ["velvia", "Velvia", ["#0b6b49", "#f8b0c5", "#f0583c"]],
-  ["desert", "Desert", ["#8cc3f2", "#e2703f", "#7a2611"]],
-] as const;
 
 const root = () => document.documentElement;
 
 function set(key: "palette" | "mode" | "look", value: string) {
   root().dataset[key] = value;
-  localStorage.setItem(`lab-${key}`, value);
+  (key === "mode" ? localStorage : sessionStorage).setItem(key, value);
 }
 
 const flip = () => set("mode", root().dataset.mode === "dark" ? "light" : "dark");
@@ -28,10 +22,10 @@ function subscribe(update: () => void) {
 }
 
 export function Switcher() {
-  const palette = useSyncExternalStore(subscribe, () => root().dataset.palette, () => "sunflower");
+  const palette = useSyncExternalStore(subscribe, () => root().dataset.palette, () => theme.palette);
   const mode = useSyncExternalStore(subscribe, () => root().dataset.mode, () => "light");
 
-  const look = useSyncExternalStore(subscribe, () => root().dataset.look, () => "glow");
+  const look = useSyncExternalStore(subscribe, () => root().dataset.look, () => theme.look);
   const pathname = usePathname();
   const show = pathname === "/lab/unwrapped";
 
@@ -41,7 +35,7 @@ export function Switcher() {
       if (e.key.toLowerCase() === "d") return flip();
       if (e.key.toLowerCase() === "g" && show) return relook();
       const option = palettes[Number(e.key) - 1];
-      if (option) set("palette", option[0]);
+      if (option) set("palette", option.id);
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
@@ -51,7 +45,7 @@ export function Switcher() {
 
   return (
     <div className={s.bar} role="group" aria-label="Color options">
-      {palettes.map(([id, name, colors], i) => (
+      {palettes.map(({ id, name, colors }, i) => (
         <button key={id} onClick={() => set("palette", id)} aria-pressed={palette === id} aria-label={name}>
           <i aria-hidden>{colors.map((c) => <b key={c} style={{ background: c }} />)}</i>
           <span>{i + 1} {name}</span>

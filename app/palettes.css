@@ -1,4 +1,4 @@
-/* Every color on the page. Snitchy and the Simroll photo keep their own. */
+/* Every color on the site. To choose a palette, edit data/theme.ts. The Simroll photo keeps its own colors. */
 :root, :root[data-palette="sunflower"] {
   color-scheme: light;
   --page: #ecebe7;
@@ -183,4 +183,60 @@
   --pick: #f0895a;
   --on-pick: #14202b;
 }
+/* Catppuccin, using only official colors: Latte for light, Mocha for dark. */
+:root[data-palette="catppuccin"] {
+  color-scheme: light;
+  --page: #eff1f5;
+  --ink: #4c4f69;
+  --soft: #5c5f77;
+  --sheet: #e6e9ef;
+  --inset: #eff1f5;
+  --hero: #8839ef;
+  --name: #eff1f5;
+  --text: #eff1f5;
+  --art: #f9e2af;
+  --pulse: #fe640b;
+  --on-pulse: #11111b;
+  --mark: #eff1f5;
+  --watch: #ea76cb;
+  --on-watch: #11111b;
+  --disk: #179299;
+  --on-disk: #11111b;
+  --block: #eff1f5;
+  --on-block: #4c4f69;
+  --pick: #df8e1d;
+  --on-pick: #11111b;
+}
+:root[data-palette="catppuccin"][data-mode="dark"] {
+  color-scheme: dark;
+  --page: #1e1e2e;
+  --ink: #cdd6f4;
+  --soft: #bac2de;
+  --sheet: #313244;
+  --inset: #1e1e2e;
+  --hero: #181825;
+  --name: #cba6f7;
+  --text: #cdd6f4;
+  --art: #fab387;
+  --pulse: #313244;
+  --on-pulse: #fab387;
+  --mark: #f9e2af;
+  --watch: #45475a;
+  --on-watch: #f5c2e7;
+  --disk: #181825;
+  --on-disk: #a6e3a1;
+  --block: #a6e3a1;
+  --on-block: #11111b;
+  --pick: #f9e2af;
+  --on-pick: #11111b;
+  --pigeon: #11111b;
+}
+
+/* Unwrapped's glow. night and moon are its background and text, g1 to g4 run from the edge of a shape to its peak. */
+:root, :root[data-palette="sunflower"] { --night: #09090c; --moon: #f7f5f1; --g1: #6a2bd9; --g2: #ff5b3a; --g3: #ffc936; --g4: #d8ffe6; }
+:root[data-palette="pigeon"] { --g1: #3f4fd8; --g2: #c9aaf8; --g3: #ffb27a; --g4: #fff4ea; }
+:root[data-palette="velvia"] { --g1: #0a7a50; --g2: #7fe6b4; --g3: #f8a0c0; --g4: #f0583c; }
+:root[data-palette="desert"] { --g1: #1c5fdc; --g2: #8cc3f2; --g3: #f0895a; --g4: #ffe6bd; }
+:root[data-palette="catppuccin"] { --night: #11111b; --moon: #eff1f5; --g1: #8839ef; --g2: #89b4fa; --g3: #f5c2e7; --g4: #f9e2af; }
+
 html, body { background: var(--page); }

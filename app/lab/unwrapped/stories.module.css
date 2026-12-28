@@ -172,16 +172,16 @@
 :global([data-look="glow"]) .months span { text-align: center; }
 :global([data-look="glow"]) .hour line { stroke-width: 1; }
 :global([data-look="glow"]) .hour line[data-peak="true"] { stroke: var(--ink); stroke-width: 3; }
-:global([data-look="glow"]) .work button { background: #09090cd9; color: var(--ink); }
+:global([data-look="glow"]) .work button { background: color-mix(in srgb, var(--night) 85%, transparent); color: var(--ink); }
 :global([data-look="glow"]) .work button[aria-expanded="true"] { background: var(--ink); color: var(--page); }
 :global([data-look="glow"]) .start .pyramid { display: none; }
 :global([data-look="glow"]) .hi .pyramid { display: none; }
-:global([data-look="glow"]) .card { background: #09090c; color: #f7f5f1; }
+:global([data-look="glow"]) .card { background: var(--night); color: var(--moon); }
 :global([data-look="glow"]) .card svg { display: none; }
 .map { position: absolute; inset: 0; width: 100%; height: 100%; }
 :global([data-look="flat"]) .map { display: none; }
 @media (prefers-reduced-motion: reduce) { :global([data-look="glow"]) * { animation: none !important; } }
-:global([data-look="glow"]) .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 47%, #09090ce6 61%); }
+:global([data-look="glow"]) .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 47%, color-mix(in srgb, var(--night) 90%, transparent) 61%); }
 :global([data-look="glow"]) .card :is(h3, p, dl) { z-index: 1; }
 :global([data-look="glow"]) :is(.top li a, .top li button, .days button, .work strong) { font-family: var(--wide); font-weight: 850; font-stretch: 104%; letter-spacing: -.055em; }
 :global([data-look="glow"]) .work strong { font-size: min(4vw, 8vh); }

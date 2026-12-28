@@ -1,8 +1,8 @@
-.door { --page: #09090c; position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 16 / 10; overflow: hidden; padding: 22px 24px; background: #09090c; color: #f7f5f1; }
+.door { --page: var(--night); position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 16 / 10; overflow: hidden; padding: 22px 24px; background: var(--night); color: var(--moon); }
 .door:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .glow { position: absolute; inset: 0; width: 100%; height: 100%; }
 .door strong { position: relative; font-size: clamp(40px, 4.6vw, 78px); line-height: .92; font-weight: 800; letter-spacing: -.05em; max-width: 5em; transition: translate .35s cubic-bezier(.2, .8, .2, 1); }
-.door span { position: relative; margin-top: 12px; font-size: 18px; font-weight: 600; text-shadow: 0 0 6px #09090c, 0 0 16px #09090c; }
+.door span { position: relative; margin-top: 12px; font-size: 18px; font-weight: 600; text-shadow: 0 0 6px var(--night), 0 0 16px var(--night); }
 .door:hover strong { translate: 0 -6px; }
 @media (max-width: 760px) { .door { padding: 18px; } .door strong { font-size: 13vw; } }
 @media (prefers-reduced-motion: reduce) { .door strong { transition: none; } }

@@ -50,8 +50,9 @@ export function You({ visit }: { visit: Visit }) {
     if (glow && art) {
       c.drawImage(art, 0, 0, 1080, 1350);
       const shade = c.createLinearGradient(0, 640, 0, 820);
-      shade.addColorStop(0, "#09090c00");
-      shade.addColorStop(1, "#09090ce6");
+      const night = css.getPropertyValue("--night").trim();
+      shade.addColorStop(0, `${night}00`);
+      shade.addColorStop(1, `${night}e6`);
       c.fillStyle = shade;
       c.fillRect(0, 0, 1080, 1350);
     }

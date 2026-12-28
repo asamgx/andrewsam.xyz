@@ -5,4 +5,4 @@
 .bar i { display: flex; border-radius: 3px; overflow: hidden; }
 .bar b { width: 9px; height: 14px; }
 .mode { margin-left: 4px; box-shadow: -1px 0 #0002; }
-@media (max-width: 760px) { .bar span { display: none; } .bar b { width: 11px; height: 18px; } }
+@media (max-width: 760px) { .bar span { display: none; } .bar b { width: 9px; height: 18px; } .bar button { padding: 9px 9px; } }
