@@ -19,7 +19,15 @@ const disk = [
 
 const packages = ["ripgrep", "ghostty", "fzf", "spotify", "neovim"];
 
-function Brew() {
+export function Disk() {
+  return (
+    <div className={s.disk}>
+      {disk.map(([name, size]) => <div key={name} style={{ flexGrow: size }}><span>{name}</span></div>)}
+    </div>
+  );
+}
+
+export function Brew() {
   const [synced, setSynced] = useState(false);
   return (
     <div className={s.brew}>
@@ -108,9 +116,7 @@ export function Projects() {
           </article>
           <article className={s.storix}>
             <a href="https://github.com/asamgx/storix"><h3>Storix</h3><p>Where your disk space went, down to the last byte</p></a>
-            <div className={s.disk}>
-              {disk.map(([name, size]) => <div key={name} style={{ flexGrow: size }}><span>{name}</span></div>)}
-            </div>
+            <Disk />
             <small>Sample data</small>
           </article>
           <article className={s.brewsync}>

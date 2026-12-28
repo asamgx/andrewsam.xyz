@@ -5,7 +5,7 @@ import { moods } from "./content";
 import s from "./watch.module.css";
 
 /** A tiny version of wtfsiw: pick a mood, get an answer. */
-export function Watch() {
+export function Watch({ onPick }: { onPick?: (title: string) => void }) {
   const [mood, setMood] = useState(0);
   const [pick, setPick] = useState(0);
   const title = moods[mood][1][pick];
@@ -18,7 +18,9 @@ export function Watch() {
             key={name}
             aria-pressed={mood === i}
             onClick={() => {
-              setPick(mood === i ? (pick + 1) % 3 : 0);
+              const next = mood === i ? (pick + 1) % 3 : 0;
+              setPick(next);
+              onPick?.(moods[i][1][next]);
               setMood(i);
             }}
           >
