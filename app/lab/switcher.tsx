@@ -32,16 +32,16 @@ export function Switcher() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
-      if (e.key.toLowerCase() === "d") return flip();
+      if (e.key.toLowerCase() === "d" && pathname !== "/lab/pages") return flip();
       if (e.key.toLowerCase() === "g" && show) return relook();
-      const option = palettes[Number(e.key) - 1];
+      const option = pathname !== "/lab/pages" && palettes[Number(e.key) - 1];
       if (option) set("palette", option.id);
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [show]);
+  }, [show, pathname]);
 
-  if (pathname === "/lab/unwrapped/pick") return null;
+  if (pathname === "/lab/unwrapped/pick" || pathname === "/lab/pages") return null;
 
   return (
     <div className={s.bar} role="group" aria-label="Color options">
