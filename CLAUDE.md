@@ -25,15 +25,28 @@ Portfolio site, being rebuilt from scratch on `asamgx/rebuild`. The old site is 
 
 `npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`
 
+## Writing a post
+
+Add `content/posts/<address>.mdx`, starting with:
+
+```
+export const post = { title: "...", summary: "...", style: "quiet", date: "3 January 2027" };
+```
+
+`style` is `quiet`, `margins` or `loud`; the build fails on anything else. Loud can also have a `cover` picture. `draft: true` marks a draft and adds a bar to try it in every style. The blog page's box follows the same style. React components work inside the text: `<Note>` (side comment) and `<Suspects />` exist; add more in `components/blog` and list them in `mdx-components.tsx`. The three posts there now are samples written by Claude: replace them before launch, and hide drafts on the real site.
+
 ## Status
 
 1. Done: tag `v1`, clear old code
 2. Done: Next.js, Tailwind, shadcn, MDX, themes and analytics
 3. In progress: look and feel. Andrew picks from live demos at `/lab` (round 1 was rejected; round 2: Strip, Posters, Quiet page). Andrew liked all of round 2 but found each too simple alone, so `/lab/full` combines them as sections of one homepage. **Chosen as the base layout.** **Palette: Sunflower**, set in `data/theme.ts` (one line to switch; also light/dark, which follows the device). Pigeon, Velvia, Desert and Catppuccin (Mocha/Latte, mauve first, as in Andrew's dotfiles) stay available. All colors are in `app/palettes.css`: never hard-code a color elsewhere. Then inside pages, then movement. The real build must stay easy to change: content in data files, colors and fonts in one place, one component per section. Loves: rauno.me, tucciostudio.com, paco.me. Dislikes: dark 3D or immersive sites, and pages that are too bare. The projects bring the color, the site is the frame. Delete `app/lab` and `public/lab` before launch. wtfsiw's web app is private: only show the public `wtfsiw-cli`
    - "Andrew, unwrapped" (`/lab/unwrapped`, final address `/unwrapped`): a story show like Spotify Wrapped, as an extra page next to the homepage. Never use Spotify's name or branding. Opened from the menu and the "Play my year" door in the activity section (`door.tsx`). Glow look is a WebGL contour map (`glow.tsx`). It plays 12 stories for now; Andrew settles the list when the content is final, using `/lab/unwrapped/pick`. Ideas not built yet are in `data.ts`; trading cards first. Stats are real, from public GitHub data on 2026-12-28.
-   - Inside pages: `/lab/pages` has three options each for the project page (Poster, Manual, Ask the pigeon), resume (Paper, Timeline, Big type) and blog post (Quiet, Margin notes, Loud). Andrew has not picked yet. Every resume option prints the same one-page A4 sheet. Resume facts there are from January 2025 and the blog post is a sample.
+   - Inside pages, chosen by Andrew:
+     - Project (`/lab/project`): the Poster layout for every project. Snitchy also gets "Ask the pigeon" as a section inside it.
+     - Resume (`/lab/resume`): all three views stay (Big type, Timeline, Paper), Timeline first, and visitors switch between them. Jobs fly between views (`morph.css`). Andrew still has to pick the switch: time slider, stack of pages or camera dial. Every view prints the same one-page A4 sheet. Resume facts are from January 2025.
+     - Blog (`/lab/blog`): each post picks its own style. See "Writing a post".
 4. Content (current role, work since Jan 2025, projects), then pages
-5. Launch checks and redirects for old URLs
+5. Launch checks and redirects for old URLs. Known: in the built site, a blog address that does not exist answers 200 instead of 404
 
 `notes/old-content/` is outdated raw material for the rewrite. Delete it before launch.
 

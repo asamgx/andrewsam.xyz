@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Newsreader, Rethink_Sans } from "next/font/google";
 import Image from "next/image";
 import { links } from "../content";
@@ -59,7 +60,7 @@ export default function Page() {
               <p>{w.text}</p>
             </details>
           ))}
-          <a className={s.resume} href="#">Read the full resume</a>
+          <Link className={s.resume} href="/lab/resume">Read the full resume</Link>
         </div>
       </section>
 
@@ -78,7 +79,7 @@ export default function Page() {
         <div>
           <a href={links.github}>GitHub</a>
           <a href="https://www.linkedin.com/in/andrewsameh/">LinkedIn</a>
-          <a href="#">Resume</a>
+          <Link href="/lab/resume">Resume</Link>
         </div>
         <Pyramid className={s.pyramid} weight={6} />
         <a className={s.hi} href={links.email}>Say hi</a>

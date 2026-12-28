@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { site } from "@/data/site";
-import s from "./resume.module.css";
+import s from "./views.module.css";
 
 // From the January 2025 resume. To be rewritten with current details.
 const jobs = [
@@ -13,6 +13,7 @@ const jobs = [
   { place: "Vodafone UK", role: "Resolution manager", from: 2019.9, to: 2022.8, years: "Nov 2019 to Oct 2022", points: ["Led a team of 17 agents in home broadband support.", "Worked with teams in Egypt, India and the UK."], tools: "People, mostly" },
 ];
 const school = { place: "Higher Technological Institute", role: "Electronics and Communication Engineering", from: 2016.7, to: 2021.7, years: "Sep 2016 to Sep 2021", points: ["Bachelor's degree, graded Very Good.", "Final project: an automated greenhouse, graded Excellent."], tools: "Arduino, C, networks" };
+const all = [school, ...jobs.toReversed()];
 const skills = [
   ["Languages", "Python, TypeScript, JavaScript, Go"],
   ["Web", "Django, FastAPI, Next.js, React, SvelteKit, Postgres, Redis"],
@@ -20,6 +21,9 @@ const skills = [
   ["Servers", "AWS, Azure, Docker, GitHub Actions, NGINX, Datadog"],
 ];
 const intro = "Software developer in Cairo. I build AI features, web products and open source tools.";
+
+/** The same job keeps the same name in every view, so it can fly between them. 0 is the oldest. */
+const fly = (role: string) => ({ viewTransitionName: `job-${all.findIndex((j) => j.role === role)}`, viewTransitionClass: "job" });
 
 const Save = () => <button className={s.save} onClick={() => window.print()}>Save as PDF</button>;
 
@@ -33,11 +37,11 @@ export function Sheet() {
       </header>
       <section>
         <h2>Work</h2>
-        {jobs.map((j) => <div key={j.role} className={s.job}><p>{j.years}</p><div><h3>{j.role}</h3><p>{j.place}</p><ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul></div></div>)}
+        {jobs.map((j) => <div key={j.role} className={s.job}><p>{j.years}</p><div><h3 style={fly(j.role)}>{j.role}</h3><p>{j.place}</p><ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul></div></div>)}
       </section>
       <section>
         <h2>Education</h2>
-        <div className={s.job}><p>{school.years}</p><div><h3>{school.role}</h3><p>{school.place}</p><ul>{school.points.map((p) => <li key={p}>{p}</li>)}</ul></div></div>
+        <div className={s.job}><p>{school.years}</p><div><h3 style={fly(school.role)}>{school.role}</h3><p>{school.place}</p><ul>{school.points.map((p) => <li key={p}>{p}</li>)}</ul></div></div>
       </section>
       <section>
         <h2>Skills</h2>
@@ -52,7 +56,6 @@ export function Paper() {
   return <div className={s.desk}><Save /><Sheet /></div>;
 }
 
-const all = [school, ...jobs.toReversed()];
 const start = 2016, span = 11;
 
 export function Timeline() {
@@ -65,7 +68,7 @@ export function Timeline() {
         <div className={s.years} aria-hidden>{Array.from({ length: span }, (_, i) => <span key={i}>{start + i}</span>)}</div>
         {all.map((j, i) => (
           <button key={j.role} aria-pressed={open === i} data-short={j.to - j.from < 1.5} onClick={() => setOpen(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(i)} onFocus={() => setOpen(i)}
-            style={{ marginLeft: `${((j.from - start) / span) * 100}%`, width: `${((j.to - j.from) / span) * 100}%` }}>
+            style={{ ...fly(j.role), marginLeft: `${((j.from - start) / span) * 100}%`, width: `${((j.to - j.from) / span) * 100}%` }}>
             <span>{j === school ? "Engineering degree" : j.role.split(",")[0]}</span>
           </button>
         ))}
@@ -85,7 +88,7 @@ export function BigType() {
       <header><h1>Resume</h1><div><p>{intro}</p><Save /></div></header>
       {[...jobs, school].map((j, i) => (
         <details key={j.role} name="job" open={i === 0}>
-          <summary><strong>{j.role.split(",")[0]}</strong><span>{j.place}<br />{j.years}</span></summary>
+          <summary><strong style={fly(j.role)}>{j.role.split(",")[0]}</strong><span>{j.place}<br />{j.years}</span></summary>
           <div><ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul><p>{j.tools}</p></div>
         </details>
       ))}
@@ -93,3 +96,10 @@ export function BigType() {
     </div>
   );
 }
+
+// Order matters: quickest read first.
+export const views = [
+  { id: "big", name: "Big type", time: "10 seconds", View: BigType },
+  { id: "timeline", name: "Timeline", time: "a minute", View: Timeline },
+  { id: "paper", name: "Paper", time: "all day", View: Paper },
+];

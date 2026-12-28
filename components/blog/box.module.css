@@ -1,0 +1,25 @@
+.box { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 400px; padding: 30px; overflow: hidden; background: var(--sheet); color: var(--ink); }
+.box h2 { text-wrap: balance; transition: translate .35s cubic-bezier(.2, 1.4, .4, 1); }
+.box p { font-size: 19px; line-height: 1.45; max-width: 25em; }
+.box:hover h2 { translate: 10px 0; }
+
+.box[data-style="quiet"] h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(42px, 4.6vw, 74px); line-height: 1; letter-spacing: -.035em; }
+.box[data-style="quiet"] p { font-family: var(--serif); font-size: 22px; }
+
+.box[data-style="margins"] { background: var(--block); color: var(--on-block); display: grid; grid-template-columns: 1fr 170px; gap: 28px; }
+.box[data-style="margins"] h2 { font-size: clamp(38px, 4.2vw, 68px); line-height: .95; font-weight: 800; }
+.box[data-style="margins"] p { font-size: 16px; border-top: 3px solid currentColor; padding-top: 9px; align-self: start; margin-top: 8px; }
+
+.box[data-style="loud"] { grid-column: 1 / -1; min-height: min(74vh, 700px); background: var(--hero); color: var(--text); }
+.box[data-style="loud"] h2 { position: relative; z-index: 1; color: var(--name); font-size: clamp(50px, 9.4vw, 160px); line-height: .87; font-weight: 800; max-width: 8.4em; }
+.box[data-style="loud"] p { font-weight: 600; max-width: 20em; }
+.box[data-style="loud"] img { position: absolute; right: 0; bottom: 0; width: auto; height: 62%; image-rendering: pixelated; transform-origin: 60% 100%; transition: rotate .35s cubic-bezier(.2, 1.6, .4, 1); }
+.box[data-style="loud"]:hover img { rotate: -4deg; }
+@media (max-width: 760px) {
+  .box { min-height: 300px; padding: 22px 18px; }
+  .box[data-style="margins"] { grid-template-columns: 1fr; }
+  .box[data-style="loud"] { min-height: 600px; justify-content: flex-start; gap: 20px; }
+  .box[data-style="loud"] h2 { font-size: 15vw; }
+  .box[data-style="loud"] img { height: 42%; }
+}
+@media (prefers-reduced-motion: reduce) { .box * { transition: none !important; } }

@@ -4,20 +4,11 @@
 .nav { position: fixed; z-index: 20; top: 18px; right: 2.6vw; display: flex; gap: 2px; padding: 5px; background: var(--ink); color: var(--page); border-radius: 8px; font-size: 15px; font-weight: 600; }
 .nav a { padding: 8px 13px; border-radius: 5px; transition: background .15s, color .15s; }
 .nav a:hover { background: var(--pick); color: var(--on-pick); }
-.bar { position: fixed; z-index: 100; bottom: 12px; left: 50%; translate: -50% 0; display: flex; gap: 6px; font: 500 13px/1 system-ui, sans-serif; white-space: nowrap; }
-.bar > div { display: flex; padding: 4px; border-radius: 10px; background: #fff; color: #222; box-shadow: 0 0 0 1px #0002, 0 6px 24px #0004; }
-.bar button { padding: 9px 11px; border-radius: 7px; cursor: pointer; }
-.bar button[aria-pressed="true"] { background: #222; color: #fff; }
-.print { display: none; }
 @media (max-width: 760px) {
   .nav { left: 10px; right: 10px; top: 10px; justify-content: space-between; font-size: 14px; }
   .nav a { padding: 9px 7px; }
-  .bar { flex-direction: column; align-items: center; gap: 4px; font-size: 12px; }
-  .bar button { padding: 8px 9px; }
 }
 @media print {
-  .nav, .bar { display: none; }
+  .nav { display: none; }
   .page { background: #fff; min-height: 0; }
-  .page:has(.print) .view { display: none; }
-  .print { display: block; }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { links } from "../content";
 import { Looks } from "../looks";
@@ -109,7 +110,7 @@ export function Projects() {
             <a href={links.simroll}><h3>Simroll</h3><p>The Fuji look for any photo, free on your phone</p></a>
           </article>
           <article className={s.snitchy}>
-            <a href={links.snitchy}><h3>Snitchy</h3></a>
+            <Link href="/lab/project"><h3>Snitchy</h3></Link>
             <Pigeon className={s.pigeon} line={s.line} />
           </article>
           <article className={s.wtfsiw}>
