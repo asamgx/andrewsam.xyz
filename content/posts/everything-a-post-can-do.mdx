@@ -1,0 +1,157 @@
+export const post = {
+  title: "Everything a post can do",
+  summary: "Every building block, with the words you type to get it.",
+  style: "loud",
+  draft: true, // TODO: a sample written by Claude. Keep it as a cheat sheet, or delete it.
+};
+
+export const Big = ({ children }) => <p style={{ fontSize: "clamp(40px, 7vw, 84px)", fontWeight: 800, letterSpacing: "-.05em", lineHeight: 0.95 }}>{children}</p>;
+
+A post is a text file. Most of it is plain writing, and everything below is one line away.
+
+## Plain writing
+
+You get **bold**, *italic*, ~~crossed out~~, [links](/resume), `code`, and keys like <kbd>⌘</kbd> <kbd>K</kbd>. Prices like $5 stay prices. Footnotes work too.[^1]
+
+> A quote looks like this.
+
+- [x] Lists
+- [x] Lists with checkboxes
+- [ ] Lists with a point
+
+1. Numbered ones
+2. As expected
+
+| Style | Good for |
+| --- | --- |
+| Quiet | Thinking out loud |
+| Margin notes | Side comments |
+| Loud | Good news |
+
+## Boxes
+
+<Callout>The normal one.</Callout>
+<Callout type="idea">For something worth trying.</Callout>
+<Callout type="warning" title="Your own title">For something that bites.</Callout>
+
+```mdx
+<Callout type="warning" title="Your own title">For something that bites.</Callout>
+```
+
+<Note>And the side comment you already know.</Note>
+
+## Code
+
+Colors, a file name, line numbers and a copy button. Mark a line, or a word:
+
+````mdx
+```ts title="hello.ts" showLineNumbers {2} /name/
+````
+
+```ts title="hello.ts" showLineNumbers {2} /name/
+export function hello(name: string) {
+  return `Hello, ${name}`;
+}
+```
+
+Several versions of the same thing go in tabs:
+
+<Tabs names={["npm", "pnpm", "bun"]}>
+
+```bash
+npm install shiki
+```
+
+```bash
+pnpm add shiki
+```
+
+```bash
+bun add shiki
+```
+
+</Tabs>
+
+## Charts
+
+Type the numbers. Pointing at a line, light and dark, phones and the table are handled.
+
+<Chart title="Cups of coffee, invented" labels={["Mon", "Tue", "Wed", "Thu", "Fri"]} series={[{ name: "Cups", values: [2, 3, 3, 5, 1] }]} />
+
+```mdx
+<Chart
+  title="Cups of coffee, invented"
+  labels={["Mon", "Tue", "Wed", "Thu", "Fri"]}
+  series={[{ name: "Cups", values: [2, 3, 3, 5, 1] }]}
+/>
+```
+
+Add `type="line"` for a line, and up to three series:
+
+<Chart title="Coffee against bugs, also invented" type="line" labels={["Mon", "Tue", "Wed", "Thu", "Fri"]} series={[{ name: "Cups", values: [2, 3, 3, 5, 1] }, { name: "Bugs", values: [4, 3, 2, 7, 1] }]} />
+
+## Math
+
+Inside a sentence, like $$a^2 + b^2 = c^2$$, or on its own:
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+$$
+
+## Pictures
+
+<Compare before={{ src: "/images/day-original.jpg", name: "Original" }} after={{ src: "/images/day-velvia.jpg", name: "Velvia" }} alt="Red rock desert under a cloudy sky" />
+
+```mdx
+<Compare
+  before={{ src: "/images/day-original.jpg", name: "Original" }}
+  after={{ src: "/images/day-velvia.jpg", name: "Velvia" }}
+  alt="Red rock desert under a cloudy sky"
+/>
+```
+
+<Picture wide src="/images/snitchy.png" alt="The Snitchy app window" caption="With wide, a picture grows past the text." />
+
+## Video
+
+Nothing loads from YouTube until someone presses play.
+
+<Video id="aqz-KE-bpKQ" title="Big Buck Bunny" />
+
+## Explaining things
+
+<Flow steps={[["Write", "One text file"], ["Preview", "In all three styles"], ["Publish", "Remove the draft line"]]} />
+
+<Steps>
+<Step title="Make a file">In `content/posts`.</Step>
+<Step title="Give it a title and a style">At the top.</Step>
+<Step title="Write">That’s all.</Step>
+</Steps>
+
+<Reveal question="Can I hide an answer?">Yes, like this.</Reveal>
+
+## Your projects
+
+<Project id="snitchy" />
+
+The name, line and color come from your projects file: `<Project id="snitchy" />`.
+
+## Things that don’t exist yet
+
+A post can hold a component made just for it. A small one can live in the post itself:
+
+```mdx
+export const Big = ({ children }) => <p style={{ fontSize: 84 }}>{children}</p>;
+
+<Big>Like this.</Big>
+```
+
+<Big>Like this.</Big>
+
+Anything that reacts to people goes in its own file, and the post imports it. This one belongs to Snitchy:
+
+<Suspects />
+
+So the limit isn’t the blog. It’s how long you want to spend on one post.
+
+[^1]: Here it is, with a link back.

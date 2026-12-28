@@ -1,0 +1,107 @@
+/* The building blocks a post can use. How they sit in each style is at the bottom. */
+.callout, .steps, .flow, .chart, .tabs, .reveal, .code, .project, .compare, .video { font-family: var(--font-geist-sans), sans-serif; }
+
+.callout { padding: 20px 22px; border-radius: 10px; font-size: .9em; line-height: 1.5; background: var(--block); color: var(--on-block); }
+.callout[data-type="idea"] { background: var(--pick); color: var(--on-pick); }
+.callout[data-type="warning"] { background: var(--pulse); color: var(--on-pulse); }
+.callout > strong { display: block; font-weight: 750; margin-bottom: 4px; }
+.callout > * + p { margin-top: .7em; }
+.callout > strong + p { margin-top: 0; }
+.callout code { background: color-mix(in srgb, currentColor 14%, transparent) !important; }
+
+.steps { counter-reset: step; list-style: none !important; padding: 0 !important; font-size: .92em; }
+.steps > li { margin: 0 !important; counter-increment: step; position: relative; padding: 0 0 28px 58px; min-height: 58px; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: -4px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--page); font-weight: 700; font-size: 18px; }
+.steps > li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 40px; bottom: 10px; width: 2px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.steps > li > strong { display: block; font-weight: 750; font-size: 1.1em; }
+.steps > li > strong ~ * { margin-top: .5em; }
+
+.flow ol { display: flex; gap: 34px; list-style: none; padding: 0; margin: 0; }
+.flow li { position: relative; flex: 1; min-width: 0; padding: 16px; border-radius: 10px; background: var(--sheet); font-size: 16px; line-height: 1.35; }
+.flow li + li::before { content: "→"; position: absolute; left: -34px; width: 34px; top: 50%; translate: 0 -50%; text-align: center; font-size: 20px; }
+.flow strong, .flow span { display: block; }
+.flow span { color: var(--soft); margin-top: 3px; }
+.flow figcaption, .picture figcaption, .caption { font-size: 16px; line-height: 1.45; color: var(--soft); margin-top: 12px; }
+
+.reveal { background: var(--sheet); border-radius: 10px; font-size: .92em; }
+.reveal summary { padding: 18px 22px; font-weight: 700; cursor: pointer; }
+.reveal > div { padding: 0 22px 20px; }
+.reveal > div > * + * { margin-top: .8em; }
+
+.tabs [role="tablist"] { display: flex; gap: 4px; margin-bottom: 8px; overflow-x: auto; }
+.tabs [role="tab"] { padding: 8px 14px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.tabs [role="tab"][aria-selected="true"] { background: var(--ink); color: var(--page); }
+.tabs [role="tab"]:focus-visible { outline-offset: -3px; }
+
+.code { position: relative; }
+.code button { position: absolute; top: 10px; right: 10px; padding: 6px 10px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; background: var(--code-button); color: var(--code-foreground); opacity: 0; transition: opacity .15s; }
+.code:hover button, .code button:focus-visible { opacity: 1; }
+@media (hover: none) { .code button { opacity: 1; } }
+
+.project { display: block; padding: 22px; border-radius: 10px; text-decoration: none !important; line-height: 1.3; }
+.project strong { display: block; font-size: 34px; font-weight: 800; letter-spacing: -.045em; line-height: 1; margin-bottom: 8px; }
+.project span { font-size: 18px; }
+
+.picture img { width: 100%; height: auto; border-radius: 10px; }
+
+.compare { position: relative; overflow: hidden; border-radius: 10px; }
+.compare img { display: block; width: 100%; height: auto; }
+.compare img + img { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 0 0 var(--at)); }
+.compare::after { content: ""; position: absolute; inset: 0 auto 0 var(--at); width: 4px; translate: -50% 0; background: var(--mark); pointer-events: none; }
+.compare span { position: absolute; bottom: 12px; left: 12px; padding: 5px 10px; border-radius: 7px; background: var(--ink); color: var(--page); font-size: 15px; font-weight: 600; line-height: 1.3; }
+.compare span + span { left: auto; right: 12px; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:focus-within { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+.video { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; }
+.video iframe { width: 100%; height: 100%; border: 0; }
+.video button { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 100%; height: 100%; padding: 24px; text-align: left; cursor: pointer; background: var(--pulse); color: var(--on-pulse); }
+.video strong { font-size: clamp(28px, 5vw, 48px); line-height: 1; font-weight: 800; letter-spacing: -.045em; }
+.video span { font-size: 18px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+.chart { background: var(--sheet); border-radius: 10px; padding: 22px; font-size: 15px; line-height: 1.35; }
+.chart > figcaption { font-size: 19px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none !important; padding: 0 !important; margin-bottom: 18px; }
+.legend li { display: flex; align-items: center; gap: 7px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; }
+.legend[data-type="line"] i { width: 16px; height: 3px; }
+.bars { display: grid; gap: 14px; }
+.bars > div { display: grid; grid-template-columns: minmax(70px, 24%) 1fr; gap: 14px; align-items: center; }
+.bars > div > div { display: grid; gap: 2px; padding-right: 74px; }
+.bars p { display: flex; align-items: center; gap: 8px; margin: 0; }
+.bars i { flex: none; height: 18px; border-radius: 0 4px 4px 0; }
+.bars b { font-weight: 600; white-space: nowrap; }
+.line { padding: 8px 6px 28px 34px; position: relative; }
+.plot { position: relative; height: 230px; touch-action: pan-y; }
+.plot svg { width: 100%; height: 100%; overflow: visible; }
+.plot line { stroke: color-mix(in srgb, var(--ink) 16%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.plot polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.plot u { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink); pointer-events: none; }
+.plot > i { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--sheet); pointer-events: none; }
+.scale { position: absolute; left: 0; top: 8px; height: 230px; width: 26px; color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+.scale span { position: absolute; right: 0; translate: 0 -50%; }
+.ticks { position: relative; height: 0; color: var(--soft); font-size: 13px; }
+.ticks span { position: absolute; top: 8px; translate: -50% 0; white-space: nowrap; }
+.ticks span:first-child { translate: 0 0; } .ticks span:last-child { translate: -100% 0; }
+.tip { position: absolute; top: 0; z-index: 2; margin-left: 12px; padding: 9px 12px; border-radius: 8px; background: var(--ink); color: var(--page); font-size: 14px; white-space: nowrap; pointer-events: none; }
+.tip[data-side="left"] { translate: -100% 0; margin-left: -12px; }
+.tip p { display: flex; align-items: center; gap: 6px; margin: 3px 0 0; }
+.tip em { width: 12px; height: 3px; }
+.chart details { margin-top: 16px; }
+.chart summary { cursor: pointer; color: var(--soft); }
+.numbers { max-height: 260px; overflow: auto; margin-top: 10px; }
+.numbers table { margin: 0; font-size: 14px; }
+
+/* Wider than the text, centered on it. */
+.wide { width: min(1080px, 100vw - 40px); margin-left: 50%; translate: -50% 0; }
+:global([data-style="loud"]) .wide { width: min(1080px, 100% - 36px) !important; margin-left: auto; translate: none; }
+/* Margin notes: grow into the notes column, so keep notes away from it. */
+:global([data-style="margins"]) .wide { width: calc(100% + 4.5vw + 230px); margin-left: 0; translate: none; }
+@media (max-width: 1100px) { :global([data-style="margins"]) .wide { width: 100%; } }
+@media (max-width: 760px) {
+  .flow ol { flex-direction: column; }
+  .flow li + li::before { content: "↓"; left: 0; width: 100%; top: -34px; translate: none; line-height: 34px; }
+  .chart { padding: 18px 14px; }
+  .bars > div { grid-template-columns: 1fr; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .code button { transition: none; } }

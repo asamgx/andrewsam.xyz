@@ -1,5 +1,6 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
+import { createCssVariablesTheme } from "shiki";
 import { slugs } from "./components/blog/slugs";
 import { projects } from "./content/projects";
 
@@ -49,8 +50,14 @@ const nextConfig: NextConfig = {
 // Turbopack needs plugins as strings, not imported functions.
 const withMDX = createMDX({
   options: {
-    remarkPlugins: ["remark-gfm"],
-    rehypePlugins: ["rehype-slug"],
+    // Math needs two dollar signs, so a price like $5 stays a price.
+    remarkPlugins: ["remark-gfm", ["remark-math", { singleDollarTextMath: false }]],
+    rehypePlugins: [
+      "rehype-slug",
+      "rehype-katex",
+      // Code colors are the --code- variables in app/palettes.css.
+      ["rehype-pretty-code", { theme: createCssVariablesTheme({ name: "site", variablePrefix: "--code-" }), keepBackground: false, defaultLang: { block: "plaintext" } }],
+    ],
   },
 });
 

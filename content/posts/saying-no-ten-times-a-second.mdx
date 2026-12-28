@@ -1,0 +1,141 @@
+import { burst, take } from "@/components/blog/demos/limits";
+import { TokenBucket } from "@/components/blog/demos/token-bucket";
+
+export const post = {
+  title: "Saying no, ten times a second",
+  summary: "A rate limiter from scratch, with one you can break yourself.",
+  style: "margins",
+  draft: true, // TODO: a sample written by Claude, to show what a technical post can hold. Rewrite or delete it.
+};
+
+An API that never says no will eventually say nothing at all. A rate limiter is the part that says no: *you’ve had enough, come back in a moment.* It sounds like counting. It’s mostly about clocks.
+
+## The obvious way
+
+Count requests, and start again from zero every second.
+
+<Note>This is called a fixed window. It’s often the first version, because it’s so short.</Note>
+
+```ts title="fixed-window.ts" {7}
+const hits = new Map<string, number>();
+
+export function allow(user: string, limit: number) {
+  const second = Math.floor(Date.now() / 1000);
+  const key = `${user}:${second}`;
+  const count = hits.get(key) ?? 0;
+  if (count >= limit) return false;
+  hits.set(key, count + 1);
+  return true;
+}
+```
+
+It works until somebody arrives at the wrong moment. Send ten requests at the very end of one second and ten more at the start of the next, and each group is within its own limit.
+
+<Chart
+  title="Requests let through in the last second"
+  type="line"
+  labels={burst.labels}
+  series={burst.series}
+  caption="The limit is 10 a second. Same 20 requests, sent within 200 milliseconds, through three limiters."
+/>
+
+The fixed window let through **{burst.passed.fixed} of {burst.sent}**. The token bucket let through {burst.passed.token}, and the sliding log exactly {burst.passed.log}.
+
+## A bucket of tokens
+
+Give every user a bucket. A request takes one token out. Tokens drip back in at a steady rate, and the bucket never overflows.
+
+<Flow
+  steps={[["Request", "Somebody calls the API"], ["Refill", "Add the tokens earned since last time"], ["Token left?", "Take one, or refuse"], ["Answer", "200, or 429 and when to retry"]]}
+/>
+
+The nice trick is that nothing has to drip. You only do the maths when somebody asks:
+
+<Tabs names={["TypeScript", "Python"]}>
+
+```ts title="token-bucket.ts" showLineNumbers {4}
+type Bucket = { tokens: number; last: number };
+
+export function take(bucket: Bucket, now: number, capacity: number, rate: number) {
+  const tokens = Math.min(capacity, bucket.tokens + ((now - bucket.last) / 1000) * rate);
+  const ok = tokens >= 1;
+  return { ok, bucket: { tokens: ok ? tokens - 1 : tokens, last: now } };
+}
+```
+
+```python title="token_bucket.py" showLineNumbers {9}
+from dataclasses import dataclass
+
+@dataclass
+class Bucket:
+    tokens: float
+    last: float  # milliseconds
+
+def take(bucket: Bucket, now: float, capacity: int, rate: float) -> tuple[bool, Bucket]:
+    tokens = min(capacity, bucket.tokens + (now - bucket.last) / 1000 * rate)
+    ok = tokens >= 1
+    return ok, Bucket(tokens - 1 if ok else tokens, now)
+```
+
+</Tabs>
+
+This is that function, running in the page:
+
+<TokenBucket />
+
+## How bad can it get?
+
+With a bucket of size $$b$$ that refills at $$r$$ tokens a second, the most requests that can pass in any $$t$$ seconds is:
+
+$$
+N(t) \le b + r \cdot t
+$$
+
+<Note>So a bucket still allows a burst. You just get to choose how big, with $$b$$.</Note>
+
+A fixed window with a limit of $$L$$ can let $$2L$$ through in almost no time, whenever it lands across the edge.
+
+<Reveal question="A bucket holds 10 and refills 10 a second. How many requests can pass in one second?">
+
+Up to **20**: the 10 already in the bucket, and the 10 that drip in. If you need a hard limit of 10 in any second, make the bucket smaller or keep a log.
+
+</Reveal>
+
+## Which one?
+
+| Limiter | What it remembers per user | Worst burst |
+| --- | --- | --- |
+| Fixed window | One count | Twice the limit |
+| Token bucket | Two numbers | The size of the bucket, plus the refill |
+| Sliding log | A time for every allowed request | Exactly the limit |
+
+## Before you ship it
+
+<Callout type="warning">
+
+Two servers reading the same bucket at the same moment will both see the last token. Do the read and the write as one step in whatever stores the bucket.
+
+</Callout>
+
+Then be polite about it. Tell people when to come back:
+
+```diff title="handler.ts"
+- if (!ok) return new Response("Too many requests", { status: 429 });
++ if (!ok) {
++   const seconds = Math.ceil((1 - bucket.tokens) / rate);
++   return new Response("Too many requests", {
++     status: 429,
++     headers: { "Retry-After": String(seconds) },
++   });
++ }
+```
+
+<Steps>
+<Step title="Start generous">Log what you would have refused, without refusing it.</Step>
+<Step title="Pick the burst first">People click fast, then stop. The size of the bucket is for them.</Step>
+<Step title="Then pick the rate">That one protects your server.</Step>
+</Steps>
+
+Saying no is easy. Saying “not yet” takes two numbers and a clock.[^1]
+
+[^1]: And a clock that never goes backwards. `Date.now()` can, if the machine corrects its time.

@@ -62,3 +62,26 @@ Write here. <Note>This is a side comment.</Note>
 ```
 
 `style` is `quiet`, `margins` or `loud`. Add `draft: true` to try all three on the page.
+
+### What a post can hold
+
+Open `/blog/everything-a-post-can-do` with `npm run dev` to see all of these, with the words that make them.
+
+| Type | To get |
+|---|---|
+| `<Note>` | A side comment |
+| `<Callout type="info">` | A colored box: `info`, `idea` or `warning`, with an optional `title` |
+| ` ```ts title="file.ts" showLineNumbers {2} /word/ ` | Colored code, with a file name, line numbers, and a marked line and word |
+| `<Tabs names={["npm", "bun"]}>` | One block at a time, one name for each |
+| `<Chart title labels series />` | Bars, or a line with `type="line"`. Up to three series, plus `unit` and `caption` |
+| `$$a^2$$` | Math |
+| `<Picture src alt caption wide />` | A picture with a caption |
+| `<Compare before after alt />` | Two pictures with a handle between them |
+| `<Video id title />` | A YouTube video |
+| `<Flow steps={[["Name", "What happens"]]} />` | Boxes joined by arrows |
+| `<Steps>` with `<Step title>` inside | Numbered steps |
+| `<Reveal question>` | A hidden answer |
+| `<Project id="snitchy" />` | A card for one of your projects |
+| `<Wide>` | Anything, wider than the text. In Margin notes, keep notes away from it |
+
+For something made for one post, put it in `components/blog/demos` and import it at the top of the post, like `saying-no-ten-times-a-second.mdx` does.

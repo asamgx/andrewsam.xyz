@@ -10,7 +10,7 @@ export async function getPost(slug: string) {
     throw new Error(`content/posts/${slug}.mdx needs a title and a style: ${Object.keys(styles).join(", ")}`);
   }
   const slugger = new GithubSlugger();
-  const text = readFileSync(path.join(folder, `${slug}.mdx`), "utf8").replace(/```[\s\S]*?```/g, "");
+  const text = readFileSync(path.join(folder, `${slug}.mdx`), "utf8").replace(/^(`{3,})[^`\n]*\n[\s\S]*?^\1$/gm, "");
   const headings = [...text.matchAll(/^## (.+)$/gm)].map(([, title]) => ({ title, id: slugger.slug(title) }));
   return { slug, Body, post, headings };
 }

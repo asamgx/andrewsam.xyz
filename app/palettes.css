@@ -242,6 +242,36 @@
 html, body { background: var(--page); }
 
 /* Panel colors, for the `color` of a project in content/projects.ts. */
+
+/* Charts and code in posts, the same in every palette. The three chart colors were checked for colorblind readers. */
+:root {
+  --series-1: #0f7a56;
+  --series-2: #f26b3a;
+  --series-3: #5b3fd0;
+  --code-background: #1d1a26;
+  --code-foreground: #f3f0e8;
+  --code-button: #3a3547;
+  --code-line: #37324a;
+  --code-token-keyword: #ff8a70;
+  --code-token-string: #ffd166;
+  --code-token-string-expression: #ffd166;
+  --code-token-function: #c9aaf8;
+  --code-token-constant: #7fd6b2;
+  --code-token-parameter: #f3f0e8;
+  --code-token-punctuation: #b5b0bd;
+  --code-token-comment: #a19bae;
+  --code-token-link: #7fd6b2;
+  --code-token-inserted: #7fd6b2;
+  --code-token-deleted: #ff8a70;
+  --code-token-changed: #ffd166;
+}
+:root[data-mode="dark"] {
+  --series-1: #2f9e77;
+  --series-2: #e8603f;
+  --series-3: #8f74f0;
+  --code-background: #0f0d14;
+}
+
 .tone-yellow { background: var(--hero); color: var(--name); }
 .tone-coral { background: var(--pulse); color: var(--on-pulse); }
 .tone-pink { background: var(--watch); color: var(--on-watch); }

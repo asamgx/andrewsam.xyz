@@ -31,7 +31,7 @@ All words live in `content/`; `content/README.md` explains it for Andrew. `me.ts
 
 Things that need Andrew are marked `TODO` in those files (`npm run todo`). He will fill them in later: do not invent facts about him.
 
-Posts: `style` is `quiet`, `margins` or `loud`, and the build fails on anything else. `draft: true` adds a bar to try each style. Components usable in posts are listed in `mdx-components.tsx`. The three posts are samples written by Claude. Drafts only show in `npm run dev`.
+Posts: `style` is `quiet`, `margins` or `loud`, and the build fails on anything else. `draft: true` adds a bar to try each style. Components usable in posts are listed in `mdx-components.tsx`, live in `components/blog/pieces`, and are all shown in `everything-a-post-can-do.mdx`: add new ones there and to `content/README.md`. One-off components for a single post go in `components/blog/demos`. Code and chart colors are in `app/palettes.css`. The five posts are samples written by Claude. Drafts only show in `npm run dev`.
 
 ## Look and feel
 
