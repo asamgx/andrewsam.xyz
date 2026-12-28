@@ -4,7 +4,7 @@
 .poster a { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
 .poster > header { position: relative; height: 100dvh; min-height: 620px; overflow: hidden; background: var(--pigeon, #1b1b2e); color: #c9aaf8; padding: 26px 2.6vw; }
-.poster h1 { font-size: min(23vw, 44vh); line-height: .95; margin-left: -.04em; }
+.poster h1 { width: fit-content; font-size: min(23vw, 44vh); line-height: .95; margin-left: -.04em; }
 .line { color: #fff; font-size: min(3.2vw, 6vh); line-height: 1.12; font-weight: 700; letter-spacing: -.035em; max-width: 12em; }
 .bird { position: absolute; right: 0; bottom: 0; height: 66vh; aspect-ratio: 690 / 600; cursor: pointer; transform-origin: 60% 100%; transition: transform .35s cubic-bezier(.2, 1.6, .4, 1); }
 .bird img { width: 100%; height: 100%; image-rendering: pixelated; }
@@ -42,7 +42,7 @@
 @media (max-width: 760px) {
   .poster > header, .ask header { padding-top: 76px; }
   .poster > header { padding-inline: 18px; }
-  .poster h1 { font-size: 25vw; }
+  .poster h1 { width: fit-content; font-size: 25vw; }
   .line { font-size: 7.4vw; }
   .bird { height: auto; width: 88vw; bottom: 84px; }
   .actions { left: 18px; bottom: auto; top: 46vh; }

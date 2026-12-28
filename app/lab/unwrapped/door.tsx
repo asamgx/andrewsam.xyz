@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Carry } from "../move/move";
 import { months } from "./data";
 import { Glow, type View } from "./glow";
 import s from "./door.module.css";
@@ -27,7 +28,7 @@ export function UnwrappedLink() {
 export function PlayMyYear() {
   const [over, setOver] = useState(false);
   return (
-    <Link
+    <Carry name="unwrapped"><Link
       href={show}
       onNavigate={enter}
       className={s.door}
@@ -39,7 +40,7 @@ export function PlayMyYear() {
       <Glow className={s.glow} view={over ? year : pyramid} data={heights} />
       <strong>Play my year</strong>
       <span>Andrew, unwrapped. Two minutes.</span>
-    </Link>
+    </Link></Carry>
   );
 }
 
@@ -50,6 +51,6 @@ export function useClose() {
     if (cameFromHome) {
       cameFromHome = false;
       router.back();
-    } else router.push(home);
+    } else router.push(home, { transitionTypes: ["back"] });
   };
 }

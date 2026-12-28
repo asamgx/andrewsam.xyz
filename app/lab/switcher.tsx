@@ -1,60 +1,61 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useSyncExternalStore } from "react";
-import { palettes, theme } from "@/data/theme";
+import { useEffect } from "react";
+import { openMenu } from "./menu/open";
+import { flip, set, useSetting } from "./settings";
 import s from "./switcher.module.css";
 
-const root = () => document.documentElement;
+const moves = [["slide", "Slide"], ["grow", "Grow"], ["ripple", "Ripple"]] as const;
+const menus = [["big", "Big list"], ["small", "Small box"], ["sentence", "Sentence"]] as const;
 
-function set(key: "palette" | "mode" | "look", value: string) {
-  root().dataset[key] = value;
-  (key === "mode" ? localStorage : sessionStorage).setItem(key, value);
-}
-
-const flip = () => set("mode", root().dataset.mode === "dark" ? "light" : "dark");
-const relook = () => set("look", root().dataset.look === "glow" ? "flat" : "glow");
-
-function subscribe(update: () => void) {
-  const observer = new MutationObserver(update);
-  observer.observe(root(), { attributeFilter: ["data-palette", "data-mode", "data-look"] });
-  return () => observer.disconnect();
-}
-
+/** Demo bar for the movement round. */
 export function Switcher() {
-  const palette = useSyncExternalStore(subscribe, () => root().dataset.palette, () => theme.palette);
-  const mode = useSyncExternalStore(subscribe, () => root().dataset.mode, () => "light");
-
-  const look = useSyncExternalStore(subscribe, () => root().dataset.look, () => theme.look);
+  const move = useSetting("move", "slide");
+  const menu = useSetting("menu", "big");
   const pathname = usePathname();
-  // These pages have their own demo bar, which uses the number keys.
-  const own = pathname === "/lab/resume" || pathname.startsWith("/lab/blog/");
-  const show = pathname === "/lab/unwrapped";
+  const draft = pathname.startsWith("/lab/blog/");
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
-      if (e.key.toLowerCase() === "d") return flip();
-      if (e.key.toLowerCase() === "g" && show) return relook();
-      const option = !own && palettes[Number(e.key) - 1];
-      if (option) set("palette", option.id);
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.target instanceof HTMLInputElement) return;
+      if (e.key.toLowerCase() === "d") flip();
+      const n = Number(e.key) - 1;
+      // On a draft post, 1 to 3 try its style instead.
+      if (moves[n] && !draft) set("move", moves[n][0]);
+      if (menus[n - 3]) {
+        e.preventDefault();
+        set("menu", menus[n - 3][0]);
+        openMenu();
+      }
+    };
+    // Remember where the click was, for Ripple. A click from the keyboard has no position, so use the link's.
+    const onClick = (e: MouseEvent) => {
+      const box = e.detail ? null : (e.target as Element).getBoundingClientRect();
+      const root = document.documentElement.style;
+      root.setProperty("--x", `${box ? box.x + box.width / 2 : e.clientX}px`);
+      root.setProperty("--y", `${box ? box.y + box.height / 2 : e.clientY}px`);
     };
     addEventListener("keydown", onKey);
-    return () => removeEventListener("keydown", onKey);
-  }, [show, own]);
+    addEventListener("click", onClick, true);
+    return () => {
+      removeEventListener("keydown", onKey);
+      removeEventListener("click", onClick, true);
+    };
+  }, [draft]);
 
-  if (pathname === "/lab/unwrapped/pick" || own) return null;
+  if (pathname.startsWith("/lab/unwrapped")) return null;
 
   return (
-    <div className={s.bar} role="group" aria-label="Color options">
-      {palettes.map(({ id, name, colors }, i) => (
-        <button key={id} onClick={() => set("palette", id)} aria-pressed={palette === id} aria-label={name}>
-          <i aria-hidden>{colors.map((c) => <b key={c} style={{ background: c }} />)}</i>
-          <span>{i + 1} {name}</span>
-        </button>
-      ))}
-      {show && <button className={s.mode} onClick={relook}>{look === "glow" ? "Flat" : "Glow"} (G)</button>}
-      {!(show && look === "glow") && <button className={s.mode} onClick={flip}>{mode === "dark" ? "Light" : "Dark"} (D)</button>}
+    <div className={`${s.bar} demo-bar`} role="group" aria-label="Demo options">
+      <div>
+        <span>Pages</span>
+        {moves.map(([id, name], i) => <button key={id} aria-pressed={move === id} onClick={() => set("move", id)}>{i + 1} <em>{name}</em></button>)}
+      </div>
+      <div>
+        <span>⌘K</span>
+        {menus.map(([id, name], i) => <button key={id} aria-pressed={menu === id} onClick={() => { set("menu", id); openMenu(); }}>{i + 4} <em>{name}</em></button>)}
+      </div>
     </div>
   );
 }

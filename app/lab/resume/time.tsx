@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { views } from "./views";
-import s from "./switches.module.css";
+import s from "./time.module.css";
 
 type SwitchProps = { at: number; go: (to: number) => void };
 
@@ -34,29 +34,5 @@ export function Time({ at, go }: SwitchProps) {
         }}
       />
     </label>
-  );
-}
-
-/** Three tiny pages, fanned out like cards. Pick one and it comes to the front. */
-export function Pages({ at, go }: SwitchProps) {
-  return (
-    <div className={s.pages} role="group" aria-label="Resume view">
-      {views.map((v, i) => (
-        <button key={v.id} data-view={v.id} aria-pressed={i === at} aria-label={v.name} onClick={() => go(i)}>
-          <span aria-hidden>{Array.from({ length: 5 }, (_, n) => <i key={n} />)}</span>
-          <em aria-hidden>{v.name}</em>
-        </button>
-      ))}
-    </div>
-  );
-}
-
-/** A mode dial, like the one on top of a camera. */
-export function Dial({ at, go }: SwitchProps) {
-  return (
-    <div className={s.dial} role="group" aria-label="Resume view">
-      {views.map((v, i) => <button key={v.id} aria-pressed={i === at} onClick={() => go(i)}>{v.name}</button>)}
-      <button className={s.knob} style={{ rotate: `${(at - 1) * 52}deg` }} onClick={() => go((at + 1) % views.length)} aria-label="Turn to the next view"><i /></button>
-    </div>
   );
 }

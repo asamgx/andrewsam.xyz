@@ -1,0 +1,9 @@
+.time { display: grid; gap: 8px; width: 330px; padding: 14px 20px 12px; border-radius: 14px; background: var(--ink); color: var(--page); font-size: 20px; font-weight: 600; letter-spacing: -.02em; text-align: center; }
+.time strong { display: inline-block; font-weight: 800; animation: pop .3s cubic-bezier(.2, 1.6, .4, 1); }
+.time input { appearance: none; width: 100%; height: 34px; background: radial-gradient(circle, currentColor 4px, transparent 4.5px) 0 50% / 34px 100% no-repeat, radial-gradient(circle, currentColor 4px, transparent 4.5px) 50% 50% / 34px 100% no-repeat, radial-gradient(circle, currentColor 4px, transparent 4.5px) 100% 50% / 34px 100% no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / calc(100% - 34px) 2px no-repeat; cursor: grab; touch-action: none; }
+.time input:active { cursor: grabbing; }
+.time input::-webkit-slider-thumb { appearance: none; width: 34px; height: 34px; border-radius: 50%; background: var(--pick); border: 0; transition: scale .2s; }
+.time input::-moz-range-thumb { width: 34px; height: 34px; border-radius: 50%; background: var(--pick); border: 0; }
+.time input:active::-webkit-slider-thumb { scale: 1.18; }
+@keyframes pop { from { translate: 0 8px; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .time * { animation: none !important; transition: none !important; } }

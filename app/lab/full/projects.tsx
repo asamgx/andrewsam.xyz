@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { links } from "../content";
 import { Looks } from "../looks";
+import { Carry } from "../move/move";
 import { Pigeon } from "../pigeon";
 import { Watch } from "../watch";
 import s from "./projects.module.css";
@@ -48,7 +49,8 @@ export function Projects() {
   const [travel, setTravel] = useState(0);
   const [current, setCurrent] = useState(0);
 
-  useEffect(() => {
+  // Before the first paint, so a link into the middle of the homepage lands in the right place.
+  useLayoutEffect(() => {
     const el = track.current;
     const root = section.current;
     if (!el || !root) return;
@@ -61,13 +63,18 @@ export function Projects() {
       const i = [...el.children].findIndex((c) => c.getBoundingClientRect().right > middle);
       setCurrent(x >= distance - 2 && distance ? names.length - 1 : Math.max(0, i));
     };
-    const measure = () => {
+    const size = () => {
       // Next.js keeps this page alive but hidden behind other pages. Its size is zero then.
       if (!el.offsetWidth) return;
       distance = wide.matches ? Math.max(0, el.scrollWidth - innerWidth) : 0;
+      root.style.height = distance ? `calc(100dvh + ${distance}px)` : "";
+    };
+    const measure = () => {
+      size();
       setTravel(distance);
       move();
     };
+    size();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     addEventListener("resize", measure);
@@ -90,7 +97,7 @@ export function Projects() {
   };
 
   return (
-    <section id="projects" ref={section} className={s.projects} style={travel ? { height: `calc(100dvh + ${travel}px)` } : undefined}>
+    <section id="projects" ref={section} className={s.projects}>
       <div className={s.pin}>
         <div className={s.head}>
           <h2>Projects</h2>
@@ -109,10 +116,10 @@ export function Projects() {
             <Looks />
             <a href={links.simroll}><h3>Simroll</h3><p>The Fuji look for any photo, free on your phone</p></a>
           </article>
-          <article className={s.snitchy}>
-            <Link href="/lab/project"><h3>Snitchy</h3></Link>
+          <Carry name="snitchy"><article className={s.snitchy}>
+            <Link href="/lab/project"><Carry name="snitchy-name" text><h3>Snitchy</h3></Carry></Link>
             <Pigeon className={s.pigeon} line={s.line} />
-          </article>
+          </article></Carry>
           <article className={s.wtfsiw}>
             <a href={links.wtfsiw}><p>What the f*** should I watch?</p></a>
             <Watch />

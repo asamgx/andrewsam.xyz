@@ -43,8 +43,9 @@ export const post = { title: "...", summary: "...", style: "quiet", date: "3 Jan
    - "Andrew, unwrapped" (`/lab/unwrapped`, final address `/unwrapped`): a story show like Spotify Wrapped, as an extra page next to the homepage. Never use Spotify's name or branding. Opened from the menu and the "Play my year" door in the activity section (`door.tsx`). Glow look is a WebGL contour map (`glow.tsx`). It plays 12 stories for now; Andrew settles the list when the content is final, using `/lab/unwrapped/pick`. Ideas not built yet are in `data.ts`; trading cards first. Stats are real, from public GitHub data on 2026-12-28.
    - Inside pages, chosen by Andrew:
      - Project (`/lab/project`): the Poster layout for every project. Snitchy also gets "Ask the pigeon" as a section inside it.
-     - Resume (`/lab/resume`): all three views stay (Big type, Timeline, Paper), Timeline first, and visitors switch between them. Jobs fly between views (`morph.css`). Andrew still has to pick the switch: time slider, stack of pages or camera dial. Every view prints the same one-page A4 sheet. Resume facts are from January 2025.
+     - Resume (`/lab/resume`): all three views stay (Big type, Timeline, Paper), Timeline first, and visitors switch between them. Jobs fly between views (`morph.css`). The switch is the time slider ("I have 10 seconds / a minute / all day"), chosen by Andrew. Every view prints the same one-page A4 sheet. Resume facts are from January 2025.
      - Blog (`/lab/blog`): each post picks its own style. See "Writing a post".
+   - Movement, not picked yet. Page changes (`app/lab/move`): Slide, Grow or Ripple. Quick menu on Command K (`app/lab/menu`): Big list, Small box or Sentence. The demo bar is `switcher.tsx`. Wrap every new page in `Page` from `move.tsx`, and use the shared `Nav`. Known: Ripple does not animate into the bottom of the homepage ("Say hi"). When picked, remove the other options and the bar.
 4. Content (current role, work since Jan 2025, projects), then pages
 5. Launch checks and redirects for old URLs. Known: in the built site, a blog address that does not exist answers 200 instead of 404
 

@@ -2,10 +2,12 @@ import Link from "next/link";
 import { Newsreader, Rethink_Sans } from "next/font/google";
 import Image from "next/image";
 import { links } from "../content";
+import { Page as Move } from "../move/move";
+import { Nav } from "../nav";
 import { Pyramid } from "../pyramid";
 import { Sticker } from "../sticker";
-import { UnwrappedLink } from "../unwrapped/door";
 import { Activity } from "./activity";
+import { Address } from "./address";
 import { Projects } from "./projects";
 import s from "./full.module.css";
 
@@ -23,15 +25,9 @@ const img = { draggable: false, unoptimized: true, loading: "eager" } as const;
 
 export default function Page() {
   return (
-    <main className={`${s.page} ${sans.className} ${serif.variable}`}>
-      <nav className={s.nav} aria-label="Main">
-        <a href="#top">Andrew</a>
-        <a href="#projects">Projects</a>
-        <a href="#work">Work</a>
-        <a href="#now">Now</a>
-        <UnwrappedLink />
-        <a href="#hi">Say hi</a>
-      </nav>
+    <Move><main className={`${s.page} ${sans.className} ${serif.variable}`}>
+      <Nav />
+      <Address />
 
       <section id="top" className={s.opening}>
         <Pyramid className={s.pyramid} weight={6} />
@@ -84,6 +80,6 @@ export default function Page() {
         <Pyramid className={s.pyramid} weight={6} />
         <a className={s.hi} href={links.email}>Say hi</a>
       </section>
-    </main>
+    </main></Move>
   );
 }

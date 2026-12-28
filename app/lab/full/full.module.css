@@ -1,9 +1,6 @@
 .page { background: var(--page); color: var(--ink); }
 .page h1, .page h2, .page h3 { font-weight: 800; letter-spacing: -.045em; }
 .page :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-.nav { position: fixed; z-index: 20; top: 18px; right: 2.6vw; display: flex; gap: 2px; padding: 5px; background: var(--ink); color: var(--page); border-radius: 8px; font-size: 15px; font-weight: 600; }
-.nav a { padding: 8px 13px; border-radius: 5px; transition: background .15s, color .15s; }
-.nav a:hover { background: var(--pick); color: var(--on-pick); }
 .sticker { position: absolute; z-index: 2; cursor: grab; touch-action: none; user-select: none; transition: transform .3s cubic-bezier(.2, 1.4, .4, 1); }
 .sticker[data-held="true"] { cursor: grabbing; z-index: 6; transition: none; }
 .sticker img { width: 100%; height: auto; }
@@ -53,8 +50,6 @@
 .hi:hover { letter-spacing: -.02em; }
 
 @media (max-width: 760px) {
-  .nav { left: 10px; right: 10px; top: 10px; justify-content: space-between; font-size: 14px; }
-  .nav a { padding: 9px 6px; }
   .opening h1 { font-size: 27vw; white-space: normal; margin-bottom: 78px; }
   .opening > p { margin-bottom: 3vh; }
   .pyramid { height: 24vh; top: 84px; right: 4px; }

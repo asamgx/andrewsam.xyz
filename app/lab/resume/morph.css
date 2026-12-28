@@ -1,11 +1,16 @@
-/* How the resume changes from one view to another. Names are set in views.tsx. */
-::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.3, 1.25, .4, 1); }
-::view-transition-group(root) { animation-timing-function: ease; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
-::view-transition-old(.job), ::view-transition-new(.job) { height: 100%; width: auto; max-width: none; animation-duration: .3s; }
-::view-transition-group(job-1) { animation-delay: .04s; }
-::view-transition-group(job-2) { animation-delay: .08s; }
-::view-transition-group(job-3) { animation-delay: .12s; }
-::view-transition-group(job-4) { animation-delay: .16s; }
-::view-transition-group(job-5) { animation-delay: .2s; }
-::view-transition-group(resume-switch), ::view-transition-group(lab-bar) { z-index: 10; }
+/* How the resume changes from one view to another. Only while data-flying is on <html>,
+   so the page itself still moves as one piece when someone leaves. */
+:root[data-flying] {
+  [data-job] { view-transition-name: var(--job); view-transition-class: job; }
+  .resume-switch { view-transition-name: resume-switch; }
+&::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.3, 1.25, .4, 1); }
+&::view-transition-group(root) { animation-timing-function: ease; }
+&::view-transition-old(root), &::view-transition-new(root) { animation-duration: .35s; }
+&::view-transition-old(.job), &::view-transition-new(.job) { height: 100%; width: auto; max-width: none; animation-duration: .3s; }
+&::view-transition-group(job-1) { animation-delay: .04s; }
+&::view-transition-group(job-2) { animation-delay: .08s; }
+&::view-transition-group(job-3) { animation-delay: .12s; }
+&::view-transition-group(job-4) { animation-delay: .16s; }
+&::view-transition-group(job-5) { animation-delay: .2s; }
+&::view-transition-group(resume-switch) { z-index: 10; }
+}

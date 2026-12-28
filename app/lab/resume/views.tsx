@@ -23,7 +23,7 @@ const skills = [
 const intro = "Software developer in Cairo. I build AI features, web products and open source tools.";
 
 /** The same job keeps the same name in every view, so it can fly between them. 0 is the oldest. */
-const fly = (role: string) => ({ viewTransitionName: `job-${all.findIndex((j) => j.role === role)}`, viewTransitionClass: "job" });
+const fly = (role: string) => ({ "--job": `job-${all.findIndex((j) => j.role === role)}` }) as React.CSSProperties;
 
 const Save = () => <button className={s.save} onClick={() => window.print()}>Save as PDF</button>;
 
@@ -37,11 +37,11 @@ export function Sheet() {
       </header>
       <section>
         <h2>Work</h2>
-        {jobs.map((j) => <div key={j.role} className={s.job}><p>{j.years}</p><div><h3 style={fly(j.role)}>{j.role}</h3><p>{j.place}</p><ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul></div></div>)}
+        {jobs.map((j) => <div key={j.role} className={s.job}><p>{j.years}</p><div><h3 data-job style={fly(j.role)}>{j.role}</h3><p>{j.place}</p><ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul></div></div>)}
       </section>
       <section>
         <h2>Education</h2>
-        <div className={s.job}><p>{school.years}</p><div><h3 style={fly(school.role)}>{school.role}</h3><p>{school.place}</p><ul>{school.points.map((p) => <li key={p}>{p}</li>)}</ul></div></div>
+        <div className={s.job}><p>{school.years}</p><div><h3 data-job style={fly(school.role)}>{school.role}</h3><p>{school.place}</p><ul>{school.points.map((p) => <li key={p}>{p}</li>)}</ul></div></div>
       </section>
       <section>
         <h2>Skills</h2>
@@ -67,7 +67,7 @@ export function Timeline() {
       <div className={s.chart}>
         <div className={s.years} aria-hidden>{Array.from({ length: span }, (_, i) => <span key={i}>{start + i}</span>)}</div>
         {all.map((j, i) => (
-          <button key={j.role} aria-pressed={open === i} data-short={j.to - j.from < 1.5} onClick={() => setOpen(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(i)} onFocus={() => setOpen(i)}
+          <button key={j.role} aria-pressed={open === i} data-job data-short={j.to - j.from < 1.5} onClick={() => setOpen(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(i)} onFocus={() => setOpen(i)}
             style={{ ...fly(j.role), marginLeft: `${((j.from - start) / span) * 100}%`, width: `${((j.to - j.from) / span) * 100}%` }}>
             <span>{j === school ? "Engineering degree" : j.role.split(",")[0]}</span>
           </button>
@@ -88,7 +88,7 @@ export function BigType() {
       <header><h1>Resume</h1><div><p>{intro}</p><Save /></div></header>
       {[...jobs, school].map((j, i) => (
         <details key={j.role} name="job" open={i === 0}>
-          <summary><strong style={fly(j.role)}>{j.role.split(",")[0]}</strong><span>{j.place}<br />{j.years}</span></summary>
+          <summary><strong data-job style={fly(j.role)}>{j.role.split(",")[0]}</strong><span>{j.place}<br />{j.years}</span></summary>
           <div><ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul><p>{j.tools}</p></div>
         </details>
       ))}

@@ -1,14 +1,7 @@
 .print { display: none; }
-.switch { position: fixed; z-index: 30; bottom: 18px; left: 50%; translate: -50% 0; view-transition-name: resume-switch; }
-.lab { position: fixed; z-index: 100; top: 18px; left: 2.6vw; display: flex; padding: 4px; border-radius: 10px; background: #fff; color: #222; box-shadow: 0 0 0 1px #0002, 0 6px 24px #0004; font: 500 13px/1 system-ui, sans-serif; white-space: nowrap; view-transition-name: lab-bar; }
-.lab button { padding: 9px 11px; border-radius: 7px; cursor: pointer; }
-.lab button[aria-pressed="true"] { background: #222; color: #fff; }
-@media (max-width: 1000px) {
-  .lab { top: 68px; left: 50%; translate: -50% 0; font-size: 12px; }
-  .view { padding-top: 44px; }
-}
+.switch { position: fixed; z-index: 30; bottom: 18px; left: 50%; translate: -50% 0; }
 @media print {
-  .switch, .lab { display: none; }
+  .switch { display: none; }
   .resume:has(.print) .view { display: none; }
   .print { display: block; }
 }
