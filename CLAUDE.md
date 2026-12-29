@@ -6,7 +6,7 @@ Portfolio site, being rebuilt from scratch on `asamgx/rebuild`. The old site is 
 
 ## Decisions
 
-- Next.js (App Router, TypeScript), every page static, hosted on Vercel. The only server code is `/find`, for smart search
+- Next.js (App Router, TypeScript), every page static, hosted on Vercel. The only server code is `/find` and `/pigeon`, which ask the AI model
 - Tailwind 4, with shadcn (Base UI) as the main component library. Add components as needed: `npx shadcn@latest add <name>`
 - Typed data files for experience, projects and resume; MDX for case studies and future posts
 - Motion for animation, CSS where it is enough
@@ -49,6 +49,7 @@ All chosen by Andrew from live demos. Offer several live options before changing
 - Logo: `lib/logo.ts` (flat, also in `app/icon.svg`) and `components/site/pyramid.tsx`, a 3D version that rests exactly as the flat one. Change them together.
 - Search engines and AI: `lib/meta.ts` (titles, canonical, previews), `lib/facts.ts` (structured data), `/llms.txt`, sitemap and robots. Preview pictures are the `opengraph-image.tsx` files, drawn by `lib/card.tsx`. Every new page needs `meta()` and a picture. All of it reads from `content/`.
 - Smart search (`components/search`, `app/find`): when normal search finds nothing, a decision model on OpenRouter picks a page or post (`typesafe/jev-1.16`; it beat `liquid/d1.3` on 44 test phrases). It is optional: without a key, credit or an answer within a second (it tries twice), normal search is all there is. The key is `OPENROUTER_API_KEY` in `.env` (never committed), and has to be added on Vercel. New places go in `components/site/menu/places.ts`, with a fuller description in `guess.ts`.
+- Ask the pigeon (`components/project/pigeon`, `app/pigeon`): on Snitchy, visitors type anything and the same model picks one of the replies in `content/projects.ts` (`talk`), or gives a joke verdict. Without AI the ready-made questions still work. It never judges people. Andrew is choosing between three versions, switched with a bar that only shows in development. The 404 page guesses too (`components/site/lost.tsx`). Both share `lib/decide.ts` and `lib/typed.ts` with smart search.
 - wtfsiw's web app is private: only show the public `wtfsiw-cli`.
 
 ## Status

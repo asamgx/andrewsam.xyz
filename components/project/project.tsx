@@ -6,18 +6,11 @@ import type { Project, ProjectPage } from "@/content/types";
 import { after, linkOf } from "@/lib/projects";
 import { Looks } from "@/components/site/looks";
 import { Pigeon } from "@/components/site/pigeon";
+import { Copy } from "./copy";
+import { Interrogation } from "./pigeon/pigeon";
 import s from "./project.module.css";
 
 const img = { unoptimized: true, loading: "eager" } as const;
-
-function Copy({ text }: { text: string }) {
-  const [done, setDone] = useState(false);
-  return (
-    <button className={s.button} onClick={() => navigator.clipboard.writeText(text).then(() => setDone(true))}>
-      {done ? "Copied" : "Copy install command"}
-    </button>
-  );
-}
 
 /** Text between backticks becomes code. */
 const rich = (text: string) => text.split("`").map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part));
@@ -45,7 +38,7 @@ export function Poster({ project, page }: { project: Project; page: ProjectPage 
         {toy === "pigeon" ? <Pigeon className={s.bird} line={s.line} /> : <p className={s.line}>{line}</p>}
         {toy !== "pigeon" && toy !== "looks" && image && <Image className={s.picture} {...image} alt={image.alt} {...img} />}
         <div className={s.actions}>
-          {page.install && <Copy text={page.install} />}
+          {page.install && <Copy className={s.button} text={page.install} />}
           {site && <a href={site}>Open it</a>}
           {page.chat && <a href="#ask">{page.chat.title}</a>}
           {code && <a href={code}>See the code</a>}
@@ -61,7 +54,8 @@ export function Poster({ project, page }: { project: Project; page: ProjectPage 
           <Image className={s.screen} {...page.screen.image} alt={page.screen.image.alt} {...img} />
         </section>
       )}
-      {page.chat && <Chat chat={page.chat} install={page.install} pigeon={toy === "pigeon"} code={code} />}
+      {page.chat?.talk && <Interrogation chat={page.chat} talk={page.chat.talk} install={page.install} />}
+      {page.chat && !page.chat.talk && <Chat chat={page.chat} install={page.install} pigeon={toy === "pigeon"} code={code} />}
       <section className={s.facts}>
         <h2>{page.closing.title}</h2>
         {page.closing.text.map((t) => <p key={t}>{t}</p>)}
@@ -90,7 +84,7 @@ function Chat({ chat, install, pigeon, code }: { chat: NonNullable<ProjectPage["
           {asked.map((i) => (
             <div key={i}>
               <p className={s.q}>{questions[i].q}</p>
-              <div className={s.a}>{questions[i].a} {questions[i].install && install && <Copy text={install} />}</div>
+              <div className={s.a}>{questions[i].a} {questions[i].install && install && <Copy className={s.button} text={install} />}</div>
             </div>
           ))}
         </div>

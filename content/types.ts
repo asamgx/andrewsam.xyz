@@ -49,6 +49,30 @@ export type Project = {
 
 export type Picture = { src: string; alt: string; width: number; height: number };
 
+export type Reply = { q: string; a: string; install?: boolean };
+
+/** For a chat where visitors type. AI picks one of these replies, it never writes its own. */
+export type Talk = {
+  /** In the empty box. */
+  prompt: string;
+  /** Things to try, as buttons. */
+  try: string[];
+  /** More questions it can answer. These have no button. */
+  more: Reply[];
+  /** What it says about an app or an excuse. It takes turns. */
+  verdicts: Record<Verdict, string[]>;
+  /** When someone names a real person. */
+  person: string;
+  /** When nothing fits. */
+  lost: string[];
+  /** When there was no answer in time, and when there will be none for a while. */
+  late: string;
+  off: string;
+  /** Small print under the box. */
+  note: string;
+};
+export type Verdict = "innocent" | "suspicious" | "guilty";
+
 export type ProjectPage = {
   /** What it is, in one or two plain sentences with the words people would search for. For Google and AI assistants. */
   about?: string;
@@ -61,7 +85,7 @@ export type ProjectPage = {
   /** A screenshot under a loud title. */
   screen?: { title: string; image: Picture };
   /** Questions a visitor can ask. The first one is already open. `install: true` adds the copy button. */
-  chat?: { title: string; end: string; questions: { q: string; a: string; install?: boolean }[] };
+  chat?: { title: string; end: string; questions: Reply[]; talk?: Talk };
   closing: { title: string; text: string[] };
   /** Command for the copy button. */
   install?: string;

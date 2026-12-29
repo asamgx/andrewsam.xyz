@@ -1,21 +1,12 @@
 import { listPosts } from "@/components/blog/posts";
 import { places } from "@/components/site/menu/places";
 import { projects } from "@/content/projects";
+import { decide, type Trouble } from "@/lib/decide";
 
-/** The model that guesses, on OpenRouter. It only picks from a list, it never writes anything. */
-const model = "typesafe/jev-1.16";
-/** Longest wait, in milliseconds. */
-const patience = 1000;
 /** Below this it is not sure enough to show. In a test of 44 phrases, half got 37 of 38 real ones right and showed nothing wrong. */
 const sure = 0.5;
-/** How long to stop asking after running out of credit or a failure. */
-const rest = { credit: 60 * 60_000, trouble: 60_000 };
-
 export type Guess = { place: string } | { post: string };
-/** `off`: stop asking. `missed`: there was no answer this time, so it is worth asking again. */
-export type Answer = { guess: Guess | null; off?: boolean; missed?: boolean };
-
-let restUntil = 0;
+export type Answer = Trouble & { guess?: Guess | null };
 
 /** Everything it can choose from. The descriptions say more than the menu does, because that is all it knows. */
 async function options(postsOnly: boolean) {
@@ -42,40 +33,16 @@ async function options(postsOnly: boolean) {
   return new Map(all.map((o, i) => [`o${i}`, o]));
 }
 
-/** Null means no good guess, for whatever reason. Normal search never depends on this. */
+/** No guess means no good guess, for whatever reason. Normal search never depends on this. */
 export async function guess(text: string, postsOnly: boolean): Promise<Answer> {
-  const key = process.env.OPENROUTER_API_KEY;
-  if (!key || Date.now() < restUntil) return { guess: null, off: true };
   const list = await options(postsOnly);
-  try {
-    const answer = await fetch("https://openrouter.ai/api/v1/decisions", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(patience),
-      body: JSON.stringify({
-        model,
-        state: `A visitor to Andrew's personal website typed: ${JSON.stringify(text)}`,
-        questions: {
-          where: {
-            type: "choice",
-            instructions: "Where on the website does the visitor want to go? Choose none if nothing on the list is clearly about what they typed.",
-            criteria: { none: "Nothing on this website is about that.", ...Object.fromEntries([...list].map(([id, o]) => [id, o.text])) },
-          },
-        },
-      }),
-    });
-    if (!answer.ok) {
-      const noCredit = [401, 402, 403].includes(answer.status);
-      restUntil = Date.now() + (noCredit ? rest.credit : rest.trouble);
-      console.error(`Smart search is resting: OpenRouter answered ${answer.status}`);
-      return { guess: null, off: true };
-    }
-    const where = (await answer.json())?.answers?.where;
-    const chosen = where?.type === "choice" && where.probabilities?.[where.choice] >= sure ? list.get(where.choice) : undefined;
-    return { guess: chosen?.guess ?? null };
-  } catch (error) {
-    // Too slow, or no connection. The next try may be luckier.
-    console.warn(`Smart search got no answer: ${error instanceof Error ? error.name : "unknown"}`);
-    return { guess: null, missed: true };
-  }
+  const { picks, ...trouble } = await decide(`A visitor to Andrew's personal website typed: ${JSON.stringify(text)}`, {
+    where: {
+      type: "choice",
+      instructions: "Where on the website does the visitor want to go? Choose none if nothing on the list is clearly about what they typed.",
+      criteria: { none: "Nothing on this website is about that.", ...Object.fromEntries([...list].map(([id, o]) => [id, o.text])) },
+    },
+  });
+  const where = picks?.where;
+  return { ...trouble, guess: (where && where.sure >= sure && list.get(where.choice)?.guess) || null };
 }

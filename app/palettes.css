@@ -277,4 +277,5 @@ html, body { background: var(--page); }
 .tone-pink { background: var(--watch); color: var(--on-watch); }
 .tone-green { background: var(--disk); color: var(--on-disk); }
 .tone-white { background: var(--sheet); color: var(--ink); }
+:root { --bird: #c9aaf8; }
 .tone-night { background: var(--pigeon, #1b1b2e); color: #c9aaf8; }
