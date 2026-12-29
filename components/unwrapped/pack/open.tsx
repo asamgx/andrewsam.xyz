@@ -13,19 +13,20 @@ import s from "./pack.module.css";
 type View = { name: "sealed" } | { name: "stack"; at: number } | { name: "all"; held: number | null; turned: boolean };
 const FIT = 0.6, PACK = 1.62, CARD = 0.86, TALL = CARD * 1.4, HALF = Math.PI;
 
-/** Twelve pictures are a lot for a phone, so only the cards at hand are kept in memory until they are all laid out. */
-function load(stage: StageHandle, view: View) {
-  stage.cards.forEach((card, i) => {
-    if (view.name === "all" || (view.name === "stack" ? i >= view.at - 1 && i <= view.at + 2 : i < 3)) void card.load();
-    else if (view.name === "stack" && i < view.at - 1) card.unload();
-  });
+/** Loads the cards one by one, first to last, with a breath in between, so nothing stutters and no card is seen without its picture. */
+async function loadAll(stage: StageHandle, wanted: () => boolean) {
+  for (const card of stage.cards) {
+    if (!wanted()) return;
+    await card.load();
+    await new Promise((r) => setTimeout(r, 60));
+  }
 }
 
 /** How high the screen is in pack widths, and how far above its middle the cards sit. */
 const HIGH = PACK / FIT, REST = HIGH * 0.035;
 
 /** Where every card belongs in a view, for a screen of this size. Distances are in pack widths. */
-function arrange(stage: StageHandle, view: View, box: HTMLElement) {
+function arrange(stage: StageHandle, view: View, box: HTMLElement, wanted: () => boolean) {
   if (view.name === "sealed") return;
   const high = HIGH, across = (high * box.clientWidth) / box.clientHeight, cards = stage.cards, n = cards.length;
   const big = Math.min((high * 0.8) / TALL, (across * 0.88) / CARD), y = REST, up = byFinger();
@@ -34,22 +35,22 @@ function arrange(stage: StageHandle, view: View, box: HTMLElement) {
     cards.forEach((card, i) => {
       const left = i - view.at;
       if (left < 0) void card.to({ ...middle, ...(up ? { y: y + high, rotZ: 0.05 } : { x: -across / 2 - CARD * big, y: y + 0.2, rotZ: 0.5 }), rotY: 2 * HALF }, { stiffness: 60, order: 100 + i });
-      // The deck waits face down. A card turns over when it is its turn.
-      else if (left === 0) void card.to({ ...middle, rotY: 2 * HALF }, { stiffness: 62, damping: 11, delay: 140, order: 60 });
+      // The deck waits face down. A card turns over when it is its turn, and not before its picture is there.
+      else if (left === 0) void card.load().then(() => wanted() && card.to({ ...middle, rotY: 2 * HALF }, { stiffness: 62, damping: 11, delay: 140, order: 60 }));
       else void card.to({ ...middle, rotY: HALF, x: Math.min(left, 5) * 0.008, y: y - Math.min(left, 5) * 0.008, rotZ: left % 2 ? -0.012 : 0.014 }, { stiffness: 120, order: 50 - left });
     });
     return;
   }
   let best = { cols: 1, scale: 0 };
   for (let cols = 1; cols <= n; cols++) {
-    const scale = Math.min((across * 0.94) / (cols * (CARD + 0.09)), (high * 0.82) / (Math.ceil(n / cols) * (TALL + 0.09)));
+    const scale = Math.min((across * 0.94) / (cols * (CARD + 0.09)), (high * (up ? 0.76 : 0.82)) / (Math.ceil(n / cols) * (TALL + 0.09)));
     if (scale > best.scale) best = { cols, scale };
   }
   const { cols, scale } = best, rows = Math.ceil(n / cols);
   cards.forEach((card, i) => {
     if (view.held === i) return void card.to({ ...middle, rotY: (view.turned ? 3 : 2) * HALF }, { stiffness: 90, damping: 14, order: 99 });
     const row = Math.floor(i / cols), inRow = row === rows - 1 ? n - row * cols : cols;
-    void card.to({ x: ((i % cols) - (inRow - 1) / 2) * (CARD + 0.09) * scale, y: y + ((rows - 1) / 2 - row) * (TALL + 0.09) * scale, z: 0, rotX: 0, rotY: 2 * HALF, rotZ: 0, scale, inPack: 0 }, { stiffness: 90, delay: view.held === null ? i * 55 : 0, order: i });
+    void card.to({ x: ((i % cols) - (inRow - 1) / 2) * (CARD + 0.09) * scale, y: (up ? 0 : y) + ((rows - 1) / 2 - row) * (TALL + 0.09) * scale, z: 0, rotX: 0, rotY: 2 * HALF, rotZ: 0, scale, inPack: 0 }, { stiffness: 90, delay: view.held !== null ? 0 : up ? (n - 1 - i) * 35 : i * 55, order: i });
   });
 }
 
@@ -74,9 +75,16 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
     const cards = stage.current?.cards ?? [];
     stack(cards);
     cards.forEach((c) => c.set({ rotY: HALF }));
-    if (stage.current) load(stage.current, { name: "sealed" });
   }, []);
-  const show = (v: View) => { setView(v); if (stage.current && box.current) { load(stage.current, v); arrange(stage.current, v, box.current); } };
+  // Only the last thing asked for happens, when a picture was still on its way.
+  const asked = useRef(0);
+  const place = (v: View) => {
+    const mine = ++asked.current, wanted = () => mine === asked.current;
+    const go = () => { if (wanted() && stage.current && box.current) arrange(stage.current, v, box.current, wanted); };
+    if (v.name === "all") void Promise.all(stage.current?.cards.map((c) => c.load()) ?? []).then(go);
+    else go();
+  };
+  const show = (v: View) => { setView(v); place(v); };
   const step = (by: number) => {
     if (view.name === "stack") show(view.at + by >= shot.length ? { name: "all", held: null, turned: false } : { name: "stack", at: Math.max(0, view.at + by) });
     else if (view.name === "all" && view.held !== null) show({ name: "all", held: (view.held + by + shot.length) % shot.length, turned: false });
@@ -108,10 +116,10 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
       else show(view);
     },
   });
-  const again = () => { setView({ name: "sealed" }); stage.current?.reset(); pack(); };
+  const again = () => { asked.current++; setView({ name: "sealed" }); stage.current?.reset(); pack(); };
 
   useEffect(() => {
-    const size = () => stage.current && box.current && arrange(stage.current, view, box.current);
+    const size = () => place(view);
     const key = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
@@ -122,11 +130,20 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
     return () => { removeEventListener("resize", size); removeEventListener("keydown", key); };
   });
 
+  // Another look paints the cards again, and another round brings new ones.
+  useEffect(() => {
+    let here = true;
+    const timer = setTimeout(() => { if (ready && stage.current) void loadAll(stage.current, () => here); }, 200);
+    return () => { here = false; clearTimeout(timer); };
+  }, [ready, look, round]);
+
   // The pack is gone once it is open, so the keyboard moves on to the next button.
   useEffect(() => { if (view.name === "stack") next.current?.focus({ preventScroll: true }); }, [view.name]);
 
   const current = view.name === "stack" ? shot[view.at] : view.name === "all" && view.held !== null ? shot[view.held] : null;
   const { page, ink } = looks[look];
+  // Under a swiping finger, leaning cards catch the light and flash.
+  const finger = byFinger();
 
   if (plain) return <main className={`${s.plain} ${className}`}><button className={s.close} onClick={close}>Close</button>{shot.map((card) => <div key={card.id}><PhotoCard card={card} layout="full" /></div>)}</main>;
   return (
@@ -135,6 +152,7 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
       <h1 className={s.hidden}>Andrew, unwrapped {year}</h1>
       {ready && (
         <Stage key={round} ref={stage} theme={theme} design={design} fit={FIT} aspect={PACK} cardWidth={CARD} cardResolution={sharp} label="Tear the pack open" className={s.stage}
+          motion={{ tilt: finger && view.name !== "sealed" ? 0 : 1 }}
           onContext={(ok) => setPlain(!ok)}
           onTearStart={() => view.name === "sealed" && pack()}
           onOpen={async () => {
@@ -143,7 +161,7 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
             show({ name: "stack", at: 0 });
           }}>
           {shot.map((card, i) => (
-            <StageCard key={card.id} content={{ title: card.title }} art={card.photo} artMask={card.foil} interactive lazy bend={2.5}>
+            <StageCard key={card.id} content={{ title: card.title }} art={card.photo} artMask={card.foil} interactive={!finger} lazy bend={2.5}>
               <button className={s.touch} onClick={() => press(i)} tabIndex={view.name === "all" ? 0 : -1} aria-label={`${card.title}. ${card.text}`} />
             </StageCard>
           ))}
