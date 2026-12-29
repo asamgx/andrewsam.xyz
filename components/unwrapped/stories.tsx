@@ -12,8 +12,10 @@ import { Pigeon } from "@/components/site/pigeon";
 import { Pyramid } from "@/components/site/pyramid";
 import { Watch } from "@/components/site/watch";
 import type { StoryId, Visit } from "./data";
+import { Big } from "./big";
 import { Built, Hello, Languages, Now, School, Stars, Streak, Voice } from "./more";
 import { You } from "./you";
+import m from "./moves.module.css";
 import s from "./stories.module.css";
 
 export type Props = { visit: Visit; go: (id: string) => void; use: (change: (v: Visit) => Partial<Visit>) => void };
@@ -34,7 +36,7 @@ function Count({ to }: { to: number }) {
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [to]);
-  return <span ref={el}>{to.toLocaleString("en")}</span>;
+  return <span ref={el} className={m.letter} style={{ "--i": 0, "--n": 1 } as React.CSSProperties}>{to.toLocaleString("en")}</span>;
 }
 
 function Start({ go }: Props) {
@@ -42,7 +44,7 @@ function Start({ go }: Props) {
     <div className={s.start}>
       <Pyramid className={s.pyramid} weight={6} />
       <p>{say.start.line}</p>
-      <h1>{me.first},<br />unwrapped</h1>
+      <h1><Big>{`${me.first},`}</Big><br /><Big>unwrapped</Big></h1>
       <button className={s.button} onClick={() => go("next")}>{say.start.button}</button>
     </div>
   );
@@ -70,7 +72,7 @@ function Day({ visit, use }: Props) {
   const { guess } = visit;
   return (
     <div className={s.day}>
-      <h2>{!guess ? "Guess my busiest day." : guess === busiest ? `${busiest}. You got it.` : `Not ${guess}. It’s ${busiest}.`}</h2>
+      <h2><Big key={guess}>{!guess ? "Guess my busiest day." : guess === busiest ? `${busiest}. You got it.` : `Not ${guess}. It’s ${busiest}.`}</Big></h2>
       <div className={s.days}>
         {weekdays.map(([name, n], i) => (
           <button key={name} disabled={!!guess} data-pick={guess === name} style={late(i)} onClick={() => use(() => ({ guess: name }))}>
@@ -89,7 +91,7 @@ function Hour() {
   return (
     <div className={s.hour}>
       <div className={s.copy}>
-        <h2>{peak}</h2>
+        <h2><Big>{peak}</Big></h2>
         <p>{say.hour}</p>
       </div>
       <svg viewBox="-110 -110 220 220" role="img" aria-label={`Commits by hour of the day, with the peak at ${peak}`}>
@@ -105,7 +107,7 @@ function Hour() {
 function Top({ go }: Props) {
   return (
     <div className={s.top}>
-      <h2>My top projects</h2>
+      <h2><Big>My top projects</Big></h2>
       <ol>
         {top.map((p, i) => (
           <li key={p.name} style={late(top.length - i, 130, 250)}>
@@ -123,7 +125,7 @@ function Simroll({ use }: Props) {
   return (
     <div className={s.simroll}>
       <Looks onLook={(look) => use(() => ({ look }))} />
-      <div><h2>Simroll</h2><p>{say.simroll}</p><a href={outside("simroll")}>Try it on your own photo</a></div>
+      <div><h2><Big>Simroll</Big></h2><p>{say.simroll}</p><a href={outside("simroll")}>Try it on your own photo</a></div>
     </div>
   );
 }
@@ -131,7 +133,7 @@ function Simroll({ use }: Props) {
 function Snitchy({ use }: Props) {
   return (
     <div className={s.snitchy}>
-      <h2>Snitchy</h2>
+      <h2><Big>Snitchy</Big></h2>
       <Pigeon className={s.pigeon} line={s.line} onHear={() => use((v) => ({ gossip: v.gossip + 1 }))} />
       <p>{say.snitchy} <a href={outside("snitchy")}>Get Snitchy</a></p>
     </div>
@@ -150,8 +152,8 @@ function Film({ use }: Props) {
 function Tools({ use }: Props) {
   return (
     <div className={s.tools} onClick={(e) => (e.target as Element).closest("button") && use(() => ({}))}>
-      <article><h2><a href={outside("storix")}>Storix</a></h2><p>{say.storix}</p><Disk /></article>
-      <article><h2><a href={outside("brewsync")}>BrewSync</a></h2><p>{say.brewsync}</p><Brew /></article>
+      <article><h2><a href={outside("storix")}><Big>Storix</Big></a></h2><p>{say.storix}</p><Disk /></article>
+      <article><h2><a href={outside("brewsync")}><Big>BrewSync</Big></a></h2><p>{say.brewsync}</p><Brew /></article>
     </div>
   );
 }
@@ -160,7 +162,7 @@ function Work({ use }: Props) {
   const [open, setOpen] = useState(1);
   return (
     <div className={s.work}>
-      <h2>{say.work}</h2>
+      <h2><Big>{say.work}</Big></h2>
       <div>
         {eras.map((e, i) => (
           <button key={e.name} aria-expanded={open === i} style={late(i, 120)} onClick={() => { setOpen(i); use(() => ({})); }}>
@@ -184,7 +186,7 @@ function Hi({ go }: Props) {
         <Link href="/resume">Resume</Link>
         <button onClick={() => go("start")}>Play again</button>
       </nav>
-      <a className={s.big} href={`mailto:${me.email}`}>Say hi</a>
+      <a className={s.big} href={`mailto:${me.email}`}><Big>Say hi</Big></a>
     </div>
   );
 }

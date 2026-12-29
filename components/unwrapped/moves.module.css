@@ -1,0 +1,44 @@
+.plain { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.word { display: inline-block; white-space: nowrap; }
+.letter { display: inline-block; transform-origin: 50% 88%; will-change: transform; }
+
+/* The new ways of moving replace the stretch of the whole title and the fade of the story. */
+.moving section :is(h1, h2, [class*="big"]) { animation: none !important; }
+.moving section { animation: none !important; }
+.moving.moving section[inert] { opacity: 1; }
+.moving[data-paused="true"] :is(.letter, p, li, button) { animation-play-state: paused; }
+
+/* Beat: letters slam in one by one, then bounce in time with the background. */
+.moving[data-move="beat"] .letter { animation: slam .34s calc(80ms + var(--i) * min(48ms, 620ms / var(--n))) cubic-bezier(.2, 1.7, .4, 1) backwards, bounce 2.14s calc(1.2s + var(--i) * 45ms) infinite; }
+@keyframes slam { from { transform: translateY(-.7em) scale(.7, 2.2); opacity: 0; } 40% { opacity: 1; } }
+@keyframes bounce { 0%, 22%, 100% { transform: none; } 9% { transform: scale(.97, 1.16); } }
+.moving[data-move="beat"] section :is(p, nav) { animation: cut .16s .62s both; }
+@keyframes cut { from { opacity: 0; translate: -26px 0; } }
+.moving[data-move="beat"] section[inert] { animation: whip .22s cubic-bezier(.7, 0, 1, 1) both !important; }
+@keyframes whip { to { transform: translateY(-105%); } }
+
+/* Rubber: letters drop in and stay soft, see moves.ts. The old ones fall off the page. */
+.moving[data-move="rubber"] .letter { animation: drop .95s calc(var(--i) * min(55ms, 700ms / var(--n))) linear(0, .5 18%, 1 33%, .78 45%, 1 60%, .94 70%, 1 80%, .985 90%, 1) backwards; }
+@keyframes drop { from { transform: translateY(-120vh) rotate(-8deg); } }
+.moving[data-move="rubber"] section :is(p, nav) { animation: spring .8s .5s linear(0, .6 20%, 1.12 40%, .96 60%, 1.02 80%, 1) backwards; }
+@keyframes spring { from { transform: translateY(60px) scale(.9); opacity: 0; } }
+.moving[data-move="rubber"] section[inert] { animation: gone .5s both !important; }
+.moving[data-move="rubber"] section[inert] .letter { animation: fall .5s calc(var(--i) * 14ms) cubic-bezier(.6, 0, 1, .6) both; }
+@keyframes fall { to { transform: translateY(110vh) rotate(calc((var(--i) - var(--n) / 2) * 9deg)); } }
+@keyframes gone { 40%, to { opacity: 0; } 30% { opacity: 1; } }
+
+/* Zoom: you fly through the words into the next story. */
+.moving[data-move="zoom"] section { transform-origin: 34% 52%; animation: near 1s cubic-bezier(.1, .8, .2, 1) backwards !important; }
+@keyframes near { from { transform: scale(.12); opacity: 0; } 35% { opacity: 1; } }
+.moving[data-move="zoom"] section[inert] { z-index: 1; animation: through .62s cubic-bezier(.6, 0, .9, .5) both !important; }
+@keyframes through { 55% { opacity: 1; } to { transform: scale(9); opacity: 0; } }
+.moving[data-move="zoom"] .letter { animation: settle 1.1s calc(var(--i) * min(30ms, 400ms / var(--n))) cubic-bezier(.1, .8, .2, 1) backwards, drift 5s calc(1.4s + var(--i) * 90ms) ease-in-out infinite alternate; }
+@keyframes settle { from { transform: translateX(calc((var(--i) - var(--n) / 2) * -.32em)) scale(.5); } }
+@keyframes drift { to { transform: scale(1.045) translateY(-.02em); } }
+.moving[data-move="zoom"] section :is(p, nav) { animation: arrive .5s .5s backwards; }
+@keyframes arrive { from { opacity: 0; } }
+
+.pick { position: absolute; z-index: 5; left: 50%; translate: -50% 0; bottom: 12px; display: flex; gap: 4px; background: var(--moon); padding: 5px; border-radius: 99px; }
+.pick button { color: var(--night); font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 99px; cursor: pointer; white-space: nowrap; }
+.pick button[aria-pressed="true"] { background: var(--night); color: var(--moon); }
+@media (prefers-reduced-motion: reduce) { .moving *, .moving section[inert] { animation: none !important; } .moving section[inert] { opacity: 0; } }
