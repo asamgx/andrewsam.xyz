@@ -48,7 +48,7 @@ export const say = {
 // TODO: Claude wrote these. Make them sound like you, and check the jokes are true enough.
 // The words on the cards of the card pack, in the order they come out. `facts` holds up to three lines.
 export const cards = {
-  year: { title: total.toLocaleString("en"), kind: "The year", rarity: "Common", text: `contributions in ${year}. ${december >= 25 ? `${december}% of them in December. The other eleven months were a warm-up.` : `${month(byMonth[0][0])} was the busiest month.`}`, facts: [["Best month", month(byMonth[0][0])], ["Quietest", month(byMonth[11][0])], ["Days with code", `${activeDays}`]] },
+  year: { title: total.toLocaleString("en"), kind: "The year", rarity: "Common", text: `GitHub contributions. ${december >= 25 ? `${december}% of them in December, after a long warm-up.` : `${month(byMonth[0][0])} was the busiest month.`}`, facts: [["Best month", month(byMonth[0][0])], ["Quietest", month(byMonth[11][0])], ["Days with code", `${activeDays}`]] },
   day: { title: busiest, kind: "Busiest day", rarity: "Common", text: "My busiest day. Too late to plan the week, too early to give up on it.", facts: [[busiest, `${byDay[0][1]}`], [byDay[6][0], `${byDay[6][1]}`]] },
   hour: { title: peak, kind: "Peak hour", rarity: "Rare", text: `My busiest hour for open source. Nobody books a meeting at ${peak}.`, facts: [["Commits at that hour", `${busy}`]] },
   stars: { title: `${stars} stars`, kind: "Most starred", rarity: "Rare", text: "For my old website. So naturally, I deleted it and started again.", facts: [["Drawn with", `${stars} stars`]] },

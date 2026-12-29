@@ -1,5 +1,5 @@
 .gallery { min-height: 100dvh; background: #ecebe7; color: #16141f; user-select: none; }
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 30px; max-width: 1400px; margin: 0 auto; padding: 40px 34px 110px; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 30px; max-width: 1400px; margin: 0 auto; padding: 40px 34px 110px; }
 .held { display: block; position: relative; width: 100%; aspect-ratio: 5 / 7; container-type: inline-size; perspective: 900px; cursor: grab; border-radius: 12px; touch-action: pan-y; }
 .held:hover { z-index: 2; } .held:focus-visible { outline: 3px solid #16141f; outline-offset: 6px; }
 .lean, .flip, .side { position: absolute; inset: 0; display: block; text-align: left; }

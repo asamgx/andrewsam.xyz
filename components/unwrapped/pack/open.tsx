@@ -10,6 +10,14 @@ import s from "./pack.module.css";
 type View = { name: "sealed" } | { name: "stack"; at: number } | { name: "all"; held: number | null; turned: boolean };
 const FIT = 0.6, PACK = 1.62, CARD = 0.86, TALL = CARD * 1.4, HALF = Math.PI;
 
+/** Twelve pictures are a lot for a phone, so only the cards at hand are kept in memory until they are all laid out. */
+function load(stage: StageHandle, view: View) {
+  stage.cards.forEach((card, i) => {
+    if (view.name === "all" || (view.name === "stack" ? i >= view.at - 1 && i <= view.at + 2 : i < 3)) void card.load();
+    else if (view.name === "stack" && i < view.at - 1) card.unload();
+  });
+}
+
 /** Where every card belongs in a view, for a screen of this size. Distances are in pack widths. */
 function arrange(stage: StageHandle, view: View, box: HTMLElement) {
   if (view.name === "sealed") return;
@@ -22,7 +30,7 @@ function arrange(stage: StageHandle, view: View, box: HTMLElement) {
       if (left < 0) void card.to({ ...middle, x: -across / 2 - CARD * big, y: y + 0.2, rotY: 2 * HALF, rotZ: 0.5 }, { stiffness: 60, order: 100 + i });
       // The deck waits face down. A card turns over when it is its turn.
       else if (left === 0) void card.to({ ...middle, rotY: 2 * HALF }, { stiffness: 62, damping: 11, delay: 140, order: 60 });
-      else void card.to({ ...middle, rotY: HALF, x: left * 0.012, y: y - left * 0.012, rotZ: left % 2 ? -0.012 : 0.014 }, { stiffness: 120, order: 50 - left });
+      else void card.to({ ...middle, rotY: HALF, x: Math.min(left, 5) * 0.008, y: y - Math.min(left, 5) * 0.008, rotZ: left % 2 ? -0.012 : 0.014 }, { stiffness: 120, order: 50 - left });
     });
     return;
   }
@@ -45,6 +53,7 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
   const [view, setView] = useState<View>({ name: "sealed" });
   const [ready, setReady] = useState(false);
   const [plain, setPlain] = useState(false);
+  const [sharp] = useState(() => (typeof window !== "undefined" && window.innerWidth < 760 ? 600 : 800));
   const theme = useMemo(() => themeOf(look, wide, sans), [look, wide, sans]);
   const design = useMemo(() => packDesign(year, shot.length), [year]);
 
@@ -59,8 +68,9 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
     const cards = stage.current?.cards ?? [];
     stack(cards);
     cards.forEach((c) => c.set({ rotY: HALF }));
+    if (stage.current) load(stage.current, { name: "sealed" });
   }, []);
-  const show = (v: View) => { setView(v); if (stage.current && box.current) arrange(stage.current, v, box.current); };
+  const show = (v: View) => { setView(v); if (stage.current && box.current) { load(stage.current, v); arrange(stage.current, v, box.current); } };
   const step = (by: number) => {
     if (view.name === "stack") show(view.at + by >= shot.length ? { name: "all", held: null, turned: false } : { name: "stack", at: Math.max(0, view.at + by) });
     else if (view.name === "all" && view.held !== null) show({ name: "all", held: (view.held + by + shot.length) % shot.length, turned: false });
@@ -91,11 +101,11 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
 
   if (plain) return <main className={`${s.plain} ${className}`}>{shot.map((card) => <div key={card.id}><PhotoCard card={card} layout="full" /></div>)}</main>;
   return (
-    <main ref={box} className={`${s.table} ${className}`} style={{ "--table": current ? `color-mix(in oklab, ${current.back} 38%, ${look === "night" ? "#17151c" : "#fff"})` : page, "--on": ink } as React.CSSProperties}
+    <main ref={box} className={`${s.table} ${className}`} style={{ "--table": current ? `color-mix(in oklab, ${current.table ?? current.back} 38%, ${look === "night" ? "#17151c" : "#fff"})` : page, "--on": ink } as React.CSSProperties}
       onClick={(e) => view.name === "all" && view.held !== null && !(e.target as HTMLElement).closest("button") && show({ name: "all", held: null, turned: false })}>
       <h1 className={s.hidden}>Andrew, unwrapped {year}</h1>
       {ready && (
-        <Stage ref={stage} theme={theme} design={design} fit={FIT} aspect={PACK} cardWidth={CARD} cardResolution={900} label="Tear the pack open" className={s.stage}
+        <Stage ref={stage} theme={theme} design={design} fit={FIT} aspect={PACK} cardWidth={CARD} cardResolution={sharp} label="Tear the pack open" className={s.stage}
           onContext={(ok) => setPlain(!ok)}
           onTearStart={() => view.name === "sealed" && pack()}
           onOpen={async () => {
@@ -104,7 +114,7 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
             show({ name: "stack", at: 0 });
           }}>
           {shot.map((card, i) => (
-            <StageCard key={card.id} content={{ title: card.title }} art={card.photo} artMask={card.foil} interactive>
+            <StageCard key={card.id} content={{ title: card.title }} art={card.photo} artMask={card.foil} interactive lazy>
               <button className={s.touch} onClick={() => press(i)} tabIndex={view.name === "all" ? 0 : -1} aria-label={`${card.title}. ${card.text}`} />
             </StageCard>
           ))}

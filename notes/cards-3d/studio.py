@@ -41,6 +41,32 @@ def words(s,size,m,at=(0,0,0),font='/System/Library/Fonts/Supplemental/DIN Conde
     c=bpy.data.curves.new('t','FONT'); c.body=s; c.size=size; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=deep
     if os.path.exists(font): c.font=bpy.data.fonts.load(font)
     o=bpy.data.objects.new('t',c); sc.collection.objects.link(o); o.location=at; o.rotation_euler=[math.radians(a) for a in turn]; c.materials.append(m); return o
+def tube(points,r,m,smooth=True,closed=False):
+    c=bpy.data.curves.new('tube','CURVE'); c.dimensions='3D'; c.bevel_depth=r; c.bevel_resolution=8; c.use_fill_caps=True
+    p=c.splines.new('POLY'); p.points.add(len(points)-1); p.use_cyclic_u=closed
+    for q,at in zip(p.points,points): q.co=(*at,1)
+    o=bpy.data.objects.new('tube',c); sc.collection.objects.link(o); c.materials.append(m)
+    if smooth:
+        for x in c.splines: x.use_smooth=True
+    return o
+def ball(r,m,at=(0,0,0),squash=(1,1,1),turn=(0,0,0),n=3):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=n,radius=r,location=at,rotation=[math.radians(a) for a in turn]); o=bpy.context.object; o.scale=squash; o.data.materials.append(m); o.data.shade_smooth(); return o
+def group(parts,at=(0,0,0),turn=(0,0,0),size=1):
+    """Turns and moves several things as one."""
+    e=bpy.data.objects.new('group',None); sc.collection.objects.link(e)
+    for p in parts: p.parent=e
+    e.location=at; e.rotation_euler=[math.radians(a) for a in turn]; e.scale=(size,)*3; bpy.context.view_layer.update(); return e
+def drop(things,walls,frames=240,shape='CONVEX_HULL'):
+    """Lets things fall with real physics, and leaves them where they land."""
+    bpy.context.view_layer.update(); bpy.ops.rigidbody.world_add(); w=sc.rigidbody_world; w.collection=bpy.data.collections.new('rb'); w.substeps_per_frame=12; w.solver_iterations=20; w.point_cache.frame_end=frames
+    for o in walls+things:
+        w.collection.objects.link(o); b=o.rigid_body; b.type='PASSIVE' if o in walls else 'ACTIVE'; b.collision_shape='BOX' if o in walls else shape; b.friction=.6; b.restitution=.05; b.use_margin=True; b.collision_margin=.004
+    for t in range(1,frames+1): sc.frame_set(t)
+    g=bpy.context.evaluated_depsgraph_get(); at=[o.evaluated_get(g).matrix_world.copy() for o in things]
+    bpy.ops.rigidbody.world_remove()
+    for o,m in zip(things,at): o.matrix_world=m
+def numbers():
+    import json; y=json.load(open(HERE+'../../content/years.json')); return y[max([k for k in y if y[k]['closed']] or [min(y)])]
 def light(at,to,size,power,color='#ffffff',tall=None,seen=True):
     d=bpy.data.lights.new('l','AREA'); d.energy=power; d.color=rgb(color)[:3]; d.size=size
     if tall: d.shape='RECTANGLE'; d.size_y=tall
@@ -87,7 +113,7 @@ def foil_map():
     for o in list(sc.objects):
         if o.type=='LIGHT' or o.name in GLASS: o.hide_render=True
         elif o.name in ONLY_MAP: o.hide_render=False
-        if o.type not in ('MESH','FONT') or not o.data.materials: continue
+        if o.type not in ('MESH','FONT','CURVE') or not o.data.materials: continue
         b=o.data.materials[0].node_tree.nodes.get('Principled BSDF'); shine=o.data.materials[0].name.startswith('shine')
         o.data.materials[0]=flats['shine' if shine else 'metal' if b and b.inputs['Metallic'].default_value>.5 else '']
     sc.world.node_tree.nodes.clear(); sc.view_settings.view_transform='Standard'; sc.cycles.samples=16; sc.cycles.use_denoising=False

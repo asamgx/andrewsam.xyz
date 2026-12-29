@@ -5,10 +5,9 @@ import { shot, type Shot } from "../deck/shots";
 
 /**
  * The pack comes in a few looks. `page` is the color of the table it lies on, `chip` its color on the button.
- * foilpack's light turns yellow a little green, so Sunflower is printed warmer than it looks.
  */
 export const looks = {
-  sunflower: { name: "Sunflower", page: "#ecebe7", ink: "#16141f", chip: "#ffc936", colors: ["#ff9c08", "#f58a00", "#ff5b3a", "#fff1c2"], print: "#16141f", foil: "#ff5b3a", finish: "gloss", back: "#ff9c08", line: "#16141f" },
+  sunflower: { name: "Sunflower", page: "#ecebe7", ink: "#16141f", chip: "#ffc936", colors: ["#ffc01a", "#f7a918", "#ff5b3a", "#fff1c2"], print: "#16141f", foil: "#ff5b3a", finish: "gloss", back: "#ffc936", line: "#16141f" },
   night: { name: "Night", page: "#17151c", ink: "#f3f0e8", chip: "#2c2542", colors: ["#2c2542", "#1c172c", "#c9a45c", "#f1dfae"], print: "#f3ead7", foil: "#e9c877", finish: "satin", back: "#2c2542", line: "#e9c877" },
   tomato: { name: "Tomato", page: "#f9c3d2", ink: "#16141f", chip: "#ff5b3a", colors: ["#ff5b3a", "#e23c22", "#ffc936", "#ffe3c2"], print: "#fff4e4", foil: "#ffd668", finish: "gloss", back: "#ff5b3a", line: "#ffe08a" },
   green: { name: "Green", page: "#d9efdf", ink: "#0b3325", chip: "#12805a", colors: ["#12805a", "#0a4f38", "#ffc936", "#eafbe9"], print: "#eafbe9", foil: "#f2cf6b", finish: "gloss", back: "#12805a", line: "#f2cf6b" },
@@ -48,13 +47,15 @@ const face = (wide: string, sans: string): FrameDraw => (ctx, f) => {
   ctx.fillRect(0, 0, w, h);
   if (f.art && f.hasArt) {
     // The metal keeps some of the photo's own light, so it still looks round.
-    ctx.globalAlpha = print ? 1 : 0.5;
+    ctx.globalAlpha = print ? 1 : 0.16;
     ctx.drawImage(f.art, 0, 0, w, h);
     ctx.globalAlpha = 1;
   }
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = S(card.ink, "raised");
-  ctx.font = `700 semi-expanded ${15.5 * u}px ${wide}`;
+  // Long titles get smaller, so nothing comes close to the edge.
+  let size = 15.5;
+  do ctx.font = `700 semi-expanded ${size * u}px ${wide}`; while (ctx.measureText(card.title).width > 90 * u && (size -= 0.5) > 8);
   ctx.letterSpacing = `${-0.75 * u}px`;
   ctx.fillText(card.title, 6 * u, 111 * u);
   if (!print) return;

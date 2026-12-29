@@ -12,7 +12,7 @@ export function PhotoCard({ card, layout }: { card: Shot; layout: Layout }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <span className={s.photo}><img src={card.photo} alt={card.alt} width={1000} height={1400} /></span>
       <div className={s.words}>
-        <h3>{card.title}</h3>
+        <h3 data-long={card.title.length > 8}>{card.title}</h3>
         <p>{card.text}</p>
       </div>
       <footer>
