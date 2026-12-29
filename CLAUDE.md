@@ -56,7 +56,7 @@ All chosen by Andrew from live demos. Offer several live options before changing
 
 1. Done: design, structure, real addresses, redirects from the old site, 404 page, sitemap
 2. Waiting for Andrew: the content (`npm run todo`)
-3. Launch checks: `OPENROUTER_API_KEY` on Vercel with a monthly limit, speed, accessibility, unused files in `public/static`, then merge to `main`. The branch is pushed and previewed on Vercel; it stays a preview until Andrew says to go live
+3. Launch checks: `OPENROUTER_API_KEY` on Vercel with a monthly limit, speed, accessibility, then merge to `main`. The branch is pushed and previewed on Vercel; it stays a preview until Andrew says to go live
 
 `notes/old-content/` is outdated raw material for the rewrite. Delete it before launch.
 
