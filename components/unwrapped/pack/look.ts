@@ -7,10 +7,10 @@ import { shot, type Shot } from "../deck/shots";
  * The pack comes in a few looks. `page` is the color of the table it lies on, `chip` its color on the button.
  */
 export const looks = {
-  sunflower: { name: "Sunflower", page: "#ecebe7", ink: "#16141f", chip: "#ffc936", colors: ["#ffc01a", "#f7a918", "#ff5b3a", "#fff1c2"], print: "#16141f", foil: "#ff5b3a", finish: "gloss", back: "#ffc936", line: "#16141f" },
-  night: { name: "Night", page: "#17151c", ink: "#f3f0e8", chip: "#2c2542", colors: ["#2c2542", "#1c172c", "#c9a45c", "#f1dfae"], print: "#f3ead7", foil: "#e9c877", finish: "satin", back: "#2c2542", line: "#e9c877" },
-  tomato: { name: "Tomato", page: "#f9c3d2", ink: "#16141f", chip: "#ff5b3a", colors: ["#ff5b3a", "#e23c22", "#ffc936", "#ffe3c2"], print: "#fff4e4", foil: "#ffd668", finish: "gloss", back: "#ff5b3a", line: "#ffe08a" },
-  green: { name: "Green", page: "#d9efdf", ink: "#0b3325", chip: "#12805a", colors: ["#12805a", "#0a4f38", "#ffc936", "#eafbe9"], print: "#eafbe9", foil: "#f2cf6b", finish: "gloss", back: "#12805a", line: "#f2cf6b" },
+  sunflower: { name: "Sunflower", page: "#ecebe7", ink: "#16141f", chip: "#ffc936", colors: ["#ffc01a", "#f7a918", "#ff5b3a", "#fff1c2"], print: "#16141f", foil: "#ff5b3a", finish: "gloss", back: "#ffc936", edge: "#e2a50f", line: "#16141f" },
+  night: { name: "Night", page: "#17151c", ink: "#f3f0e8", chip: "#2c2542", colors: ["#2c2542", "#1c172c", "#c9a45c", "#f1dfae"], print: "#f3ead7", foil: "#e9c877", finish: "satin", back: "#2c2542", edge: "#e9c877", line: "#e9c877" },
+  tomato: { name: "Tomato", page: "#f9c3d2", ink: "#16141f", chip: "#ff5b3a", colors: ["#ff5b3a", "#e23c22", "#ffc936", "#ffe3c2"], print: "#fff4e4", foil: "#ffd668", finish: "gloss", back: "#ff5b3a", edge: "#c93a1d", line: "#ffe08a" },
+  green: { name: "Green", page: "#d9efdf", ink: "#0b3325", chip: "#12805a", colors: ["#12805a", "#0a4f38", "#ffc936", "#eafbe9"], print: "#eafbe9", foil: "#f2cf6b", finish: "gloss", back: "#12805a", edge: "#0a5c40", line: "#f2cf6b" },
 } as const;
 export type Look = keyof typeof looks;
 
@@ -89,11 +89,12 @@ const reverse = (look: Look, wide: string): FrameDraw => (ctx, f) => {
 
 /** Everything foilpack needs for one look. The fonts must have loaded: they are drawn, not styled. */
 export function themeOf(look: Look, wide: string, sans: string): Theme {
-  const { colors, print, foil, line, finish } = looks[look];
+  const { colors, print, foil, edge, finish } = looks[look];
   return defineTheme(flagship, {
     name: `unwrapped-${look}`, colors: [...colors], ink: print, foil, fontFamily: wide,
     pack: { pattern: "plain", finish },
-    card: { finish: { metal: 0, holo: 0, coat: 1, rough: 0.2 }, holoPattern: "lines", texture: "none", corner: 0.05, edge: line, byRarity: {} },
+    // A thin, soft lacquer: with a thick one the whole card flashes white as it turns past a light.
+    card: { finish: { metal: 0, holo: 0, coat: 0.04, rough: 0.6 }, holoPattern: "lines", texture: "none", corner: 0.05, edge, byRarity: {} },
     frame: face(wide, sans), back: reverse(look, wide),
   });
 }

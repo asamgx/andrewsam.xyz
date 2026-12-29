@@ -114,7 +114,7 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
             show({ name: "stack", at: 0 });
           }}>
           {shot.map((card, i) => (
-            <StageCard key={card.id} content={{ title: card.title }} art={card.photo} artMask={card.foil} interactive lazy>
+            <StageCard key={card.id} content={{ title: card.title }} art={card.photo} artMask={card.foil} interactive lazy bend={2.5}>
               <button className={s.touch} onClick={() => press(i)} tabIndex={view.name === "all" ? 0 : -1} aria-label={`${card.title}. ${card.text}`} />
             </StageCard>
           ))}
