@@ -1,5 +1,6 @@
 .table { position: relative; height: 100dvh; overflow: hidden; background: var(--table); color: var(--on); transition: background-color .7s; user-select: none; }
 .stage { width: 100%; height: 100%; aspect-ratio: auto !important; }
+.stage { transition: opacity .25s; } .table[data-away="true"] .stage { opacity: 0; }
 .touch { position: absolute; inset: 0; border-radius: 5%; cursor: pointer; touch-action: manipulation; } .touch:focus-visible { outline: 3px solid var(--on); outline-offset: 6px; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .bar { position: absolute; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 6px; pointer-events: none; }

@@ -35,8 +35,11 @@ function arrange(stage: StageHandle, view: View, box: HTMLElement, wanted: () =>
     cards.forEach((card, i) => {
       const left = i - view.at;
       if (left < 0) void card.to({ ...middle, ...(up ? { y: y + high, rotZ: 0.05 } : { x: -across / 2 - CARD * big, y: y + 0.2, rotZ: 0.5 }), rotY: 2 * HALF }, { stiffness: 60, order: 100 + i });
-      // The deck waits face down. A card turns over when it is its turn, and not before its picture is there.
-      else if (left === 0) void card.load().then(() => wanted() && card.to({ ...middle, rotY: 2 * HALF }, { stiffness: 62, damping: 11, delay: 140, order: 60 }));
+      // The deck waits face down. The card on top moves along with it, and turns over once its picture is there.
+      else if (left === 0) {
+        void card.to(middle, { stiffness: 120, order: 60 });
+        void Promise.all([card.load(), new Promise((r) => setTimeout(r, 140))]).then(() => wanted() && card.to({ rotY: 2 * HALF }, { stiffness: 62, damping: 11 }));
+      }
       else void card.to({ ...middle, rotY: HALF, x: Math.min(left, 5) * 0.008, y: y - Math.min(left, 5) * 0.008, rotZ: left % 2 ? -0.012 : 0.014 }, { stiffness: 120, order: 50 - left });
     });
     return;
@@ -47,10 +50,12 @@ function arrange(stage: StageHandle, view: View, box: HTMLElement, wanted: () =>
     if (scale > best.scale) best = { cols, scale };
   }
   const { cols, scale } = best, rows = Math.ceil(n / cols);
+  // A card that is put back stays in front of the others until it is there.
+  const back = view.held === null && cards.some((card) => card.order === 99);
   cards.forEach((card, i) => {
     if (view.held === i) return void card.to({ ...middle, rotY: (view.turned ? 3 : 2) * HALF }, { stiffness: 90, damping: 14, order: 99 });
     const row = Math.floor(i / cols), inRow = row === rows - 1 ? n - row * cols : cols;
-    void card.to({ x: ((i % cols) - (inRow - 1) / 2) * (CARD + 0.09) * scale, y: (up ? 0 : y) + ((rows - 1) / 2 - row) * (TALL + 0.09) * scale, z: 0, rotX: 0, rotY: 2 * HALF, rotZ: 0, scale, inPack: 0 }, { stiffness: 90, delay: view.held !== null ? 0 : up ? (n - 1 - i) * 35 : i * 55, order: i });
+    void card.to({ x: ((i % cols) - (inRow - 1) / 2) * (CARD + 0.09) * scale, y: (up ? 0 : y) + ((rows - 1) / 2 - row) * (TALL + 0.09) * scale, z: 0, rotX: 0, rotY: 2 * HALF, rotZ: 0, scale, inPack: 0 }, { stiffness: 90, delay: view.held !== null || back ? 0 : up ? (n - 1 - i) * 35 : i * 55, order: card.order === 99 ? 98 : i });
   });
 }
 
@@ -116,7 +121,12 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
       else show(view);
     },
   });
-  const again = () => { asked.current++; setView({ name: "sealed" }); stage.current?.reset(); pack(); };
+  // The cards fade out and a new pack fades in.
+  const [away, setAway] = useState(false);
+  const again = () => {
+    setAway(true);
+    setTimeout(() => { asked.current++; setView({ name: "sealed" }); stage.current?.reset(); pack(); setAway(false); }, 260);
+  };
 
   useEffect(() => {
     const size = () => place(view);
@@ -147,7 +157,7 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
 
   if (plain) return <main className={`${s.plain} ${className}`}><button className={s.close} onClick={close}>Close</button>{shot.map((card) => <div key={card.id}><PhotoCard card={card} layout="full" /></div>)}</main>;
   return (
-    <main ref={box} {...swipe} data-view={view.name} className={`${s.table} ${className}`} style={{ "--table": current ? `color-mix(in oklab, ${current.table ?? current.back} 38%, ${look === "night" ? "#17151c" : "#fff"})` : page, "--on": ink } as React.CSSProperties}
+    <main ref={box} {...swipe} data-view={view.name} data-away={away} className={`${s.table} ${className}`} style={{ "--table": current ? `color-mix(in oklab, ${current.table ?? current.back} 38%, ${look === "night" ? "#17151c" : "#fff"})` : page, "--on": ink } as React.CSSProperties}
       onClick={(e) => view.name === "all" && view.held !== null && !(e.target as HTMLElement).closest("button") && show({ name: "all", held: null, turned: false })}>
       <h1 className={s.hidden}>Andrew, unwrapped {year}</h1>
       {ready && (

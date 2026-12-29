@@ -78,7 +78,8 @@ const reverse = (look: Look, wide: string): FrameDraw => (ctx, f) => {
   const { width: w, height: h, surface: S } = f, u = w / 100, { back, line } = looks[look];
   ctx.fillStyle = f.layer === "color" ? back : "#000";
   ctx.fillRect(0, 0, w, h);
-  pyramid(ctx, 19 * u, 30 * u, 62 * u, S(line, "foil"), 5);
+  // Plain ink: as metal it would light up for a moment in every turn.
+  pyramid(ctx, 19 * u, 30 * u, 62 * u, S(line, "raised"), 5);
   ctx.fillStyle = S(line, "raised");
   ctx.textAlign = "center";
   ctx.font = `700 semi-expanded ${11 * u}px ${wide}`;
@@ -93,8 +94,8 @@ export function themeOf(look: Look, wide: string, sans: string): Theme {
   return defineTheme(flagship, {
     name: `unwrapped-${look}`, colors: [...colors], ink: print, foil, fontFamily: wide,
     pack: { pattern: "plain", finish },
-    // A light lacquer: a soft band of light crosses the card as it turns.
-    card: { finish: { metal: 0, holo: 0, coat: 0.35, rough: 0.35 }, holoPattern: "lines", texture: "none", corner: 0.05, edge, byRarity: {} },
+    // No lacquer: any light that crosses a turning card looks like a flash. The metal still shines.
+    card: { finish: { metal: 0, holo: 0, coat: 0, rough: 0.6 }, holoPattern: "lines", texture: "none", corner: 0.05, edge, byRarity: {} },
     frame: face(wide, sans), back: reverse(look, wide),
   });
 }
