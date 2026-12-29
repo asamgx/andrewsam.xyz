@@ -1,0 +1,47 @@
+.card, .reverse { position: absolute; inset: 0; overflow: hidden; border-radius: 4.6cqi; background: var(--back); color: var(--ink); font-size: 5.2cqi; line-height: 1.24; font-weight: 600; letter-spacing: -.015em; }
+.card h3 { font-family: var(--wide); font-weight: 850; font-stretch: 108%; letter-spacing: -.055em; line-height: .86; }
+.card > :is(header, footer, h3, p, dl, small, .kind) { position: relative; z-index: 3; }
+.pane { position: relative; overflow: hidden; }
+.card dl { font-size: 4.8cqi; } .card dl div { display: flex; justify-content: space-between; gap: 1em; } .card dd { font-weight: 800; text-align: right; }
+
+/* Full art: the picture is the card. */
+.full { padding: 6cqi; display: flex; flex-direction: column; justify-content: space-between; }
+.full::after { content: ""; position: absolute; z-index: 4; inset: 0; border-radius: inherit; border: 2.6cqi solid #fff; pointer-events: none; }
+.full header { display: flex; justify-content: space-between; align-items: flex-start; gap: 3cqi; } .full small { font-size: 5cqi; font-weight: 800; background: var(--ink); color: var(--back); border-radius: 9cqi; padding: .6cqi 2cqi; }
+.full h3 { font-size: 22cqi; } .full[data-size="middle"] h3 { font-size: 19cqi; } .full[data-size="long"] h3 { font-size: 13.4cqi; }
+.full footer { align-self: flex-start; background: var(--ink); color: var(--back); padding: 2.6cqi 3.6cqi 3cqi; border-radius: 2.4cqi; max-width: 96%; font-size: 5cqi; }
+
+/* Collector: a proper trading card, with a frame and small print. */
+.collector { padding: 5cqi; display: flex; flex-direction: column; gap: 2.8cqi; }
+.collector header { display: flex; justify-content: space-between; align-items: center; } .collector header svg { width: 11cqi; }
+.collector h3 { font-size: 13cqi; line-height: 1; } .collector[data-size="long"] h3 { font-size: 11.4cqi; }
+.collector .pane { z-index: 2; height: 57cqi; flex: none; border-radius: 2.6cqi; box-shadow: 0 0 0 1.3cqi #fff, 0 2.6cqi 5cqi #0004; margin: 0 1.3cqi; }
+.kind { display: flex; justify-content: space-between; font-size: 4.6cqi; padding-top: 1.6cqi; } .kind b { font-weight: 800; }
+.collector p { font-family: var(--serif); font-style: italic; font-size: 6cqi; line-height: 1.1; font-weight: 500; letter-spacing: -.01em; }
+.collector dl { margin-top: auto; } .collector dl div { border-top: .5cqi solid; padding: 1cqi 0; }
+.collector footer { display: flex; justify-content: space-between; font-size: 3.5cqi; font-weight: 600; letter-spacing: 0; }
+
+/* Window: one arch, one huge word. */
+.window { padding: 7cqi; display: flex; flex-direction: column; justify-content: flex-end; gap: 3cqi; }
+.window .pane { position: absolute; left: 7cqi; right: 7cqi; top: 7cqi; bottom: 48cqi; border-radius: 43cqi 43cqi 2cqi 2cqi; border: 1.8cqi solid var(--ink); }
+.window h3 { font-size: 24cqi; margin-left: -.04em; white-space: nowrap; } .window[data-size="middle"] h3 { font-size: 20cqi; } .window[data-size="long"] h3 { font-size: 14.6cqi; }
+.window dl { font-size: 5cqi; display: grid; gap: .6cqi; min-height: 13cqi; align-content: end; } .card.window > small { position: absolute; right: 6.4cqi; top: 5.6cqi; font-size: 6cqi; font-weight: 800; }
+
+.reverse { --ink: #ffc936; background: #1b1b2e; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9cqi; border: 2.6cqi solid #fff; text-align: center; }
+.reverse svg { position: relative; z-index: 3; width: 58cqi; color: var(--ink); } .reverse b { position: relative; z-index: 3; font-family: var(--wide); font-weight: 850; font-stretch: 108%; letter-spacing: -.055em; font-size: 12cqi; line-height: .9; color: #fff; }
+
+/* Finishes. --on is how much light there is: stronger while someone holds the card. */
+.foil, .foil::before, .foil::after { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
+.foil { z-index: 2; overflow: hidden; }
+.foil::before, .foil::after { content: ""; }
+.foil::after { background: radial-gradient(circle at calc(var(--x, .5) * 100%) calc(var(--y, .5) * 100%), #fffd, #fff3 26%, #fff0 52%); mix-blend-mode: soft-light; opacity: calc(.45 + var(--on, 0) * .55); }
+.collector > .foil { z-index: 1; } .collector > .foil[data-finish="holo"] { opacity: .45; } .collector > .foil::before { opacity: calc(.1 + var(--on, 0) * .12); }
+.foil[data-finish="gloss"]::before { background: linear-gradient(112deg, #fff0 calc(var(--x, .5) * 130% - 34%), #fff8 calc(var(--x, .5) * 130% - 20%), #fff1 calc(var(--x, .5) * 130% - 12%), #fff6 calc(var(--x, .5) * 130% - 8%), #fff0 calc(var(--x, .5) * 130% + 2%)); opacity: calc(.35 + var(--on, 0) * .5); }
+.foil[data-finish="holo"]::before { background: repeating-linear-gradient(0deg, #0003 0 .5cqi, #fff2 .5cqi 1cqi), repeating-linear-gradient(calc(118deg + (var(--x, .5) - .5) * 26deg), #ff4d6d, #ffb42e 6%, #d9ff5a 12%, #2ff3a4 18%, #35b6ff 24%, #a05bff 30%, #ff4d6d 36%); background-size: 100% 100%, 260% 260%; background-position: 0 0, calc(var(--x, .5) * 100%) calc(var(--y, .5) * 100%); mix-blend-mode: color-dodge; opacity: calc(.34 + var(--on, 0) * .3); }
+.foil[data-finish="ice"]::before { --a: calc(var(--x, .5) * 260deg + var(--y, .5) * 120deg); background:
+  conic-gradient(from var(--a) at 22% 24%, #fff0, #7fe3ffcc 30deg, #fff0 60deg, #ffb7f2cc 120deg, #fff0 150deg, #fffc 200deg, #fff0 230deg, #b9ffd9cc 300deg, #fff0),
+  conic-gradient(from calc(var(--a) * -1.3) at 74% 38%, #fff0, #fffc 40deg, #fff0 70deg, #9fd2ffcc 130deg, #fff0 165deg, #ffe08acc 230deg, #fff0 260deg, #d9b3ffcc 320deg, #fff0),
+  conic-gradient(from calc(var(--a) * .8) at 42% 82%, #fff0, #ffb7d5cc 35deg, #fff0 65deg, #fffc 140deg, #fff0 170deg, #8ff0e0cc 250deg, #fff0 280deg);
+  mix-blend-mode: hard-light; opacity: calc(.26 + var(--on, 0) * .2); }
+.foil[data-finish="gold"]::before { background: repeating-linear-gradient(calc(110deg + (var(--x, .5) - .5) * 40deg), #8a5a00 0, #ffe9a0 5%, #fff 8%, #ffd34d 11%, #a86f00 18%, #ffe9a0 24%); background-size: 240% 240%; background-position: calc(var(--x, .5) * 100%) calc(var(--y, .5) * 100%); mix-blend-mode: overlay; opacity: calc(.5 + var(--on, 0) * .2); }
+.foil[data-finish="glow"]::before { background: radial-gradient(circle at 50% 51%, #b994ff, #7a4dff88 34%, #0000 66%); mix-blend-mode: screen; opacity: calc(.12 + var(--on, 0) * .6); }
