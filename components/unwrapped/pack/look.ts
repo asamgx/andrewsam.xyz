@@ -93,8 +93,8 @@ export function themeOf(look: Look, wide: string, sans: string): Theme {
   return defineTheme(flagship, {
     name: `unwrapped-${look}`, colors: [...colors], ink: print, foil, fontFamily: wide,
     pack: { pattern: "plain", finish },
-    // A thin, soft lacquer: with a thick one the whole card flashes white as it turns past a light.
-    card: { finish: { metal: 0, holo: 0, coat: 0.04, rough: 0.6 }, holoPattern: "lines", texture: "none", corner: 0.05, edge, byRarity: {} },
+    // A light lacquer: a soft band of light crosses the card as it turns.
+    card: { finish: { metal: 0, holo: 0, coat: 0.35, rough: 0.35 }, holoPattern: "lines", texture: "none", corner: 0.05, edge, byRarity: {} },
     frame: face(wide, sans), back: reverse(look, wide),
   });
 }
