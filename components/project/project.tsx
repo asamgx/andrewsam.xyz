@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Project, ProjectPage } from "@/content/types";
-import { after, linkOf } from "@/lib/projects";
+import { after, placeOf } from "@/lib/projects";
 import { Looks } from "@/components/site/looks";
 import { Pigeon } from "@/components/site/pigeon";
 import { Copy } from "./copy";
@@ -20,10 +21,10 @@ function Next({ id }: { id: string }) {
   if (!next) return null;
   const photo = next.toy === "looks";
   return (
-    <a className={`${s.next} tone-${next.color}`} data-photo={photo} href={linkOf(next)}>
+    <Link className={`${s.next} tone-${next.color}`} data-photo={photo} href={placeOf(next)} transitionTypes={next.page ? undefined : ["back"]}>
       {photo && <Looks />}
       <span><small>Next project</small>{next.name}</span>
-    </a>
+    </Link>
   );
 }
 

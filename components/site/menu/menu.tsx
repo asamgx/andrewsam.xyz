@@ -15,14 +15,16 @@ import s from "./menu.module.css";
 
 const sans = Rethink_Sans({ subsets: ["latin"] });
 
-type Item = Place & { run?: () => void | Promise<void>; stay?: string };
+type Item = Place & { run?: () => void | string | Promise<void>; stay?: string };
 
 const repaint = () => {
   const i = palettes.findIndex((p) => p.id === document.documentElement.dataset.palette);
-  set("palette", palettes[(i + 1) % palettes.length].id);
+  const next = palettes[(i + 1) % palettes.length];
+  set("palette", next.id);
+  return `Now ${next.name}. Again?`;
 };
 
-/** What the places without an address do. `stay` keeps the menu open and says so. */
+/** What the places without an address do. `stay` keeps the menu open and says so, unless `run` has something better to say. */
 const actions: Record<string, Pick<Item, "run" | "stay">> = {
   Lights: { run: flip },
   Repaint: { run: repaint, stay: "Repainted" },
@@ -73,7 +75,8 @@ export function Menu({ blog }: { blog: boolean }) {
   const router = useRouter();
   const [text, setText] = useState("");
   const [at, setAt] = useState(0);
-  const [done, setDone] = useState("");
+  // What was just done, and by which one.
+  const [done, setDone] = useState<{ name: string; what: string } | null>(null);
   const [posts, setPosts] = useState<Listed[]>([]);
   const sure = [...find(items, text), ...findPosts(posts, text)];
   const { guess, thinking } = useGuess(text, { when: !sure.length });
@@ -85,7 +88,7 @@ export function Menu({ blog }: { blog: boolean }) {
       if (dialog.current?.open) return dialog.current.close();
       setText("");
       setAt(0);
-      setDone("");
+      setDone(null);
       dialog.current?.showModal();
       // The posts load the first time the menu opens. Without them the rest still works.
       if (blog && !asked.current) {
@@ -113,12 +116,13 @@ export function Menu({ blog }: { blog: boolean }) {
   async function pick(chosen: Item | undefined) {
     if (!chosen) return;
     if (chosen.run) {
+      const say = (what: string) => setDone({ name: chosen.name, what });
       try {
-        await chosen.run();
+        const said = await chosen.run();
+        if (chosen.stay) return say(said || chosen.stay);
       } catch {
-        return setDone("That didn’t work");
+        return say("That didn’t work");
       }
-      if (chosen.stay) return setDone(chosen.stay);
     }
     dialog.current?.close();
     const { href } = chosen;
@@ -146,7 +150,7 @@ export function Menu({ blog }: { blog: boolean }) {
         if (step && found.length) {
           e.preventDefault();
           setAt((at + step + found.length) % found.length);
-          setDone("");
+          setDone(null);
         }
         if (e.key === "Enter" && e.target instanceof HTMLInputElement && !e.nativeEvent.isComposing) {
           e.preventDefault();
@@ -163,7 +167,7 @@ export function Menu({ blog }: { blog: boolean }) {
               autoFocus value={text} role="combobox" aria-expanded aria-controls={id} aria-autocomplete="list"
               aria-activedescendant={item ? `${id}-${at}` : undefined} autoComplete="off" spellCheck={false}
               placeholder={item?.name.toLowerCase()}
-              onChange={(e) => { setText(e.target.value); setAt(0); setDone(""); }}
+              onChange={(e) => { setText(e.target.value); setAt(0); setDone(null); }}
             />
             {ghost && <i aria-hidden><b>{text}</b>{ghost}</i>}
           </span>
@@ -171,13 +175,13 @@ export function Menu({ blog }: { blog: boolean }) {
         <ul ref={list} id={id} role="listbox" aria-label="Places and actions">
           {found.map((i, n) => (
             <li key={i.name} id={`${id}-${n}`} role="option" aria-selected={n === at} onPointerMove={() => n !== at && setAt(n)} onClick={() => pick(i)}>
-              <strong>{i.name}</strong>
-              <span>{n === at && done ? done : i.hint}</span>
+              <strong data-outside={i.href?.startsWith("http") || undefined}>{i.name}</strong>
+              <span>{done?.name === i.name ? done.what : i.hint}</span>
             </li>
           ))}
         </ul>
         {!found.length && <p>{thinking ? "Asking the pigeon…" : `Nothing called “${text}”. Even the pigeon hasn’t heard of it.`}</p>}
-        <p className={s.said} role="status">{done}</p>
+        <p className={s.said} role="status">{done?.what}</p>
       </div>
     </dialog>
   );

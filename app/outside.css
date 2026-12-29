@@ -1,0 +1,23 @@
+/* Links that leave the site end with a small arrow. It works by itself for every link that starts with http.
+   A card puts it after its title. Write data-plain on a link, or around it, to leave the arrow out. */
+a[href^="http"]:not(:has(h2, h3, p, strong, small), [data-plain], [data-plain] *)::after,
+a[href^="http"]:not([data-plain], [data-plain] *) :is(h3, strong)::after,
+a[href^="http"]:not(:has(h3), [data-plain], [data-plain] *) > p::after,
+[data-outside]::after {
+  content: "";
+  /* Said by screen readers, where the browser knows this. */
+  content: "" / " (another site)";
+  display: inline-block;
+  flex: none;
+  width: .6em;
+  height: .6em;
+  margin-left: .22em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Cpath d='M2 10 10 2M3.500 2H10V8.500'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: translate .2s cubic-bezier(.2, .8, .2, 1);
+}
+a[href^="http"] h3 { white-space: nowrap; }
+a[href^="http"] h3::after { width: .28em; height: .28em; margin-left: .1em; vertical-align: .4em; }
+@media (hover: hover) { a[href^="http"]:hover::after, a[href^="http"]:hover :is(h3, p, strong)::after { translate: .1em -.1em; } }
+@media (prefers-reduced-motion: reduce) { a::after, a *::after { transition: none !important; } }
+@media print { a::after, a *::after { content: none !important; } }

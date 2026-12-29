@@ -1,4 +1,5 @@
-.projects { background: var(--page); }
+.projects { position: relative; background: var(--page); }
+.mark { position: absolute; left: 0; }
 .pin { position: sticky; top: 0; height: 100dvh; min-height: 560px; overflow: clip; display: flex; flex-direction: column; }
 .head { display: flex; align-items: baseline; gap: 34px; padding: 22px 2.6vw 0; }
 .head h2 { font-size: clamp(30px, 3.2vw, 50px); line-height: 1; }
@@ -36,6 +37,13 @@
 .brew ul[data-synced="false"] li[data-new="true"] { opacity: .13; translate: -10px 0; }
 .brew button { background: var(--ink); color: var(--page); font-size: 18px; font-weight: 700; padding: 14px 22px; border-radius: 6px; cursor: pointer; }
 .brew button:active { translate: 0 1px; }
+/* The top bar comes back when someone scrolls up. The names make room for it. */
+@media (min-width: 761px) {
+  .head, .track { transition: translate .3s cubic-bezier(.2, .8, .2, 1); }
+  :global(main):has(> :global(.site-nav):is([data-scroll="up"], [data-scroll="down"]:focus-within)) .head { translate: 0 54px; }
+  :global(main):has(> :global(.site-nav):is([data-scroll="up"], [data-scroll="down"]:focus-within)) .track { translate: 0 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .head, .track { transition: none !important; } }
 @media (max-width: 760px) {
   .pin { position: static; height: auto; overflow: visible; }
   .head { padding: 70px 18px 18px; }
@@ -45,7 +53,7 @@
   .track article { width: 100% !important; height: 440px; padding: 20px; }
   .track .simroll { padding: 0; }
   .simroll > a { left: 20px; bottom: 20px; }
-  .track h3 { font-size: 18vw; }
+  .track h3 { font-size: 16.6vw; }
   .line { font-size: 23px; margin-top: 12px; }
   .pigeon { height: 60%; }
   .wtfsiw { font-size: 16vw; }

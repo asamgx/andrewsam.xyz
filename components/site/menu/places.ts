@@ -1,7 +1,7 @@
 import { me } from "@/content/me";
 import { projects } from "@/content/projects";
 import { settings } from "@/content/settings";
-import { linkOf } from "@/lib/projects";
+import { placeOf } from "@/lib/projects";
 
 export type Place = { name: string; hint: string; words?: string; href?: string };
 
@@ -9,7 +9,7 @@ export type Place = { name: string; hint: string; words?: string; href?: string 
 const all: Place[] = [
   { name: "Home", hint: "The front page", words: "andrew start", href: "/" },
   { name: "Projects", hint: "Everything I build", words: "work apps tools", href: "/#projects" },
-  ...projects.map((p) => ({ name: p.name, hint: p.line, words: "project", href: linkOf(p) })),
+  ...projects.map((p) => ({ name: p.name, hint: p.line, words: "project", href: placeOf(p) })),
   { name: "Resume", hint: "In 10 seconds or all day", words: "cv work jobs experience", href: "/resume" },
   { name: "Writing", hint: "The blog", words: "blog posts", href: "/blog" },
   { name: "Unwrapped", hint: "Play my year", words: "year story stats", href: "/unwrapped" },

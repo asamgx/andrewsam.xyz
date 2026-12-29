@@ -22,7 +22,7 @@ export function Sheet() {
       <header>
         <h1>{me.name}</h1>
         <p>{resume.intro}</p>
-        <p className={s.contact}><a href={`mailto:${me.email}`}>{me.email}</a><a href={me.url}>{bare(me.url)}</a><a href={me.github}>{bare(me.github)}</a><a href={me.linkedin}>{bare(me.linkedin)}</a></p>
+        <p className={s.contact} data-plain><a href={`mailto:${me.email}`}>{me.email}</a><a href={me.url}>{bare(me.url)}</a><a href={me.github}>{bare(me.github)}</a><a href={me.linkedin}>{bare(me.linkedin)}</a></p>
       </header>
       <section>
         <h2>Work</h2>

@@ -72,6 +72,9 @@ function Panel({ project: p }: { project: Project }) {
   }
 }
 
+/** How far to scroll into the section to get this one in the middle. */
+const center = (sheet: HTMLElement, travel: number) => Math.min(Math.max(sheet.offsetLeft - (innerWidth - sheet.offsetWidth) / 2, 0), travel);
+
 /** On wide screens the section pins and scrolling down moves the strip sideways. */
 export function Projects() {
   const section = useRef<HTMLElement>(null);
@@ -98,6 +101,12 @@ export function Projects() {
       if (!el.offsetWidth) return;
       distance = wide.matches ? Math.max(0, el.scrollWidth - innerWidth) : 0;
       root.style.height = distance ? `calc(100dvh + ${distance}px)` : "";
+      // Every project has its own link, such as #storix. These marks sit where the page has to scroll to.
+      const top = root.getBoundingClientRect().top;
+      root.querySelectorAll<HTMLElement>("[data-mark]").forEach((mark, i) => {
+        const sheet = el.children[i] as HTMLElement;
+        mark.style.top = `${distance ? center(sheet, distance) : sheet.getBoundingClientRect().top - top - 10}px`;
+      });
     };
     const measure = () => {
       size();
@@ -105,6 +114,8 @@ export function Projects() {
       move();
     };
     size();
+    // The browser went to #storix before the marks were in place.
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     addEventListener("resize", measure);
@@ -122,12 +133,12 @@ export function Projects() {
     if (!root || !sheet) return;
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     if (!travel) return sheet.scrollIntoView({ behavior, block: "center" });
-    const x = Math.min(Math.max(sheet.offsetLeft - (innerWidth - sheet.offsetWidth) / 2, 0), travel);
-    scrollTo({ top: root.offsetTop + x, behavior });
+    scrollTo({ top: root.offsetTop + center(sheet, travel), behavior });
   };
 
   return (
     <section id="projects" ref={section} className={s.projects}>
+      {projects.map((p) => <i key={p.id} id={p.id} data-mark className={s.mark} aria-hidden />)}
       <div className={s.pin}>
         <div className={s.head}>
           <h2>Projects</h2>

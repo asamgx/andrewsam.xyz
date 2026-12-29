@@ -7,6 +7,7 @@ import { me } from "@/content/me";
 import { settings } from "@/content/settings";
 import "./globals.css";
 import "./palettes.css";
+import "./outside.css";
 import "@/components/unwrapped/glow.css";
 
 // Only blog posts use these two, so other pages do not load them.
