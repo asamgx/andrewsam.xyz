@@ -13,7 +13,7 @@ Everything the site says is in this folder. Save a file while `npm run dev` runs
 
 **What still needs you** is marked `TODO`. To list it all: `npm run todo`
 
-`types.ts` explains every field. `numbers.ts` and `activity.json` come from GitHub, so leave those.
+`types.ts` explains every field. `years.json` and `activity.json` come from GitHub, so leave those: `npm run numbers` updates them, and so does a weekly job once the site is live. `years.json` keeps one entry per year for Unwrapped. A year closes at midnight in Cairo on New Year's Eve and then never changes. The words on the cards are in `unwrapped.ts`, under `cards`.
 
 ## Add a job
 

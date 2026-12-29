@@ -169,7 +169,7 @@
 :global([data-look="glow"]) :is(.start h1, .year h2, .day h2, .hour h2, .top h2, .simroll h2, .snitchy h2, .tools h2, .work h2, .you h2, .you h3, .big, .film [class*="title"]) { font-family: var(--wide); font-weight: 850; font-stretch: 108%; letter-spacing: -.055em; animation: stretch 1s .1s cubic-bezier(.2, .9, .2, 1) backwards; }
 @keyframes stretch { from { font-stretch: 62%; } }
 :global([data-look="glow"]) .months i { width: 2px; align-self: center; }
-:global([data-look="glow"]) .months span { text-align: center; }
+:global([data-look="glow"]) .months span { text-align: center; text-shadow: 0 0 3px #000, 0 0 6px #000, 0 0 10px #000; }
 :global([data-look="glow"]) .hour line { stroke-width: 1; }
 :global([data-look="glow"]) .hour line[data-peak="true"] { stroke: var(--ink); stroke-width: 3; }
 :global([data-look="glow"]) .work button { background: color-mix(in srgb, var(--night) 85%, transparent); color: var(--ink); }

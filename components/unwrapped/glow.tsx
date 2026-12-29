@@ -37,7 +37,7 @@ vec2 height(float shape, vec2 p, vec2 uv) {
   vec2 q = p + .1 * vec2(noise(p * 1.4 + T * .12), noise(p * 1.4 + 9. - T * .1));
   if (shape < .5) return vec2(land(q * 1.05 + vec2(T * .05, S)) + .08, 1.15);
   if (shape < 1.5) { vec2 r = turn(.5 + T * .07) * (p + (q - p) * .45); return vec2(.62 - max(abs(r.x), abs(r.y)), 2.9); }
-  if (shape < 2.5) return vec2((line(R.x > R.y ? uv.x * 13.7 - .86 : uv.x * 14.3 - 1.16, 13.) * .4 + (R.x > R.y ? .125 : .165) + .035 * noise(q * 3.) - uv.y) * 1.5, 1.9);
+  if (shape < 2.5) return vec2((line(R.x > R.y ? uv.x * 12.66 - .83 : uv.x * 13.22 - 1.11, 12.) * .4 + (R.x > R.y ? .125 : .165) + .035 * noise(q * 3.) - uv.y) * 1.5, 1.9);
   if (shape < 3.5) { float a = atan(p.x, p.y) / 6.2832; float r = length(p); return vec2(min((.135 + .25 * at(mod(a * 24. + 24., 24.), 24.) + .03 * noise(q * 4.) - r), (r - .1) * 2.), 4.); }
   if (shape < 4.5) { vec2 r = turn(-.6) * q; r.y *= 2.; return vec2(.95 - length(r) + .05 * sin(T * .5), 2.5); }
   if (shape < 5.5) { vec2 r = turn(-.75) * q; return vec2(noise(vec2(r.x * 2.6, r.y * .55 - T * .12)) + .22, 1.2); }

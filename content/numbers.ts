@@ -1,25 +1,37 @@
-// Collected from GitHub, not written by hand. activity.json holds the daily counts for the homepage.
-// Real numbers, collected 28 December 2026.
+// Works out the numbers for the site. Nothing here is written by hand: years.json comes from GitHub, with `npm run numbers`.
 // Contributions: Andrew's public GitHub profile. Hours and projects: commits in public repos only.
-export const total = 4139;
-export const months = [
-  ["Dec", 36], ["Jan", 149], ["Feb", 65], ["Mar", 73], ["Apr", 47], ["May", 40], ["Jun", 38],
-  ["Jul", 21], ["Aug", 80], ["Sep", 214], ["Oct", 629], ["Nov", 1092], ["Dec", 1655],
-] as const;
-export const weekdays = [
-  ["Monday", 507], ["Tuesday", 644], ["Wednesday", 956], ["Thursday", 791], ["Friday", 849], ["Saturday", 260], ["Sunday", 132],
-] as const;
-export const hours = [13, 10, 6, 9, 6, 9, 7, 5, 12, 7, 7, 9, 3, 3, 7, 11, 3, 2, 7, 9, 9, 10, 17, 15];
-export const top = [
-  { name: "dotfiles", commits: 79, href: "https://github.com/asamgx/dotfiles" },
-  { name: "Storix", commits: 65, story: "tools" },
-  { name: "Snitchy", commits: 18, story: "snitchy" },
-  { name: "Simroll", commits: 17, story: "simroll" },
-  { name: "BrewSync", commits: 7, story: "tools" },
-];
+import data from "./years.json";
 
-// Commits in public repos this year, by each repo's main language.
-export const languages = [["Shell", 79], ["Go", 77], ["Rust", 18], ["Python", 17], ["TypeScript", 3]] as const;
-export const streak = 13;
-export const activeDays = 244;
-export const stars = 73;
+type Year = (typeof data)["2026"];
+const years = data as Record<string, Year>;
+const list = Object.keys(years).map(Number).sort((a, b) => b - a);
+
+/** The year Unwrapped is about: the last one that ended. The first year shows before it ends. */
+export const year = list.find((y) => years[y].closed) ?? list[0];
+const it = years[year];
+
+const name = (i: number) => ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i];
+const weekday = (i: number) => ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][i];
+
+export const { total, hours, activeDays, streak, stars } = it;
+export const daysInYear = it.days.length;
+export const months = it.months.map((n, i) => [name(i), n] as const);
+export const weekdays = it.weekdays.map((n, i) => [weekday(i), n] as const);
+/** Commits in public repos this year, by each repo's main language. */
+export const languages = Object.entries(it.languages).slice(0, 5) as [string, number][];
+
+// How each repo is called on the site, and where it leads.
+type Place = { name: string } & ({ href: string; story?: undefined } | { story: "tools" | "snitchy" | "simroll" | "wtfsiw"; href?: undefined });
+type Top = Place & { commits: number };
+const repos: Record<string, Place> = {
+  dotfiles: { name: "dotfiles", href: "https://github.com/asamgx/dotfiles" },
+  storix: { name: "Storix", story: "tools" },
+  snitchy: { name: "Snitchy", story: "snitchy" },
+  simroll: { name: "Simroll", story: "simroll" },
+  brewsync: { name: "BrewSync", story: "tools" },
+  "wtfsiw-cli": { name: "wtfsiw", story: "wtfsiw" },
+};
+const ranked: Top[] = Object.entries(it.commits as Record<string, number>).map(([repo, commits]) => ({ ...(repos[repo] ?? { name: repo, href: `https://github.com/asamgx/${repo}` }), commits }));
+export const top = ranked.slice(0, 5);
+export const commitsIn = (project: string) => ranked.find((p) => p.name === project)?.commits ?? 0;
+export const rankOf = (project: string) => ranked.findIndex((p) => p.name === project) + 1;

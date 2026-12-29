@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "todo": "grep -rn --include='*.ts' --include='*.mdx' TODO content",
+    "numbers": "node scripts/numbers.mjs",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit"
   },

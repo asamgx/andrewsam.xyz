@@ -1,0 +1,32 @@
+name: GitHub numbers
+
+# Collects the numbers for the homepage and Unwrapped. See scripts/numbers.mjs.
+# GitHub only runs schedules from the main branch.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1" # every Monday morning
+    - cron: "5 22 31 12 *" # 00:05 on 1 January in Cairo: the old year closes
+    - cron: "0 6 2 1 *" # a day later: the last check of the old year
+
+permissions:
+  contents: write
+
+concurrency: numbers
+
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/numbers.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save, if anything changed
+        run: |
+          git diff --quiet -- content && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the GitHub numbers" -- content/years.json content/activity.json
+          git push
