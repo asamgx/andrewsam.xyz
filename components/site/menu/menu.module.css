@@ -14,7 +14,7 @@
 /* A bar at the bottom of the screen. */
 .menu { inset: auto 0 0; width: 100vw; background: var(--pick); color: var(--on-pick); }
 .menu > div { display: flex; flex-direction: column-reverse; padding: 3vh 2.6vw 5vh; }
-.menu label { display: flex; gap: .22em; font-size: clamp(40px, 8.4vw, 144px); line-height: 1.1; font-weight: 800; letter-spacing: -.055em; }
+.menu label { display: flex; gap: .22em; font-size: calc(clamp(40px, 8.4vw, 144px) * var(--fit)); line-height: 1.1; min-height: clamp(44px, 9.24vw, 158px); align-items: flex-end; font-weight: 800; letter-spacing: -.055em; }
 .menu ul { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 2vh; }
 .menu li { padding: 9px 15px; border-radius: 99px; box-shadow: inset 0 0 0 2px currentColor; font-size: 17px; }
 .menu li strong { font-weight: 700; letter-spacing: -.02em; }
@@ -27,6 +27,7 @@
 
 @media (max-width: 760px) {
   .menu > div { padding: 24px 18px 30px; }
-  .menu label { flex-direction: column; gap: 0; font-size: 13vw; }
+  .menu label { flex-direction: column; align-items: stretch; gap: 0; font-size: 13vw; }
+  .type { font-size: calc(1em * var(--fit-phone)); letter-spacing: -.04em; min-height: 14.3vw; }
 }
 @media (prefers-reduced-motion: reduce) { .menu, .menu * { animation: none !important; transition: none !important; } }

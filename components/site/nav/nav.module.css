@@ -1,62 +1,33 @@
-.now, .words, .tabs, .sentence { position: fixed; z-index: 20; font-size: 15px; font-weight: 600; }
-:is(.now, .words, .tabs, .sentence) :is(a, button) { white-space: nowrap; cursor: pointer; }
+/* No box: it takes the color of the page behind it. */
+.nav { --on: var(--ink); position: fixed; z-index: 20; inset: 0 0 auto; display: flex; gap: 28px; align-items: baseline; padding: 20px 2.6vw; font-size: 18px; font-weight: 600; color: var(--on); transition: translate .3s cubic-bezier(.2, .8, .2, 1), background .2s; }
+.nav :is(a, button) { white-space: nowrap; cursor: pointer; }
+.nav a { text-decoration: underline transparent 2px; text-underline-offset: 6px; transition: text-decoration-color .15s; }
+.nav a:first-child { margin-right: auto; font-weight: 800; letter-spacing: -.03em; font-size: 21px; }
+.nav :is(a:hover, [aria-current]:not(:first-child)) { text-decoration-color: currentColor; }
 
-.now { top: 18px; right: 2.6vw; display: flex; gap: 2px; padding: 5px; background: var(--ink); color: var(--page); border-radius: 8px; }
-.now :is(a, button) { padding: 8px 13px; border-radius: 5px; transition: background .15s, color .15s; }
-.now button { background: color-mix(in srgb, var(--page) 16%, transparent); }
-.now :is(a, button):hover { background: var(--pick); color: var(--on-pick); }
-
-/* Words: no box. It takes the color of the page behind it, leaves while you read, and returns when you scroll up. */
-.words { --on: var(--ink); inset: 0 0 auto; display: flex; gap: 28px; align-items: baseline; padding: 20px 2.6vw; font-size: 18px; color: var(--on); transition: translate .3s cubic-bezier(.2, .8, .2, 1), background .2s; }
-.words [data-name] { margin-right: auto; font-weight: 800; letter-spacing: -.03em; font-size: 21px; }
-.words a { text-decoration: underline transparent 2px; text-underline-offset: 6px; transition: text-decoration-color .15s; }
-.words :is(a:hover, [aria-current]:not([data-name])) { text-decoration-color: currentColor; }
-.words[data-scroll="top"] { position: absolute; }
-.words[data-scroll="down"] { translate: 0 -110%; }
-.words[data-scroll="up"] { background: var(--page); --on: var(--ink) !important; }
-:global(main):has(> #top) > .words[data-scroll="top"], .words[data-scroll="top"]:has(~ main [data-style="loud"] > header) { --on: var(--text); }
-.words[data-scroll="top"]:has(~ main :global(header.tone-yellow)) { --on: var(--name); }
-.words[data-scroll="top"]:has(~ main :global(header.tone-coral)) { --on: var(--on-pulse); }
-.words[data-scroll="top"]:has(~ main :global(header.tone-pink)) { --on: var(--on-watch); }
-.words[data-scroll="top"]:has(~ main :global(header.tone-green)) { --on: var(--on-disk); }
-.words[data-scroll="top"]:has(~ main :global(:is(header, div).tone-night)) { --on: #c9aaf8; }
-
-/* Paper tabs: each place is a colored tab hanging from the top edge. The one you are on hangs lower. */
-.tabs { top: 0; right: 2.6vw; display: flex; align-items: flex-start; gap: 4px; }
-.tabs :is(a, button) { padding: 20px 15px 11px; margin-top: -8px; border-radius: 0 0 9px 9px; background: var(--ink); color: var(--page); box-shadow: 0 1px 2px #0003, 0 5px 14px #0002; transition: padding .3s cubic-bezier(.2, 1.6, .4, 1); }
-.tabs a:not([data-name], [data-tone]) { background: #1b1b2e; color: #c9aaf8; }
-.tabs [data-tone="coral"] { background: var(--pulse); color: var(--on-pulse); }
-.tabs [data-tone="green"] { background: var(--disk); color: var(--on-disk); }
-.tabs [data-tone="pink"] { background: var(--watch); color: var(--on-watch); }
-.tabs [data-tone="white"] { background: var(--sheet); color: var(--ink); }
-.tabs :is(a, button):hover { padding-top: 27px; }
-.tabs [aria-current] { padding-top: 38px; }
-
-/* Sentence: one button that says what it does, and opens the quick menu. */
-.sentence { inset: 18px 2.6vw auto; display: flex; justify-content: flex-end; gap: 6px; font-size: 17px; pointer-events: none; }
-.sentence :is(a, button) { pointer-events: auto; padding: 12px 17px; border-radius: 9px; background: var(--ink); color: var(--page); transition: background .15s, color .15s; }
-.sentence :is(a, button):hover { background: var(--pick); color: var(--on-pick); }
-.sentence span { opacity: .72; margin-right: 5px; }
-.sentence i { display: inline-block; width: 62px; border-bottom: 2px solid currentColor; margin-left: 3px; position: relative; }
-.sentence i::before { content: ""; position: absolute; left: 2px; bottom: 3px; width: 2px; height: 16px; background: currentColor; animation: blink 1.1s steps(1) 6; opacity: 0; }
+/* The start of the sentence that the quick menu finishes. */
+.nav i { position: relative; display: inline-block; width: 58px; margin-left: 2px; border-bottom: 2px solid currentColor; transition: width .3s cubic-bezier(.2, 1.4, .4, 1); }
+.nav button:hover i { width: 78px; }
+.nav i::before { content: ""; position: absolute; left: 2px; bottom: 3px; width: 2px; height: 17px; background: currentColor; opacity: 0; animation: blink 1.1s steps(1) 6; }
+.nav button:hover i::before { animation-iteration-count: infinite; }
 @keyframes blink { 50% { opacity: 1; } }
 
-@media (max-width: 760px) {
-  .now { left: 10px; right: 10px; top: 10px; gap: 0; justify-content: space-between; font-size: 13.5px; }
-  .now :is(a, button) { padding: 9px 5px; }
-  .now [data-hi] { display: none; }
-  /* The quick menu lists every page, so on phones it takes over from the words. */
-  .words { padding: 16px 18px; } .words a:not([data-name]) { display: none; }
-  .tabs { left: 8px; right: 8px; gap: 3px; font-size: 13px; }
-  .tabs :is(a, button) { flex: 1 1 auto; padding-inline: 4px; text-align: center; }
-  .tabs [data-hi] { display: none; }
-  .sentence { inset: 10px 10px auto; font-size: 16px; } .sentence span { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .words, .tabs :is(a, button) { transition: none; } .sentence i::before { animation: none; } }
-@media print { .now, .words, .tabs, .sentence, .pick { display: none; } }
+.nav[data-scroll="top"] { position: absolute; }
+.nav[data-scroll="down"]:not(:focus-within) { translate: 0 -110%; }
+.nav:is([data-scroll="up"], [data-scroll="down"]) { background: var(--page); }
 
-/* Only while developing. */
-.pick { position: fixed; z-index: 100; bottom: 12px; left: 12px; display: flex; padding: 4px; border-radius: 10px; background: #fff; color: #222; box-shadow: 0 0 0 1px #0002, 0 6px 24px #0004; font: 500 13px/1 system-ui, sans-serif; white-space: nowrap; }
-.pick button { padding: 9px 11px; border-radius: 7px; cursor: pointer; }
-.pick button[aria-pressed="true"] { background: #222; color: #fff; }
-@media (max-width: 1000px) { .pick { bottom: 74px; } }
+/* At the top of a page that starts with color. */
+:global(main):has(> #top) > .nav[data-scroll="top"], .nav[data-scroll="top"]:has(~ main [data-style="loud"] > header) { --on: var(--text); }
+.nav[data-scroll="top"]:has(~ main :global(header.tone-yellow)) { --on: var(--name); }
+.nav[data-scroll="top"]:has(~ main :global(header.tone-coral)) { --on: var(--on-pulse); }
+.nav[data-scroll="top"]:has(~ main :global(header.tone-pink)) { --on: var(--on-watch); }
+.nav[data-scroll="top"]:has(~ main :global(header.tone-green)) { --on: var(--on-disk); }
+.nav[data-scroll="top"]:has(~ main :global(:is(header, div).tone-night)) { --on: #c9aaf8; }
+
+@media (max-width: 860px) {
+  /* The quick menu lists every page, so on phones it takes over from the links. */
+  .nav { padding: 16px 18px; }
+  .nav a:not(:first-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nav, .nav i { transition: none; } .nav i::before { animation: none; } }
+@media print { .nav { display: none; } }

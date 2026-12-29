@@ -6,7 +6,7 @@ Portfolio site, being rebuilt from scratch on `asamgx/rebuild`. The old site is 
 
 ## Decisions
 
-- Next.js (App Router, TypeScript), every page static, hosted on Vercel
+- Next.js (App Router, TypeScript), every page static, hosted on Vercel. The only server code is `/find`, for smart search
 - Tailwind 4, with shadcn (Base UI) as the main component library. Add components as needed: `npx shadcn@latest add <name>`
 - Typed data files for experience, projects and resume; MDX for case studies and future posts
 - Motion for animation, CSS where it is enough
@@ -45,14 +45,15 @@ All chosen by Andrew from live demos. Offer several live options before changing
 - Blog (`/blog`, `components/blog`): each post picks its own style.
 - Unwrapped (`/unwrapped`, `components/unwrapped`): a story show like Spotify Wrapped. Never use Spotify's name or branding. 12 stories for now, listed in `content/unwrapped.ts`; Andrew settles them when the content is final, using `/unwrapped/pick`, which only exists in development. Ideas not built yet are in `data.ts`; trading cards first. Stats are real, from public GitHub data on 2026-12-28.
 - Movement: pages slide side by side (`components/site/move`), and Command K opens a "Take me to ___" bar (`components/site/menu`). Wrap every new page in `Page` from `move.tsx`, use the shared `Nav`, and give links towards the homepage `transitionTypes={["back"]}`.
-- Top bar: **still being chosen**. Andrew dislikes the current one. Four live options in `components/site/nav/view.tsx`, switched at the bottom left while developing. Once chosen, set it, delete the others and the switcher.
+- Top bar (`components/site/nav`): name on the left, plain links on the right, and "Take me to ___", which opens the Command K menu. No box: it takes the color of the page. Phones show only the name and "Take me to ___".
+- Smart search (`components/search`, `app/find`): when normal search finds nothing, a decision model on OpenRouter picks a page or post (`typesafe/jev-1.16`; it beat `liquid/d1.3` on 44 test phrases). It is optional: without a key, credit or an answer within a second, normal search is all there is. The key is `OPENROUTER_API_KEY` in `.env` (never committed), and has to be added on Vercel. New places go in `components/site/menu/places.ts`, with a fuller description in `guess.ts`.
 - wtfsiw's web app is private: only show the public `wtfsiw-cli`.
 
 ## Status
 
 1. Done: design, structure, real addresses, redirects from the old site, 404 page, sitemap
 2. Waiting for Andrew: the content (`npm run todo`)
-3. Launch checks: link preview image, speed, accessibility, unused files in `public/static`, then merge to `main`. Nothing on this branch has been pushed yet
+3. Launch checks: `OPENROUTER_API_KEY` on Vercel with a monthly limit, link preview image, speed, accessibility, unused files in `public/static`, then merge to `main`. Nothing on this branch has been pushed yet
 
 `notes/old-content/` is outdated raw material for the rewrite. Delete it before launch.
 

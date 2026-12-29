@@ -5,34 +5,30 @@ import { useRouter } from "next/navigation";
 import { addTransitionType, startTransition, useEffect, useId, useRef, useState } from "react";
 import { match, type Listed } from "@/components/blog/styles";
 import { me } from "@/content/me";
-import { projects } from "@/content/projects";
 import { palettes } from "@/data/theme";
-import { linkOf } from "@/lib/projects";
+import type { Guess } from "@/components/search/guess";
+import { useGuess } from "@/components/search/use-guess";
 import { flip, set } from "@/components/site/settings";
+import { places, type Place } from "./places";
 import s from "./menu.module.css";
 
 const sans = Rethink_Sans({ subsets: ["latin"] });
 
-type Item = { name: string; hint: string; words?: string; href?: string; run?: () => void | Promise<void>; stay?: string };
+type Item = Place & { run?: () => void | Promise<void>; stay?: string };
 
 const repaint = () => {
   const i = palettes.findIndex((p) => p.id === document.documentElement.dataset.palette);
   set("palette", palettes[(i + 1) % palettes.length].id);
 };
 
-const everything: Item[] = [
-  { name: "Home", hint: "The front page", words: "andrew start", href: "/" },
-  { name: "Projects", hint: "Everything I build", words: "work apps tools", href: "/#projects" },
-  ...projects.map((p) => ({ name: p.name, hint: p.line, words: "project", href: linkOf(p) })),
-  { name: "Resume", hint: "In 10 seconds or all day", words: "cv work jobs experience", href: "/resume" },
-  { name: "Writing", hint: "The blog", words: "blog posts", href: "/blog" },
-  { name: "Unwrapped", hint: "Play my year", words: "year story stats", href: "/unwrapped" },
-  { name: "Lights", hint: "Switch light and dark", words: "dark light mode theme", run: flip },
-  { name: "Repaint", hint: "Try other colors", words: "palette theme colors", run: repaint, stay: "Repainted" },
-  { name: "Copy email", hint: me.email, words: "contact hi mail", run: () => navigator.clipboard.writeText(me.email), stay: "Copied" },
-  { name: "GitHub", hint: "All the code", words: "code source", href: me.github },
-  { name: "LinkedIn", hint: "The formal version", words: "contact", href: me.linkedin },
-];
+/** What the places without an address do. `stay` keeps the menu open and says so. */
+const actions: Record<string, Pick<Item, "run" | "stay">> = {
+  Lights: { run: flip },
+  Repaint: { run: repaint, stay: "Repainted" },
+  "Copy email": { run: () => navigator.clipboard.writeText(me.email), stay: "Copied" },
+};
+
+const everything: Item[] = places.map((p) => ({ ...p, ...actions[p.name] }));
 
 function find(items: Item[], text: string) {
   const q = text.trim().toLowerCase();
@@ -54,6 +50,17 @@ const findPosts = (posts: Listed[], text: string): Item[] =>
     .sort((a, b) => a.score! - b.score!)
     .map(({ p }) => ({ name: p.post.title, hint: "Post", href: `/blog/${p.slug}` }));
 
+/** How much to shrink the letters so `length` of them fit where `room` normally do. */
+const fit = (length: number, room: number) => Math.max(0.3, Math.min(1, room / length));
+
+/** The best guess, when nothing matches the words. */
+function fromGuess(guess: Guess, items: Item[], posts: Listed[]): Item[] {
+  const place = "place" in guess && items.find((i) => i.name === guess.place);
+  if (place) return [{ ...place, hint: "Best guess, by AI" }];
+  const post = "post" in guess && posts.find((p) => p.slug === guess.post);
+  return post ? [{ name: post.post.title, hint: "Best guess, by AI", href: `/blog/${post.slug}` }] : [];
+}
+
 /** Opens with Command or Control and K. You finish the sentence "Take me to". */
 export function Menu({ blog }: { blog: boolean }) {
   // The blog stays out of the menu until it has a post.
@@ -67,7 +74,9 @@ export function Menu({ blog }: { blog: boolean }) {
   const [at, setAt] = useState(0);
   const [done, setDone] = useState("");
   const [posts, setPosts] = useState<Listed[]>([]);
-  const found = [...find(items, text), ...findPosts(posts, text)];
+  const sure = [...find(items, text), ...findPosts(posts, text)];
+  const { guess, thinking } = useGuess(text, { when: !sure.length });
+  const found = sure.length || !guess ? sure : fromGuess(guess, items, posts);
   const item = found[at];
 
   useEffect(() => {
@@ -144,7 +153,8 @@ export function Menu({ blog }: { blog: boolean }) {
       }}
     >
       <div>
-        <label>
+        {/* Long sentences get smaller letters, so they stay readable. */}
+        <label style={{ "--fit": fit(text.length + 11, 22), "--fit-phone": fit(text.length, 13) } as React.CSSProperties}>
           <span>Take me to</span>
           <span className={s.type}>
             <input
@@ -164,7 +174,7 @@ export function Menu({ blog }: { blog: boolean }) {
             </li>
           ))}
         </ul>
-        {!found.length && <p>Nothing called “{text}”. Even the pigeon hasn’t heard of it.</p>}
+        {!found.length && <p>{thinking ? "Asking the pigeon…" : `Nothing called “${text}”. Even the pigeon hasn’t heard of it.`}</p>}
         <p className={s.said} role="status">{done}</p>
       </div>
     </dialog>
