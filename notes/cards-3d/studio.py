@@ -9,6 +9,7 @@ OUT=args[0]; TALL=int(args[1]) if len(args)>1 else 420
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene
 
+GLASS=[]; ONLY_MAP=[]  # Names of objects to leave out of the foil map, and to show only there.
 def rgb(h):
     h=h.lstrip('#'); f=lambda v: ((v+.055)/1.055)**2.4 if v>.04 else v/12.92
     return [f(int(h[i:i+2],16)/255) for i in (0,2,4)]+[1]
@@ -77,3 +78,17 @@ def shoot(eye=(0,-11,2.6),to=(0,0,1.45),lens=62,samples=0,fstop=0,lift=.135):
     k.max_bounces=14; k.transmission_bounces=12; k.caustics_refractive=False; k.caustics_reflective=False; k.sample_clamp_indirect=6
     sc.view_settings.view_transform='Khronos PBR Neutral'
     r.resolution_y=TALL; r.resolution_x=round(TALL*5/7); r.filepath=OUT; bpy.ops.render.render(write_still=True)
+    foil_map()
+def foil_map():
+    """A second picture for the card's light: red where the object is metal, green where it shines in colors, black elsewhere."""
+    def flat(c):
+        m=bpy.data.materials.new('flat'); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); e=t.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value=c; o=t.nodes.new('ShaderNodeOutputMaterial'); t.links.new(e.outputs[0],o.inputs[0]); return m
+    flats={k:flat(c) for k,c in {'metal':(1,0,0,1),'shine':(0,1,0,1),'':(0,0,0,1)}.items()}
+    for o in list(sc.objects):
+        if o.type=='LIGHT' or o.name in GLASS: o.hide_render=True
+        elif o.name in ONLY_MAP: o.hide_render=False
+        if o.type not in ('MESH','FONT') or not o.data.materials: continue
+        b=o.data.materials[0].node_tree.nodes.get('Principled BSDF'); shine=o.data.materials[0].name.startswith('shine')
+        o.data.materials[0]=flats['shine' if shine else 'metal' if b and b.inputs['Metallic'].default_value>.5 else '']
+    sc.world.node_tree.nodes.clear(); sc.view_settings.view_transform='Standard'; sc.cycles.samples=16; sc.cycles.use_denoising=False
+    sc.render.resolution_y=1000; sc.render.resolution_x=714; sc.render.filepath=OUT.replace('.png','-foil.png'); bpy.ops.render.render(write_still=True)

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Back } from "./card";
-import { layouts, PhotoCard, shot as deck, type Layout } from "./photo";
+import { layouts, PhotoCard, type Layout } from "./photo";
+import { shot as deck } from "./shots";
 import s from "./gallery.module.css";
 
 /** A card you can hold: it leans and shines with the pointer, and springs back. */

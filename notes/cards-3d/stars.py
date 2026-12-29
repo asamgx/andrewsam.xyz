@@ -29,6 +29,6 @@ glass=mat('#ffffff',0,0,glass=1,IOR=1.45)
 H=max(top+.22,2.3)
 out=[(0,0),(.9,0),(.98,.03),(1.03,.12),(1.04,.3),(1.04,H-.1)]+[(1.04-.2*(1-math.cos(a*math.pi/16)),H-.1+.24*math.sin(a*math.pi/16)) for a in range(1,9)]+[(.84,H+.36)]
 inn=[(.79,H+.36)]+[(.79+.18*(1-math.cos((8-a)*math.pi/16)),H-.12+.22*math.sin((8-a)*math.pi/16)) for a in range(0,9)]+[(.975,.3),(.96,.14),(.9,.1),(0,.09)]
-lathe(out+inn,glass)
+GLASS.append(lathe(out+inn,glass).name)
 lathe([(0,H+.62),(.86,H+.62),(.9,H+.6),(.92,H+.56),(.92,H+.22),(.9,H+.2),(.86,H+.2),(.86,H+.3),(0,H+.3)],mat('#ff5b3a',0,.25,1),bevel=.01)
 shoot((0,-11.5,3.1),(0,0,H*.5+.12),62*min(1,3.0/(H+.62)))

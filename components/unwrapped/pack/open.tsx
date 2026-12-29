@@ -1,0 +1,121 @@
+"use client";
+
+import { rise, stack, Stage, StageCard, type StageHandle } from "foilpack";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { PhotoCard } from "../deck/photo";
+import { shot } from "../deck/shots";
+import { looks, packDesign, themeOf, type Look } from "./look";
+import s from "./pack.module.css";
+
+type View = { name: "sealed" } | { name: "stack"; at: number } | { name: "all"; held: number | null; turned: boolean };
+const FIT = 0.6, PACK = 1.62, CARD = 0.86, TALL = CARD * 1.4, HALF = Math.PI;
+
+/** Where every card belongs in a view, for a screen of this size. Distances are in pack widths. */
+function arrange(stage: StageHandle, view: View, box: HTMLElement) {
+  if (view.name === "sealed") return;
+  const high = PACK / FIT, across = (high * box.clientWidth) / box.clientHeight, cards = stage.cards, n = cards.length;
+  const big = Math.min((high * 0.8) / TALL, (across * 0.88) / CARD), y = high * 0.035;
+  const middle = { x: 0, y, z: 0, rotX: 0, rotZ: 0, scale: big, inPack: 0 };
+  if (view.name === "stack") {
+    cards.forEach((card, i) => {
+      const left = i - view.at;
+      if (left < 0) void card.to({ ...middle, x: -across / 2 - CARD * big, y: y + 0.2, rotY: 2 * HALF, rotZ: 0.5 }, { stiffness: 60, order: 100 + i });
+      // The deck waits face down. A card turns over when it is its turn.
+      else if (left === 0) void card.to({ ...middle, rotY: 2 * HALF }, { stiffness: 62, damping: 11, delay: 140, order: 60 });
+      else void card.to({ ...middle, rotY: HALF, x: left * 0.012, y: y - left * 0.012, rotZ: left % 2 ? -0.012 : 0.014 }, { stiffness: 120, order: 50 - left });
+    });
+    return;
+  }
+  let best = { cols: 1, scale: 0 };
+  for (let cols = 1; cols <= n; cols++) {
+    const scale = Math.min((across * 0.94) / (cols * (CARD + 0.09)), (high * 0.82) / (Math.ceil(n / cols) * (TALL + 0.09)));
+    if (scale > best.scale) best = { cols, scale };
+  }
+  const { cols, scale } = best, rows = Math.ceil(n / cols);
+  cards.forEach((card, i) => {
+    if (view.held === i) return void card.to({ ...middle, rotY: (view.turned ? 3 : 2) * HALF }, { stiffness: 90, damping: 14, order: 99 });
+    const row = Math.floor(i / cols), inRow = row === rows - 1 ? n - row * cols : cols;
+    void card.to({ x: ((i % cols) - (inRow - 1) / 2) * (CARD + 0.09) * scale, y: y + ((rows - 1) / 2 - row) * (TALL + 0.09) * scale, z: 0, rotX: 0, rotY: 2 * HALF, rotZ: 0, scale, inPack: 0 }, { stiffness: 90, delay: view.held === null ? i * 55 : 0, order: i });
+  });
+}
+
+export function OpenPack({ year, className, wide, sans }: { year: number; className: string; wide: string; sans: string }) {
+  const stage = useRef<StageHandle>(null), box = useRef<HTMLElement>(null), next = useRef<HTMLButtonElement>(null);
+  const [look, setLook] = useState<Look>("sunflower");
+  const [view, setView] = useState<View>({ name: "sealed" });
+  const [ready, setReady] = useState(false);
+  const [plain, setPlain] = useState(false);
+  const theme = useMemo(() => themeOf(look, wide, sans), [look, wide, sans]);
+  const design = useMemo(() => packDesign(year, shot.length), [year]);
+
+  // The words are drawn onto the cards, so their fonts have to be there first.
+  useEffect(() => {
+    let here = true;
+    Promise.all([document.fonts.load(`700 40px ${wide}`), document.fonts.load(`500 20px ${sans}`), document.fonts.load(`700 20px ${sans}`)]).finally(() => here && setReady(true));
+    return () => { here = false; };
+  }, [wide, sans]);
+
+  const pack = useCallback(() => {
+    const cards = stage.current?.cards ?? [];
+    stack(cards);
+    cards.forEach((c) => c.set({ rotY: HALF }));
+  }, []);
+  const show = (v: View) => { setView(v); if (stage.current && box.current) arrange(stage.current, v, box.current); };
+  const step = (by: number) => {
+    if (view.name === "stack") show(view.at + by >= shot.length ? { name: "all", held: null, turned: false } : { name: "stack", at: Math.max(0, view.at + by) });
+    else if (view.name === "all" && view.held !== null) show({ name: "all", held: (view.held + by + shot.length) % shot.length, turned: false });
+  };
+  const press = (i: number) => {
+    if (view.name === "stack") step(1);
+    else if (view.name === "all") show(view.held === i ? { ...view, turned: !view.turned } : { name: "all", held: i, turned: false });
+  };
+  const again = () => { setView({ name: "sealed" }); stage.current?.reset(); pack(); };
+
+  useEffect(() => {
+    const size = () => stage.current && box.current && arrange(stage.current, view, box.current);
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "Escape" && view.name === "all") show({ name: "all", held: null, turned: false });
+    };
+    addEventListener("resize", size);
+    addEventListener("keydown", key);
+    return () => { removeEventListener("resize", size); removeEventListener("keydown", key); };
+  });
+
+  // The pack is gone once it is open, so the keyboard moves on to the next button.
+  useEffect(() => { if (view.name === "stack") next.current?.focus({ preventScroll: true }); }, [view.name]);
+
+  const current = view.name === "stack" ? shot[view.at] : view.name === "all" && view.held !== null ? shot[view.held] : null;
+  const { page, ink } = looks[look];
+
+  if (plain) return <main className={`${s.plain} ${className}`}>{shot.map((card) => <div key={card.id}><PhotoCard card={card} layout="full" /></div>)}</main>;
+  return (
+    <main ref={box} className={`${s.table} ${className}`} style={{ "--table": current ? `color-mix(in oklab, ${current.back} 38%, ${look === "night" ? "#17151c" : "#fff"})` : page, "--on": ink } as React.CSSProperties}
+      onClick={(e) => view.name === "all" && view.held !== null && !(e.target as HTMLElement).closest("button") && show({ name: "all", held: null, turned: false })}>
+      <h1 className={s.hidden}>Andrew, unwrapped {year}</h1>
+      {ready && (
+        <Stage ref={stage} theme={theme} design={design} fit={FIT} aspect={PACK} cardWidth={CARD} cardResolution={900} label="Tear the pack open" className={s.stage}
+          onContext={(ok) => setPlain(!ok)}
+          onTearStart={() => view.name === "sealed" && pack()}
+          onOpen={async () => {
+            if (!stage.current) return;
+            await rise(stage.current.cards, { height: 0.5, stagger: 20 });
+            show({ name: "stack", at: 0 });
+          }}>
+          {shot.map((card, i) => (
+            <StageCard key={card.id} content={{ title: card.title }} art={card.photo} artMask={card.foil} interactive>
+              <button className={s.touch} onClick={() => press(i)} tabIndex={view.name === "all" ? 0 : -1} aria-label={`${card.title}. ${card.text}`} />
+            </StageCard>
+          ))}
+        </Stage>
+      )}
+      <p className={s.hidden} aria-live="polite">{current ? `${current.title}. ${current.text}` : ""}</p>
+      <nav className={s.bar}>
+        {view.name === "sealed" && (Object.keys(looks) as Look[]).map((x) => <button key={x} aria-pressed={x === look} onClick={() => setLook(x)}><i style={{ background: looks[x].chip }} /><span>{looks[x].name}</span></button>)}
+        {view.name === "stack" && <button ref={next} data-main onClick={() => step(1)}>{view.at + 1 < shot.length ? "Next card" : "See them all"}</button>}
+        {view.name === "all" && (view.held === null ? <button onClick={again}>Open another pack</button> : <button onClick={() => show({ name: "all", held: null, turned: false })}>Put it back</button>)}
+      </nav>
+    </main>
+  );
+}

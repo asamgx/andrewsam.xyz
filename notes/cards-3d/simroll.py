@@ -30,7 +30,7 @@ me_v=[(x,y,z) for y,z in p for x in (-W/2,W/2)]
 o=add('film',me_v,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(len(p)-1)],None,60)
 uv=o.data.uv_layers.new(); 
 for l in o.data.loops: i=l.vertex_index; uv.data[l.index].uv=(i%2,1-(d[i//2])/long)
-m=mat('#ffffff',0,.16,.6); nt=m.node_tree; b=nt.nodes['Principled BSDF']
+m=mat('#ffffff',0,.16,.6,name='shine'); nt=m.node_tree; b=nt.nodes['Principled BSDF']
 for f,sock in (('film.png','Base Color'),('holes.png','Alpha')):
     t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(S+f); nt.links.new(t.outputs[0],b.inputs[sock])
     if sock=='Alpha': t.image.colorspace_settings.name='Non-Color'
