@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Back, Card, styles, type Style } from "./card";
-import { deck } from "./deck";
+import { Back } from "./card";
+import { layouts, PhotoCard, shot as deck, type Layout } from "./photo";
 import s from "./gallery.module.css";
 
 /** A card you can hold: it leans and shines with the pointer, and springs back. */
-function Held({ card, style, big, flipped, onPick }: { card: (typeof deck)[number]; style: Style; big?: boolean; flipped?: boolean; onPick: () => void }) {
+function Held({ card, layout, big, flipped, onPick }: { card: (typeof deck)[number]; layout: Layout; big?: boolean; flipped?: boolean; onPick: () => void }) {
   const el = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const node = el.current;
@@ -41,14 +41,14 @@ function Held({ card, style, big, flipped, onPick }: { card: (typeof deck)[numbe
     return () => { cancelAnimationFrame(frame); node.removeEventListener("pointermove", move); node.removeEventListener("pointerleave", leave); };
   }, [big]);
   return (
-    <button ref={el} className={s.held} data-glow={card.finish === "glow"} onClick={onPick} aria-label={big ? `Turn over ${card.title}` : `Pick up ${card.title}`}>
-      <span className={s.lean}><span className={s.flip} data-flipped={flipped}><span className={s.side}><Card card={card} style={style} /></span><span className={`${s.side} ${s.back}`}><Back /></span></span></span>
+    <button ref={el} className={s.held} onClick={onPick} aria-label={big ? `Turn over ${card.title}` : `Pick up ${card.title}`}>
+      <span className={s.lean}><span className={s.flip} data-flipped={flipped}><span className={s.side}><PhotoCard card={card} layout={layout} /></span><span className={`${s.side} ${s.back}`}><Back /></span></span></span>
     </button>
   );
 }
 
 export function Gallery({ className }: { className: string }) {
-  const [style, setStyle] = useState<Style>("full");
+  const [layout, setLayout] = useState<Layout>("full");
   const [open, setOpen] = useState<number | null>(null);
   const [flipped, setFlipped] = useState(false);
   const show = (i: number | null) => { setOpen(i); setFlipped(false); };
@@ -64,14 +64,14 @@ export function Gallery({ className }: { className: string }) {
   }, [open]);
   return (
     <main className={`${s.gallery} ${className}`}>
-      <div className={s.grid} inert={open !== null}>{deck.map((card, i) => <Held key={card.id} card={card} style={style} onPick={() => show(i)} />)}</div>
+      <div className={s.grid} inert={open !== null}>{deck.map((card, i) => <Held key={card.id} card={card} layout={layout} onPick={() => show(i)} />)}</div>
       {open !== null && (
         <div className={s.big} style={{ "--table": deck[open].back } as React.CSSProperties} onClick={(e) => e.target === e.currentTarget && show(null)}>
-          <div key={open} className={s.stand}><Held big card={deck[open]} style={style} flipped={flipped} onPick={() => setFlipped(!flipped)} /></div>
+          <div key={open} className={s.stand}><Held big card={deck[open]} layout={layout} flipped={flipped} onPick={() => setFlipped(!flipped)} /></div>
           <button className={s.close} onClick={() => show(null)}>Put it back</button>
         </div>
       )}
-      <nav className={s.pick} aria-label="Card style">{(Object.keys(styles) as Style[]).map((x) => <button key={x} aria-pressed={x === style} onClick={() => setStyle(x)}>{styles[x]}</button>)}</nav>
+      <nav className={s.pick} aria-label="Card layout">{(Object.keys(layouts) as Layout[]).map((x) => <button key={x} aria-pressed={x === layout} onClick={() => setLayout(x)}>{layouts[x]}</button>)}</nav>
     </main>
   );
 }

@@ -1,0 +1,16 @@
+.card { position: absolute; inset: 0; overflow: hidden; border-radius: 5cqi; background: var(--back); color: var(--ink); font-size: 4.9cqi; line-height: 1.28; font-weight: 500; }
+.photo { position: absolute; inset: 0; overflow: hidden; } .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.words, .card footer { position: absolute; left: 6.4cqi; right: 6.4cqi; }
+.card h3 { font-family: var(--wide); font-weight: 700; font-stretch: 104%; letter-spacing: -.05em; font-size: 15.5cqi; line-height: .95; }
+.words p { margin-top: 2.6cqi; max-width: 19em; text-wrap: balance; }
+.card footer { bottom: 5.6cqi; display: flex; align-items: center; gap: 2.4cqi; font-size: 3.7cqi; line-height: 1; } .card footer svg { width: 5cqi; } .card footer span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; } .card footer b { font-weight: 700; }
+
+.full .words { bottom: 14.6cqi; }
+
+/* Framed: a white print with the photo set into it. */
+.framed { background: #fbfaf6; color: #16141f; }
+.framed .photo { inset: 4.4cqi 4.4cqi 46cqi; border-radius: 2.4cqi; box-shadow: inset 0 0 0 1px #0002; } .framed .photo img { object-position: 50% 0; }
+.framed .words { top: 97cqi; } .framed h3 { font-size: 12.4cqi; } .framed .words p { margin-top: 1.8cqi; }
+
+/* A gloss coat: one soft window of light that follows the hand. */
+.light { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 .5cqi #ffffff3d, inset 0 -.5cqi .8cqi #0002; background: linear-gradient(114deg, #fff0 calc(var(--x, .5) * 150% - 62%), #ffffff2e calc(var(--x, .5) * 150% - 42%), #ffffff42 calc(var(--x, .5) * 150% - 34%), #fff0 calc(var(--x, .5) * 150% - 33%)); opacity: calc(.25 + var(--on, 0) * .75); }
