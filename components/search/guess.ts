@@ -12,6 +12,8 @@ const sure = 0.5;
 const rest = { credit: 60 * 60_000, trouble: 60_000 };
 
 export type Guess = { place: string } | { post: string };
+/** `off`: stop asking. `missed`: there was no answer this time, so it is worth asking again. */
+export type Answer = { guess: Guess | null; off?: boolean; missed?: boolean };
 
 let restUntil = 0;
 
@@ -41,7 +43,7 @@ async function options(postsOnly: boolean) {
 }
 
 /** Null means no good guess, for whatever reason. Normal search never depends on this. */
-export async function guess(text: string, postsOnly: boolean): Promise<{ guess: Guess | null; off?: boolean }> {
+export async function guess(text: string, postsOnly: boolean): Promise<Answer> {
   const key = process.env.OPENROUTER_API_KEY;
   if (!key || Date.now() < restUntil) return { guess: null, off: true };
   const list = await options(postsOnly);
@@ -71,8 +73,9 @@ export async function guess(text: string, postsOnly: boolean): Promise<{ guess: 
     const where = (await answer.json())?.answers?.where;
     const chosen = where?.type === "choice" && where.probabilities?.[where.choice] >= sure ? list.get(where.choice) : undefined;
     return { guess: chosen?.guess ?? null };
-  } catch {
-    // Too slow, or no connection. The next search may be luckier.
-    return { guess: null };
+  } catch (error) {
+    // Too slow, or no connection. The next try may be luckier.
+    console.warn(`Smart search got no answer: ${error instanceof Error ? error.name : "unknown"}`);
+    return { guess: null, missed: true };
   }
 }

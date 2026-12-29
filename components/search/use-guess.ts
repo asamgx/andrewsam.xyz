@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Guess } from "./guess";
+import type { Answer, Guess } from "./guess";
 
 // The server says when guessing is off, for example without credit. Then this page stops asking.
 let off = false;
@@ -21,7 +21,8 @@ export function useGuess(text: string, { when, postsOnly = false }: { when: bool
     if (!wanted) return;
     const stop = new AbortController();
     const timer = setTimeout(async () => {
-      if (!known.has(id) && !off) {
+      // A second try when there was no answer. Only real answers are remembered.
+      for (let left = 2; left > 0 && !known.has(id) && !off; left--) {
         try {
           const response = await fetch("/find", {
             method: "POST",
@@ -29,9 +30,9 @@ export function useGuess(text: string, { when, postsOnly = false }: { when: bool
             body: JSON.stringify({ text: asked, postsOnly }),
             signal: AbortSignal.any([stop.signal, AbortSignal.timeout(1500)]),
           });
-          const said = await response.json();
+          const said: Answer = await response.json();
           off = said.off === true;
-          known.set(id, said.guess ?? null);
+          if (!said.missed) known.set(id, said.guess ?? null);
         } catch {
           if (stop.signal.aborted) return;
         }
