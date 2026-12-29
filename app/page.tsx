@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Newsreader, Rethink_Sans } from "next/font/google";
 import Image from "next/image";
 import { me } from "@/content/me";
+import { settings } from "@/content/settings";
 import { homeFacts } from "@/lib/facts";
 import { meta } from "@/lib/meta";
 import { summary } from "@/lib/work";
@@ -61,7 +62,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Activity />
+      {settings.activity && <Activity />}
 
       <Writing />
 

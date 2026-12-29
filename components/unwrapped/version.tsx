@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Page as Move } from "@/components/site/move/move";
 import { year } from "@/content/numbers";
-import type { Version } from "@/content/unwrapped";
+import type { Version } from "@/content/settings";
 import { OpenPack } from "./pack/open";
 import { Player } from "./player";
 import s from "./version.module.css";

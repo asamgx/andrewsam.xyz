@@ -4,13 +4,12 @@ Everything the site says is in this folder. Save a file while `npm run dev` runs
 
 | To change | Edit |
 |---|---|
+| Switches: colors, light or dark, what is hidden, which Unwrapped | `settings.ts` |
 | Name, email, links, homepage intro, "right now" | `me.ts` |
 | Jobs, education, skills (homepage, resume and PDF) | `work.ts` |
 | Projects, their pages, the pigeon's gossip | `projects.ts` |
 | Unwrapped: which stories, and what they say | `unwrapped.ts` |
-| Unwrapped: the stories or the card pack | `version` in `unwrapped.ts` |
 | Blog posts | `posts/`, one `.mdx` file each |
-| Colors, light or dark | `../data/theme.ts` |
 
 **What still needs you** is marked `TODO`. To list it all: `npm run todo`
 

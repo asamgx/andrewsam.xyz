@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { settings } from "@/content/settings";
 import type { Answer, Guess } from "./guess";
 
 // The server says when guessing is off, for example without credit. Then this page stops asking.
-let off = false;
+let off = !settings.ai;
 const known = new Map<string, Guess | null>();
 
 /**

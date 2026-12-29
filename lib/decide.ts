@@ -1,3 +1,5 @@
+import { settings } from "@/content/settings";
+
 /** The model that decides, on OpenRouter. It only picks from a list, it never writes anything. */
 const model = "typesafe/jev-1.16";
 /** Longest wait, in milliseconds. */
@@ -16,7 +18,7 @@ let restUntil = 0;
 /** Asks one or more questions about `state`. Nothing on the site may depend on getting an answer. */
 export async function decide<Q extends string>(state: string, questions: Record<Q, Question>): Promise<Trouble & { picks?: Partial<Record<Q, Pick>> }> {
   const key = process.env.OPENROUTER_API_KEY;
-  if (!key || Date.now() < restUntil) return { off: true };
+  if (!settings.ai || !key || Date.now() < restUntil) return { off: true };
   try {
     const answer = await fetch("https://openrouter.ai/api/v1/decisions", {
       method: "POST",

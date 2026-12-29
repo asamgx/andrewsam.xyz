@@ -2,6 +2,7 @@
 
 import { rise, stack, Stage, StageCard, type StageHandle } from "foilpack";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { settings } from "@/content/settings";
 import { useClose } from "../door";
 import { PhotoCard } from "../deck/photo";
 import { shot } from "../deck/shots";
@@ -50,7 +51,7 @@ function arrange(stage: StageHandle, view: View, box: HTMLElement) {
 
 export function OpenPack({ year, className, wide, sans }: { year: number; className: string; wide: string; sans: string }) {
   const stage = useRef<StageHandle>(null), box = useRef<HTMLElement>(null), next = useRef<HTMLButtonElement>(null);
-  const [look, setLook] = useState<Look>("sunflower");
+  const [look, setLook] = useState<Look>(settings.pack);
   const [view, setView] = useState<View>({ name: "sealed" });
   const [ready, setReady] = useState(false);
   const [plain, setPlain] = useState(false);

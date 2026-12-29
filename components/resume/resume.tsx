@@ -2,13 +2,14 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
+import { settings } from "@/content/settings";
 import { Time } from "./time";
 import { Sheet, views } from "./views";
 import s from "./resume.module.css";
 import "./morph.css";
 
-// What visitors see when they arrive: the timeline.
-const first = 1;
+// What visitors see when they arrive.
+const first = views.findIndex((v) => v.id === settings.resume);
 
 function subscribe(update: () => void) {
   addEventListener("hashchange", update);

@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { slugs } from "@/components/blog/slugs";
 import { Menu } from "@/components/site/menu/menu";
 import { me } from "@/content/me";
-import { theme } from "@/data/theme";
+import { settings } from "@/content/settings";
 import "./globals.css";
 import "./palettes.css";
 import "@/components/unwrapped/glow.css";
@@ -31,14 +31,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
-// Runs before the page paints. Starts from data/theme.ts. A palette tried in the menu
+// Runs before the page paints. Starts from content/settings.ts. A palette tried in the menu
 // lasts for that tab only, so editing the file always shows up. Light or dark is remembered.
 const start = `(() => {
   const root = document.documentElement.dataset;
   const device = matchMedia("(prefers-color-scheme: dark)");
-  const mode = () => { root.mode = localStorage.getItem("mode") || ${JSON.stringify(theme.mode === "system" ? null : theme.mode)} || (device.matches ? "dark" : "light"); };
-  root.palette = sessionStorage.getItem("palette") || ${JSON.stringify(theme.palette)};
-  root.look = ${JSON.stringify(theme.look)};
+  const mode = () => { root.mode = localStorage.getItem("mode") || ${JSON.stringify(settings.mode === "system" ? null : settings.mode)} || (device.matches ? "dark" : "light"); };
+  root.palette = sessionStorage.getItem("palette") || ${JSON.stringify(settings.palette)};
+  root.look = ${JSON.stringify(settings.look)};
   mode();
   device.addEventListener("change", mode);
 })()`;
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-palette={theme.palette}
+      data-palette={settings.palette}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >

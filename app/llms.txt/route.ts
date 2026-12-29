@@ -1,6 +1,7 @@
 import { listPosts } from "@/components/blog/posts";
 import { me } from "@/content/me";
 import { projects } from "@/content/projects";
+import { settings } from "@/content/settings";
 import { resume } from "@/content/work";
 import { linkOf } from "@/lib/projects";
 import { education, jobs } from "@/lib/work";
@@ -25,8 +26,8 @@ ${me.intro}
 ## Pages
 
 - [Home](${me.url}): projects, work and activity
-- [Resume](${me.url}/resume): work experience, education and skills
-- [Unwrapped](${me.url}/unwrapped): a year of coding, as a story
+- [Resume](${me.url}/resume): work experience, education and skills${settings.unwrapped === "off" ? "" : `
+- [Unwrapped](${me.url}/unwrapped): a year of coding, as a story`}
 
 ## Projects
 

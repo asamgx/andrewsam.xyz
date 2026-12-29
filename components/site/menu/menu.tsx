@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { addTransitionType, startTransition, useEffect, useId, useRef, useState } from "react";
 import { match, type Listed } from "@/components/blog/styles";
 import { me } from "@/content/me";
-import { palettes } from "@/data/theme";
+import { palettes } from "@/lib/palettes";
 import type { Guess } from "@/components/search/guess";
 import { useGuess } from "@/components/search/use-guess";
 import { flip, set } from "@/components/site/settings";

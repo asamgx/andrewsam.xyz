@@ -37,7 +37,7 @@ export type Project = {
   site?: string;
   /** Source code, if it is public. */
   code?: string;
-  /** Panel color. The exact shades follow the palette in data/theme.ts. */
+  /** Panel color. The exact shades follow the palette in content/settings.ts. */
   color: "yellow" | "coral" | "pink" | "green" | "white" | "night";
   /** The small interactive thing in its panel. Only for projects that have one. */
   toy?: "looks" | "pigeon" | "films" | "disk" | "sync";
