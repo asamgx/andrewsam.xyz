@@ -1,10 +1,8 @@
-.ask { position: relative; background: var(--pigeon, #1b1b2e); color: #fff; }
 .ask h2 { letter-spacing: -.045em; font-weight: 800; }
 .bird { position: absolute; bottom: 0; width: auto; image-rendering: pixelated; pointer-events: none; transform-origin: 50% 100%; animation: nod .4s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes nod { from { rotate: 6deg; } }
 @keyframes say { from { opacity: 0; translate: 0 16px; } }
 @keyframes stamp { from { opacity: 0; scale: 2.4; } 60% { opacity: 1; scale: .92; } }
-@keyframes dot { 50% { translate: 0 -6px; } }
 @keyframes shake { 0%, 100% { rotate: -30deg; } 50% { rotate: 30deg; } }
 
 .stamp { display: block; width: fit-content; text-transform: capitalize; font-weight: 800; letter-spacing: -.04em; line-height: 1; padding: .2em .4em .26em; border-radius: .16em; rotate: -5deg; animation: stamp .35s cubic-bezier(.2, .8, .2, 1); }
@@ -25,21 +23,7 @@
 .hints button:hover { background: var(--bird); color: #1b1b2e; }
 .ask :focus-visible { outline: 3px solid var(--bird); outline-offset: 3px; }
 
-.chat { display: grid; grid-template-columns: 1fr 1fr; height: 100dvh; min-height: 620px; }
-.chat header { position: relative; padding: 26px 2.6vw; overflow: hidden; }
-.chat h2 { color: var(--bird); font-size: min(8.6vw, 19vh); line-height: .9; }
-.chat .bird { left: 0; height: min(60vh, 43vw); scale: -1 1; }
-.side { display: flex; flex-direction: column; min-height: 0; padding: 84px 2.6vw 84px 0; gap: 20px; }
-.talk { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: auto; display: flex; flex-direction: column; scrollbar-width: none; mask-image: linear-gradient(#0000, #000 40px); padding-top: 40px; }
-.talk > :first-child { margin-top: auto; }
-.said { width: fit-content; max-width: 90%; margin: 24px 0 12px auto; background: var(--bird); color: #1b1b2e; font-size: 20px; font-weight: 700; padding: 13px 18px; border-radius: 16px 16px 3px 16px; overflow-wrap: anywhere; }
-.reply { font-size: clamp(22px, 2vw, 31px); line-height: 1.3; font-weight: 600; letter-spacing: -.02em; max-width: 24em; animation: say .4s cubic-bezier(.2, .8, .2, 1); }
-.talk .stamp { font-size: clamp(38px, 4.4vw, 70px); margin: 6px 0 20px 6px; }
-.dots { display: flex; gap: 7px; padding: 12px 0; }
-.dots i { width: 11px; height: 11px; border-radius: 50%; background: #fff; animation: dot .7s infinite; }
-.dots i:nth-child(2) { animation-delay: .12s; } .dots i:nth-child(3) { animation-delay: .24s; }
-
-.detector { position: relative; height: 100dvh; min-height: 680px; overflow: hidden; padding: 84px 2.6vw; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.ask { position: relative; background: var(--pigeon, #1b1b2e); color: #fff; height: 100dvh; min-height: 680px; overflow: hidden; padding: 84px 2.6vw; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .dial { position: absolute; right: 2.6vw; top: 84px; width: min(30vw, 46vh); }
 .dial svg { display: block; overflow: visible; }
 .dial path { fill: none; stroke-width: 14; }
@@ -52,48 +36,19 @@
 .big h2[data-size="middle"] { font-size: min(5.6vw, 10vh); line-height: 1; }
 .big h2[data-size="long"] { font-size: min(4vw, 7.4vh); line-height: 1.06; }
 .big .stamp { font-size: min(8vw, 14vh); margin: 28px 0 0 8px; }
-.detector .bird { right: 0; height: 44vh; }
-.detector .box, .board .box { width: min(640px, 56vw); }
-
-.board { position: relative; height: 100dvh; min-height: 720px; overflow: hidden; padding: 26px 2.6vw 84px; display: flex; flex-direction: column; justify-content: flex-end; }
-.board h2 { position: absolute; left: 2.6vw; top: 26px; color: var(--bird); font-size: min(8.6vw, 17vh); line-height: .9; max-width: 5em; }
-.board .bird { right: 0; height: 36vh; }
-.wall { position: absolute; inset: 0; }
-.card { position: absolute; width: min(300px, 25vw); cursor: grab; touch-action: none; user-select: none; transition: transform .3s cubic-bezier(.2, 1.4, .4, 1); }
-.card[data-held="true"] { cursor: grabbing; z-index: 6; transition: none; }
-.card > div { position: relative; background: var(--sheet); color: var(--ink); padding: 18px 20px 24px; border-radius: 4px; box-shadow: 0 14px 34px #0006; animation: say .4s cubic-bezier(.2, .8, .2, 1); }
-.card > div[data-tone="1"] { background: var(--watch); color: var(--on-watch); }
-.card > div[data-tone="2"] { background: var(--block); color: var(--on-block); }
-.card b { display: block; font-size: 15px; line-height: 1.25; margin-bottom: 10px; overflow-wrap: anywhere; }
-.card p { font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
-.card .stamp { position: absolute; right: -14px; bottom: -22px; font-size: 34px; rotate: -9deg; }
-.p0 { left: 45vw; top: 8vh; } .p1 { left: 71vw; top: 9vh; } .p2 { left: 57vw; top: 32vh; } .p3 { left: 31vw; top: 34vh; }
-.p4 { left: 74vw; top: 36vh; } .p5 { left: 46vw; top: 52vh; } .p6 { left: 5vw; top: 40vh; }
-
-.pick { position: sticky; z-index: 5; bottom: 16px; margin: -58px auto 16px; width: fit-content; display: flex; gap: 4px; background: #fff; padding: 5px; border-radius: 99px; box-shadow: 0 6px 24px #0006; }
-.pick button { color: #1b1b2e; font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 99px; cursor: pointer; }
-.pick button[aria-pressed="true"] { background: #1b1b2e; color: #fff; }
+.ask .bird { right: 0; height: 44vh; }
+.ask .box { width: min(640px, 56vw); }
 
 @media (max-width: 760px) {
-  .chat { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .chat header { height: 27vh; padding: 76px 18px 0; }
-  .chat h2 { font-size: 13vw; max-width: 4em; }
-  .chat .bird { left: auto; right: 0; height: 20vh; scale: none; }
-  .side { padding: 0 18px 84px; }
   .hints { flex-wrap: nowrap; overflow-x: auto; margin-inline: -18px; padding-inline: 18px; scrollbar-width: none; }
   .hints button { flex: none; }
   .box form button { min-width: 72px; padding: 0 16px; }
-  .detector { padding: 90px 18px 84px; }
+  .ask { padding: 90px 18px 84px; }
   .dial { width: 34vw; right: 18px; top: 80px; }
   .big { max-width: none; margin-top: 22vw; }
   .big h2, .big h2[data-size="short"] { font-size: 14vw; } .big h2[data-size="middle"] { font-size: 9.6vw; } .big h2[data-size="long"] { font-size: 7.4vw; }
   .big .stamp { font-size: 14vw; margin-top: 18px; }
-  .detector .bird { height: 22vh; bottom: 260px; }
-  .detector .box, .board .box { width: 100%; }
-  .board { padding: 76px 18px 84px; }
-  .board h2 { left: 18px; top: 76px; font-size: 13vw; }
-  .board .bird { height: 17vh; bottom: 260px; }
-  .card { width: 58vw; }
-  .p0 { left: 18px; top: 22vh; } .p1 { left: 36vw; top: 33vh; } .p2 { left: 10vw; top: 42vh; } .p3 { left: 38vw; top: 20vh; } .p4 { left: 18px; top: 32vh; } .p5 { left: 34vw; top: 44vh; } .p6 { left: 14vw; top: 26vh; }
+  .ask .bird { height: 22vh; bottom: 260px; }
+  .ask .box { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .ask * { animation: none !important; transition: none !important; } }
