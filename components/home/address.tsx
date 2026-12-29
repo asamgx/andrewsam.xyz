@@ -12,7 +12,8 @@ export function Address() {
         const place = location.hash && document.getElementById(location.hash.slice(1));
         if (!place || Math.abs(place.getBoundingClientRect().top) < 80) return;
         if (scrollY + innerHeight > document.documentElement.scrollHeight - 2) return;
-        history.replaceState(history.state, "", location.pathname);
+        // Null, not the old state: only then does Next.js notice, and does the same link work again.
+        history.replaceState(null, "", location.pathname);
       }, 150);
     };
     addEventListener("scroll", onScroll, { passive: true });

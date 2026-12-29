@@ -9,6 +9,7 @@ import { palettes } from "@/lib/palettes";
 import type { Guess } from "@/components/search/guess";
 import { useGuess } from "@/components/search/use-guess";
 import { flip, set } from "@/components/site/settings";
+import { toTop } from "@/components/site/move/top";
 import { places, type Place } from "./places";
 import s from "./menu.module.css";
 
@@ -123,6 +124,7 @@ export function Menu({ blog }: { blog: boolean }) {
     const { href } = chosen;
     if (!href) return;
     if (!href.startsWith("/")) return void location.assign(href);
+    toTop(href);
     startTransition(() => {
       if (href === "/" || href.startsWith("/#")) addTransitionType("back");
       router.push(href);
