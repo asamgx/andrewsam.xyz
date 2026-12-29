@@ -50,6 +50,10 @@ export type Project = {
 export type Picture = { src: string; alt: string; width: number; height: number };
 
 export type ProjectPage = {
+  /** What it is, in one or two plain sentences with the words people would search for. For Google and AI assistants. */
+  about?: string;
+  /** For apps: what kind, like "UtilitiesApplication", what it runs on, and whether it is free. Also for Google. */
+  app?: { category: string; system: string; free?: boolean };
   /** The big opening sentence. Put `code` between backticks. */
   problem: string;
   /** Three short points: a title and a sentence. */

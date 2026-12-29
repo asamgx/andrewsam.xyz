@@ -6,7 +6,8 @@ export const me = {
   github: "https://github.com/asamgx",
   linkedin: "https://www.linkedin.com/in/andrewsameh/",
 
-  // For Google and link previews.
+  // For Google and link previews. The headline is the blue title in search results.
+  headline: "Andrew Sameh, software engineer in Cairo",
   description: "Software engineer building AI products, web apps and open source tools.",
 
   // The sentence above your name on the homepage.

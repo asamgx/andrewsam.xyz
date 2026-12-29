@@ -57,9 +57,9 @@
   .opening > p { margin-bottom: 3vh; }
   .pyramid { height: 24vh; top: 84px; right: 4px; }
   .night { min-width: 0; width: 25vw; left: 18px; top: 86px; }
-  .day { min-width: 0; width: 39vw; left: 25vw; top: 158px; }
+  .day { min-width: 0; width: min(39vw, 20vh); left: 25vw; top: min(158px, 20vh); }
   .tile { min-width: 0; width: 17vw; left: 38vw; top: 76px; }
-  .badge { min-width: 0; width: 22vw; left: 66vw; top: 270px; }
+  .badge { min-width: 0; width: 22vw; left: 70vw; top: min(270px, 29vh); }
   .work { grid-template-columns: 1fr; padding: 90px 18px; }
   .work summary { grid-template-columns: 1fr auto; gap: 4px 14px; }
   .work summary strong { grid-column: 1 / -1; }

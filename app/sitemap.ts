@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
-import { slugs } from "@/components/blog/slugs";
+import { dayOf, listPosts } from "@/components/blog/posts";
 import { me } from "@/content/me";
 import { projects } from "@/content/projects";
 import { pageOf } from "@/lib/projects";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = slugs();
-  const pages = ["/", "/resume", "/unwrapped", ...projects.filter((p) => p.page).map((p) => pageOf(p.id)), ...(posts.length ? ["/blog"] : []), ...posts.map((p) => `/blog/${p}`)];
-  return pages.map((page) => ({ url: new URL(page, me.url).href }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await listPosts();
+  const pages = ["/", "/resume", "/unwrapped", ...projects.filter((p) => p.page).map((p) => pageOf(p.id)), ...(posts.length ? ["/blog"] : [])];
+  return [
+    ...pages.map((page) => ({ url: new URL(page, me.url).href })),
+    ...posts.map(({ slug, post }) => ({ url: `${me.url}/blog/${slug}`, ...(post.date && { lastModified: new Date(dayOf(post)) }) })),
+  ];
 }

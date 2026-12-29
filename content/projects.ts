@@ -20,6 +20,8 @@ export const projects: Project[] = [
     color: "night",
     toy: "pigeon",
     page: {
+      about: "Snitchy is a free, open source macOS tool that shows which apps are using your network, where they connect, and why.",
+      app: { category: "UtilitiesApplication", system: "macOS 27 on Apple silicon", free: true },
       problem: "Your Mac is downloading at 5 MB/s. Other tools say it’s `nsurlsessiond`. That’s true, but it doesn’t help.",
       points: [
         { title: "Who?", text: "The app you know, not a process name. Tools you run in a terminal show up underneath it." },

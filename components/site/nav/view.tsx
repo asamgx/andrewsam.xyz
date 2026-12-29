@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { UnwrappedLink } from "@/components/unwrapped/door";
 import { me } from "@/content/me";
+import { Logo } from "../logo";
 import { openMenu } from "../menu/open";
 import s from "./nav.module.css";
 
@@ -31,7 +32,7 @@ export function NavView({ blog }: { blog: boolean }) {
   const on = (start: string) => (path.startsWith(start) ? ("page" as const) : undefined);
   return (
     <nav className={`${s.nav} site-nav`} data-scroll={useScroll()} aria-label="Main">
-      <Link href="/" transitionTypes={back} aria-current={path === "/" ? "page" : undefined}>{me.first}</Link>
+      <Link href="/" transitionTypes={back} aria-current={path === "/" ? "page" : undefined} aria-label={`${me.name}, home`}><Logo /></Link>
       <Link href="/#projects" transitionTypes={back} aria-current={on("/projects")}>Projects</Link>
       <Link href="/resume" aria-current={on("/resume")}>Resume</Link>
       {blog && <Link href="/blog" aria-current={on("/blog")}>Writing</Link>}

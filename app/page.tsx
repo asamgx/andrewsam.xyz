@@ -2,8 +2,11 @@ import Link from "next/link";
 import { Newsreader, Rethink_Sans } from "next/font/google";
 import Image from "next/image";
 import { me } from "@/content/me";
+import { homeFacts } from "@/lib/facts";
+import { meta } from "@/lib/meta";
 import { summary } from "@/lib/work";
 import { Page as Move } from "@/components/site/move/move";
+import { Facts } from "@/components/site/facts";
 import { Nav } from "@/components/site/nav";
 import { Pyramid } from "@/components/site/pyramid";
 import { Sticker } from "@/components/site/sticker";
@@ -18,11 +21,14 @@ const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], vari
 
 const img = { draggable: false, unoptimized: true, loading: "eager" } as const;
 
+export const metadata = meta({ description: me.description, path: "/" });
+
 export default function Page() {
   return (
     <Move><main className={`${s.page} ${sans.className} ${serif.variable}`}>
       <Nav />
       <Address />
+      <Facts about={homeFacts} />
 
       <section id="top" className={s.opening}>
         <Pyramid className={s.pyramid} weight={6} />

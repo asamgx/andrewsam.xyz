@@ -1,0 +1,15 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { theme } from "@/data/theme";
+
+/** The light colors of the chosen palette, read from app/palettes.css. For pictures, which can't use CSS variables. */
+export function colors() {
+  const css = readFileSync(path.join(process.cwd(), "app/palettes.css"), "utf8");
+  const block = css.match(new RegExp(`:root\\[data-palette="${theme.palette}"\\] \\{([^}]*)\\}`))?.[1] ?? "";
+  const all = new Map([...block.matchAll(/--([\w-]+): (#[0-9a-f]{3,8});/g)].map((m) => [m[1], m[2]]));
+  return (name: string) => {
+    const color = all.get(name);
+    if (!color) throw new Error(`app/palettes.css has no --${name} for ${theme.palette}`);
+    return color;
+  };
+}

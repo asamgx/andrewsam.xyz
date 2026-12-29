@@ -46,6 +46,8 @@ In `projects.ts`:
 
 It appears on the homepage and in the ⌘K menu. Add a `page` block, like Snitchy's, to give it its own page.
 
+For Google and AI assistants, give a `page` an `about`: one plain sentence saying what it is. Your own title and description for search results are `headline` and `description` in `me.ts`.
+
 ## Add a blog post
 
 Create `posts/my-post.mdx`:

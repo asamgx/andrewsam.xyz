@@ -45,7 +45,9 @@ All chosen by Andrew from live demos. Offer several live options before changing
 - Blog (`/blog`, `components/blog`): each post picks its own style.
 - Unwrapped (`/unwrapped`, `components/unwrapped`): a story show like Spotify Wrapped. Never use Spotify's name or branding. 12 stories for now, listed in `content/unwrapped.ts`; Andrew settles them when the content is final, using `/unwrapped/pick`, which only exists in development. Ideas not built yet are in `data.ts`; trading cards first. Stats are real, from public GitHub data on 2026-12-28.
 - Movement: pages slide side by side (`components/site/move`), and Command K opens a "Take me to ___" bar (`components/site/menu`). Wrap every new page in `Page` from `move.tsx`, use the shared `Nav`, and give links towards the homepage `transitionTypes={["back"]}`.
-- Top bar (`components/site/nav`): name on the left, plain links on the right, and "Take me to ___", which opens the Command K menu. No box: it takes the color of the page. Phones show only the name and "Take me to ___".
+- Top bar (`components/site/nav`): the logo on the left, plain links on the right, and "Take me to ___", which opens the Command K menu. No box: it takes the color of the page. Phones show only the logo and "Take me to ___".
+- Logo: `lib/logo.ts` (flat, also in `app/icon.svg`) and `components/site/pyramid.tsx`, a 3D version that rests exactly as the flat one. Change them together.
+- Search engines and AI: `lib/meta.ts` (titles, canonical, previews), `lib/facts.ts` (structured data), `/llms.txt`, sitemap and robots. Preview pictures are the `opengraph-image.tsx` files, drawn by `lib/card.tsx`. Every new page needs `meta()` and a picture. All of it reads from `content/`.
 - Smart search (`components/search`, `app/find`): when normal search finds nothing, a decision model on OpenRouter picks a page or post (`typesafe/jev-1.16`; it beat `liquid/d1.3` on 44 test phrases). It is optional: without a key, credit or an answer within a second, normal search is all there is. The key is `OPENROUTER_API_KEY` in `.env` (never committed), and has to be added on Vercel. New places go in `components/site/menu/places.ts`, with a fuller description in `guess.ts`.
 - wtfsiw's web app is private: only show the public `wtfsiw-cli`.
 
@@ -53,7 +55,7 @@ All chosen by Andrew from live demos. Offer several live options before changing
 
 1. Done: design, structure, real addresses, redirects from the old site, 404 page, sitemap
 2. Waiting for Andrew: the content (`npm run todo`)
-3. Launch checks: `OPENROUTER_API_KEY` on Vercel with a monthly limit, link preview image, speed, accessibility, unused files in `public/static`, then merge to `main`. Nothing on this branch has been pushed yet
+3. Launch checks: `OPENROUTER_API_KEY` on Vercel with a monthly limit, speed, accessibility, unused files in `public/static`, then merge to `main`. The branch is pushed and previewed on Vercel; it stays a preview until Andrew says to go live
 
 `notes/old-content/` is outdated raw material for the rewrite. Delete it before launch.
 

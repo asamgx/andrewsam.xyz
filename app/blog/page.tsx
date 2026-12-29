@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Finder, Posts } from "@/components/blog/finder";
 import { listPosts } from "@/components/blog/posts";
 import { Frame } from "@/components/site/frame";
+import { me } from "@/content/me";
+import { meta } from "@/lib/meta";
 import s from "./blog.module.css";
 
-export const metadata: Metadata = { title: "Writing" };
+export const metadata = meta({ title: "Writing", description: `Posts by ${me.name}, about software and side projects.`, path: "/blog" });
 
 export default async function Page() {
   const posts = await listPosts();

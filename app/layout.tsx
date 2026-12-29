@@ -23,11 +23,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(me.url),
   title: { default: me.name, template: `%s | ${me.name}` },
   description: me.description,
-  ...(slugs().length > 0 && { alternates: { types: { "application/rss+xml": "/feed.xml" } } }),
-  icons: {
-    icon: "/static/favicons/favicon-32x32.png",
-    apple: "/static/favicons/apple-touch-icon.png",
-  },
+  authors: [{ name: me.name, url: me.url }],
+  // Lets Google show large pictures and full snippets.
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
 // Runs before the page paints. Starts from data/theme.ts. A palette tried in the menu
