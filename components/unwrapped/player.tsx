@@ -6,8 +6,6 @@ import { useClose } from "./door";
 import { hours, months } from "@/content/numbers";
 import { stories, type StoryId, type Visit } from "./data";
 import { Glow } from "./glow";
-import { moves, useRubber, type Move } from "./moves";
-import m from "./moves.module.css";
 import { Story } from "./stories";
 import s from "./player.module.css";
 
@@ -18,13 +16,12 @@ type State = {
   startedAt: number;
   visit: Visit;
 };
-type Action = { type: "reset" } | { type: "settle" } | { type: "go"; to: StoryId; now: number } | { type: "use"; change: (v: Visit) => Partial<Visit> };
+type Action = { type: "reset" } | { type: "go"; to: StoryId; now: number } | { type: "use"; change: (v: Visit) => Partial<Visit> };
 
 const fresh: State = { layers: [{ story: "start", id: 0 }], touched: false, startedAt: 0, visit: { seconds: 0, gossip: 0 } };
 
 function reduce(state: State, action: Action): State {
   if (action.type === "reset") return fresh;
-  if (action.type === "settle") return { ...state, layers: state.layers.slice(-1) };
   if (action.type === "use") return { ...state, touched: true, visit: { ...state.visit, ...action.change(state.visit) } };
   const last = state.layers[state.layers.length - 1];
   if (action.to === last.story) return state;
@@ -45,8 +42,6 @@ export function Player({ className }: { className: string }) {
   const [state, dispatch] = useReducer(reduce, fresh);
   const [paused, setPaused] = useState(false);
   const [pressing, setPressing] = useState(false);
-  const [move, setMove] = useState<Move>("now");
-  const stage = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDialogElement>(null);
   const press = useRef({ at: 0, x: 0, y: 0 });
   const wheel = useRef(0);
@@ -103,7 +98,6 @@ export function Player({ className }: { className: string }) {
   });
 
   const stopped = paused || pressing;
-  useRubber(stage, move === "rubber" && glow, stopped);
 
   return (
     <main
@@ -118,13 +112,9 @@ export function Player({ className }: { className: string }) {
         if (quiet) go(by > 0 ? after : before);
       }}
     >
-      {glow && <Glow className={s.glow} view={story.glow} data={heights[story.id]} paused={paused} move={move} />}
+      {glow && <Glow className={s.glow} view={story.glow} data={heights[story.id]} paused={paused} />}
       <div
-        ref={stage}
-        key={move}
-        data-move={move}
-        data-paused={stopped}
-        className={`${s.stage} ${move === "now" || !glow ? "" : m.moving}`}
+        className={s.stage}
         onPointerDown={(e) => {
           press.current = { at: e.timeStamp, x: e.clientX, y: e.clientY };
           setPressing(true);
@@ -188,11 +178,6 @@ export function Player({ className }: { className: string }) {
       <p className={s.quiet} aria-live="polite">{story.title}, {i + 1} of {list.length}</p>
       {before && <button className={`${s.step} ${s.back}`} onClick={() => go(before)}>Back</button>}
       {before && after && <button className={`${s.step} ${s.next}`} onClick={() => go(after)}>Next</button>}
-
-      {/* For choosing how the words move. Only in development. */}
-      {process.env.NODE_ENV === "development" && (
-        <nav className={m.pick} aria-label="Movement">{(Object.keys(moves) as Move[]).map((x) => <button key={x} aria-pressed={x === move} onClick={() => { dispatch({ type: "settle" }); setMove(x); }}>{moves[x]}</button>)}</nav>
-      )}
 
       <dialog ref={menu} className={s.menu} aria-label="All stories" onClose={() => setPaused(false)} onClick={(e) => e.target === e.currentTarget && menu.current?.close()}>
         <div>

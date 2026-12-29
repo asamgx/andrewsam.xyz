@@ -5,7 +5,6 @@ import { me } from "@/content/me";
 import { activeDays, languages, stars } from "@/content/numbers";
 import { built, courses, say } from "@/content/unwrapped";
 import type { Props } from "./stories";
-import { Big } from "./big";
 import s from "./more.module.css";
 
 const late = (i: number) => ({ animationDelay: `${350 + i * 90}ms` });
@@ -13,7 +12,7 @@ const late = (i: number) => ({ animationDelay: `${350 + i * 90}ms` });
 export function Hello() {
   return (
     <div className={s.story}>
-      <h2><Big>{say.hello.title}</Big></h2>
+      <h2>{say.hello.title}</h2>
       {say.hello.text.map((t) => <p key={t}>{t}</p>)}
     </div>
   );
@@ -22,7 +21,7 @@ export function Hello() {
 export function Streak() {
   return (
     <div className={s.story}>
-      <h2 className={s.number}><Big>{`${activeDays}`}</Big></h2>
+      <h2 className={s.number}>{activeDays}</h2>
       <p>{say.streak}</p>
     </div>
   );
@@ -43,7 +42,7 @@ export function Languages() {
 export function Stars() {
   return (
     <div className={s.story}>
-      <h2 className={s.number}><Big>{`${stars}`}</Big></h2>
+      <h2 className={s.number}>{stars}</h2>
       <p>{say.stars} <a href="https://github.com/asamgx/andrewsam.xyz">Star it anyway</a></p>
     </div>
   );
@@ -52,7 +51,7 @@ export function Stars() {
 export function Voice() {
   return (
     <div className={`${s.story} ${s.apart}`}>
-      <h2><Big>{say.voice.title}</Big></h2>
+      <h2>{say.voice.title}</h2>
       <p>{say.voice.text} <a href={say.voice.href}>See how it works</a></p>
     </div>
   );
@@ -78,7 +77,7 @@ export function Built({ use }: Props) {
 export function School() {
   return (
     <div className={s.story}>
-      <h2><Big>{say.school.title}</Big></h2>
+      <h2>{say.school.title}</h2>
       <p>{say.school.text}</p>
       <p>Then came the courses: {courses.join("; ")}.</p>
     </div>
@@ -88,7 +87,7 @@ export function School() {
 export function Now() {
   return (
     <div className={`${s.story} ${s.apart}`}>
-      <h2><Big>{me.now.line}</Big></h2>
+      <h2>{me.now.line}</h2>
       <p>{say.now}</p>
     </div>
   );

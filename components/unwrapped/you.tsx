@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { Pyramid } from "@/components/site/pyramid";
 import type { Visit } from "./data";
 import { Glow, type View } from "./glow";
-import { Big } from "./big";
 import s from "./stories.module.css";
 
 function read(v: Visit) {
@@ -96,7 +95,7 @@ export function You({ visit }: { visit: Visit }) {
   return (
     <div className={s.you}>
       <div className={s.copy}>
-        <h2><Big>Enough about me. Here’s you.</Big></h2>
+        <h2>Enough about me. Here&apos;s you.</h2>
         <button className={s.button} onClick={save}>Save your card</button>
         <p>Made in your browser. Nothing was sent or stored.</p>
       </div>

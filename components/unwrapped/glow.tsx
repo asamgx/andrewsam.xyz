@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Move } from "./moves";
 
 /** shape, x, y, size, strength, how far the land sinks behind the text */
 export type View = readonly [shape: number, x: number, y: number, size: number, strength: number, clear: number];
@@ -10,7 +9,7 @@ const vertex = "attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }
 
 const fragment = `
 precision highp float;
-uniform vec2 R; uniform float T, M, S, K; uniform vec2 P;
+uniform vec2 R; uniform float T, M, S; uniform vec2 P;
 uniform float VA[6]; uniform float VB[6]; uniform float D[24]; uniform vec3 C[5];
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -53,7 +52,7 @@ vec2 height(float shape, vec2 p, vec2 uv) {
 vec4 scene(float v[6], vec2 uv) {
   bool clock = v[0] > 2.5 && v[0] < 3.5;
   vec2 middle = clock && R.x < R.y ? vec2(.5, .427) : vec2(v[1], v[2]);
-  vec2 p = (uv - middle) * R / min(R.x, R.y) / v[3] / K;
+  vec2 p = (uv - middle) * R / min(R.x, R.y) / v[3];
   vec2 far = (uv - P) * R / min(R.x, R.y);
   p -= normalize(far + 1e-4) * .07 * exp(-dot(far, far) * 9.);
   // The land sinks where the words are. On phones a negative value sinks the bottom, not the top.
@@ -98,10 +97,10 @@ function build(gl: WebGLRenderingContext) {
 }
 
 /** Glowing contour maps. When `view` changes, one landscape melts into the next. */
-export function Glow({ view, data, seed = 0, paused = false, move = "now", className }: { view: View; data?: readonly number[]; seed?: number; paused?: boolean; move?: Move; className?: string }) {
+export function Glow({ view, data, seed = 0, paused = false, className }: { view: View; data?: readonly number[]; seed?: number; paused?: boolean; className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const want = useRef({ view, data, seed, paused, move });
-  useEffect(() => { want.current = { view, data, seed, paused, move }; });
+  const want = useRef({ view, data, seed, paused });
+  useEffect(() => { want.current = { view, data, seed, paused }; });
 
   useEffect(() => {
     const el = canvas.current;
@@ -110,7 +109,7 @@ export function Glow({ view, data, seed = 0, paused = false, move = "now", class
     const program = gl && build(gl);
     if (!el || !gl || !program) return;
     const u = (name: string) => gl.getUniformLocation(program, name);
-    const at = { R: u("R"), T: u("T"), M: u("M"), S: u("S"), K: u("K"), P: u("P"), VA: u("VA"), VB: u("VB"), D: u("D"), C: u("C") };
+    const at = { R: u("R"), T: u("T"), M: u("M"), S: u("S"), P: u("P"), VA: u("VA"), VB: u("VB"), D: u("D"), C: u("C") };
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pointer = [2, 2], eased = [2, 2];
     let from = want.current.view, to = from, morph = 1, time = 12, last = 0, frame = 0, tick = 0;
@@ -129,14 +128,7 @@ export function Glow({ view, data, seed = 0, paused = false, move = "now", class
       const w = want.current;
       if (w.view !== to) { from = to; to = w.view; morph = still ? 1 : 0; }
       if (!still && !(w.paused && morph === 1)) time += dt;
-      morph = Math.min(1, morph + dt / (w.move === "now" ? 1.1 : 0.75));
-      // The land answers the words: it jumps with the beat, wobbles like rubber or rushes past.
-      const left = 1 - morph;
-      const beat = Math.exp(-((time * 1.87) % 1) * 5);
-      const zoom = still || w.move === "now" ? 1
-        : w.move === "beat" ? 1 + 0.45 * left ** 3 + 0.05 * beat
-        : w.move === "rubber" ? 1 + 0.3 * left * Math.cos(left * 16)
-        : 1 - 0.72 * left ** 3;
+      morph = Math.min(1, morph + dt / 1.1);
       if (tick++ % 15 === 0) {
         const css = getComputedStyle(el);
         goal = ["--page", "--g1", "--g2", "--g3", "--g4"].flatMap((v) => rgb(css.getPropertyValue(v)));
@@ -154,7 +146,6 @@ export function Glow({ view, data, seed = 0, paused = false, move = "now", class
       gl.uniform1f(at.T, time);
       gl.uniform1f(at.M, morph * morph * (3 - 2 * morph));
       gl.uniform1f(at.S, w.seed);
-      gl.uniform1f(at.K, zoom);
       gl.uniform2f(at.P, eased[0], eased[1]);
       gl.uniform1fv(at.VA, from);
       gl.uniform1fv(at.VB, to);

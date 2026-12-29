@@ -2,9 +2,7 @@
 .worlds { --hero: #ffc936; --name: #16141f; --pulse: #ff5b3a; --on-pulse: #16141f; --watch: #f6a9c0; --on-watch: #16141f; --disk: #12805a; --on-disk: #eafbe9; position: fixed; inset: 0; overflow: hidden; user-select: none; cursor: pointer; }
 .worlds > div { position: absolute; inset: 0; overflow: hidden; }
 .pick { position: absolute; z-index: 20; left: 50%; translate: -50% 0; bottom: 14px; display: flex; align-items: center; gap: 4px; background: #fff; color: #1b1b2e; padding: 5px; border-radius: 99px; box-shadow: 0 4px 20px #0005; cursor: default; }
-.pick :is(button, span) { font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 99px; white-space: nowrap; }
-.pick button { cursor: pointer; }
-.pick button[aria-pressed="true"] { background: #1b1b2e; color: #fff; }
+.pick span { font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 99px; white-space: nowrap; }
 
 .words { position: absolute; z-index: 6; left: 2.6vw; top: 0; bottom: 0; width: 40vw; display: flex; flex-direction: column; justify-content: center; gap: 3vh; pointer-events: none; }
 .words h2 { font-family: var(--wide); font-weight: 850; font-stretch: 108%; letter-spacing: -.055em; line-height: .9; font-size: min(6.5vw, 13vh); animation: up .7s .15s cubic-bezier(.2, .9, .2, 1) backwards; }
@@ -13,27 +11,9 @@
 [data-scene="year"] .words h2 { font-size: min(13vw, 24vh); }
 [data-scene="hour"] .words h2 { font-size: min(10.5vw, 22vh); white-space: nowrap; }
 @keyframes up { from { opacity: 0; translate: 0 34px; } }
-.area { position: absolute; z-index: 5; left: 43vw; top: 10vh; width: 54.5vw; height: 76vh; container-type: size; pointer-events: none; }
-.names { position: absolute; z-index: 5; left: 2.6vw; right: 2.6vw; bottom: 88px; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; text-align: center; font-size: 15px; font-weight: 700; }
 .you { position: absolute; inset: 3% auto 3% 50%; translate: -50% 0; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: space-between; padding: 7cqmin; font-size: 3.6cqmin; animation: up .8s .5s backwards; }
 .you h3 { font-family: var(--wide); font-weight: 850; font-stretch: 108%; letter-spacing: -.055em; line-height: .9; font-size: 13cqmin; }
 .you dl div { display: flex; justify-content: space-between; border-top: 2px solid; padding: 2cqmin 0; } .you dd { font-weight: 800; }
-
-.dots { background: var(--night); color: var(--moon); }
-.dots canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.dots .you { background: color-mix(in srgb, var(--night) 88%, var(--moon)); border-radius: 14px; }
-.note { position: absolute; z-index: 5; left: 2.6vw; bottom: 26px; font-size: 16px; font-weight: 600; }
-.label { position: absolute; translate: -50% 10px; text-align: center; font-size: 24px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; animation: up .6s .9s backwards; }
-.label small { display: block; font-size: 15px; font-weight: 500; letter-spacing: 0; }
-.clock { position: absolute; inset: 0; font-size: 15px; text-align: center; animation: up .6s .9s backwards; }
-.clock i { position: absolute; font-style: normal; } .clock i:nth-of-type(1) { left: calc(50% + 50cqmin); top: 48%; } .clock i:nth-of-type(2) { left: 0; right: 0; bottom: -4px; } .clock i:nth-of-type(3) { right: calc(50% + 50cqmin); top: 48%; }
-
-.paper { transition: background .7s, color .4s; }
-.paper > i { position: absolute; left: 0; top: 0; transition: transform .8s cubic-bezier(.3, 1.35, .4, 1), width .8s cubic-bezier(.3, 1.2, .4, 1), height .8s cubic-bezier(.3, 1.2, .4, 1), clip-path .7s, background .6s; }
-.rows { position: absolute; inset: 0; display: grid; grid-auto-rows: 1fr; font-family: var(--wide); font-weight: 850; letter-spacing: -.05em; font-size: min(4vw, 8vh); color: #1b1b2e; animation: up .6s .6s backwards; }
-.rows li { display: flex; align-items: center; gap: .4em; padding-left: 22px; white-space: nowrap; } .rows small { font-size: 18px; letter-spacing: 0; }
-.rows li:nth-child(n + 3) { color: var(--on-disk); padding-left: 47%; }
-.paper[data-scene="you"] .area { z-index: 2; } .paper .you { background: #fff; color: #1b1b2e; justify-content: flex-end; } .paper .you h3 { margin-bottom: 3cqmin; font-size: 9cqmin; white-space: nowrap; }
 
 .cards { transition: background .7s; }
 .table { position: absolute; left: 41vw; right: 0; top: 0; bottom: 0; perspective: 1400px; }
@@ -69,11 +49,8 @@
 .power { margin-top: auto; font-family: var(--wide); font-weight: 850; font-size: 40cqi; letter-spacing: -.06em; line-height: .8; } .power small { display: block; font-size: 15px; letter-spacing: 0; margin-top: 10px; }
 
 @media (max-width: 760px) {
-  .pick :is(button, span) { padding: 8px 10px; font-size: 14px; }
+  .pick span { padding: 8px 10px; font-size: 14px; }
   .words { left: 18px; right: 18px; width: auto !important; bottom: auto; padding-top: 34px !important; gap: 14px; } .words h2, [data-scene] .words h2 { font-size: 13.5vw; } [data-scene="year"] .words h2 { font-size: 23vw; } [data-scene="hour"] .words h2 { font-size: 21vw; } .words p { font-size: 17px; }
-  .area { left: 18px; right: 18px; width: auto; top: 40vh; height: 44vh; } .names { left: 18px; right: 18px; bottom: 104px; font-size: 10px; } .note { left: 18px; bottom: 74px; font-size: 14px; }
-  .label { font-size: 16px; } .label small { font-size: 12px; } .clock i:nth-of-type(1) { left: auto; right: 0; } .clock i:nth-of-type(3) { right: auto; left: 0; }
-  .rows { font-size: 7.4vw; } .rows li { padding-left: 12px; } .rows li:nth-child(n + 3) { padding-left: 50%; } .rows small { font-size: 14px; }
   .table { left: 0; top: 32vh; } .slot, .pack { --h: min(52vh, 118vw); } .fan { --h: 27vh; top: 40%; } .hand { rotate: calc((var(--i) - 2) * 11deg); } .face { padding: 12px; border-width: 7px; } .face dl { font-size: 14px; } .face dl div { padding: 5px 0; }
 }
 @media (prefers-reduced-motion: reduce) { .worlds * { animation: none !important; transition: none !important; } }

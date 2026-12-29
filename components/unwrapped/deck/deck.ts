@@ -1,4 +1,4 @@
-import { months, stars, top, total, weekdays } from "@/content/numbers";
+import { hours, months, stars, top, total, weekdays } from "@/content/numbers";
 import { busiest, peak, say } from "@/content/unwrapped";
 import { projects } from "@/content/projects";
 
@@ -19,10 +19,10 @@ const day = Object.fromEntries(weekdays);
 export const deck: CardInfo[] = [
   { id: "year", title: total.toLocaleString("en"), kind: "The year", text: say.year, facts: [["Best", month(Math.max)], ["Quietest", month(Math.min)]], rarity: "Common", finish: "gloss", back: "#ff5b3a", ink: "#16141f" },
   { id: "day", title: busiest, kind: "Busiest day", text: "My busiest day of the week. Sunday is for the sun.", facts: [[busiest, `${day[busiest]}`], ["Sunday", `${day.Sunday}`]], rarity: "Common", finish: "gloss", back: "#eafbe9", ink: "#0b4c36" },
-  { id: "hour", title: peak, kind: "Peak hour", text: `Is my peak hour for open source. Nobody books a meeting at ${peak}.`, facts: [["Glows", "In the dark"]], rarity: "Rare", finish: "glow", back: "#1b1b2e", ink: "#e9dcff" },
+  { id: "hour", title: peak, kind: "Peak hour", text: `Is my peak hour for open source. Nobody books a meeting at ${peak}.`, facts: [["Commits at that hour", `${Math.max(...hours)}`]], rarity: "Rare", finish: "glow", back: "#1b1b2e", ink: "#e9dcff" },
   { id: "stars", title: `${stars} stars`, kind: "Most starred", text: "On my old website. So naturally, I deleted it and started again.", facts: [["Drawn with", `${stars} stars`]], rarity: "Rare", finish: "ice", back: "#f6a9c0", ink: "#16141f" },
   { id: "dotfiles", title: "dotfiles", kind: "Top project", text: say.top, facts: [["Commits", commits("dotfiles")], ["Rank", "1"]], rarity: "Common", finish: "gloss", back: "#12805a", ink: "#eafbe9" },
-  { id: "simroll", title: "Simroll", kind: "Project", text: `${line("simroll")}.`, facts: [["Commits", commits("Simroll")], ["Tilt it", "Six films"]], rarity: "Rare", finish: "gloss", back: "#2a6fb0", ink: "#ffffff" },
+  { id: "simroll", title: "Simroll", kind: "Project", text: `${line("simroll")}.`, facts: [["Commits", commits("Simroll")], ["On this card", "Six films"]], rarity: "Rare", finish: "gloss", back: "#2a6fb0", ink: "#ffffff" },
   { id: "snitchy", title: "Snitchy", kind: "Project", text: line("snitchy"), facts: [["Commits", commits("Snitchy")], ["Sudo", "Never"]], rarity: "Rare", finish: "holo", back: "#1b1b2e", ink: "#c9aaf8" },
   { id: "wtfsiw", title: "wtfsiw", kind: "Project", text: line("wtfsiw"), facts: [["Kind", "Terminal"], ["Popcorn", "Not included"]], rarity: "Common", finish: "gloss", back: "#f6a9c0", ink: "#16141f" },
   { id: "storix", title: "Storix", kind: "Project", text: `${line("storix")}.`, facts: [["Commits", commits("Storix")], ["Rank", "2"]], rarity: "Common", finish: "ice", back: "#eafbe9", ink: "#0b4c36" },
