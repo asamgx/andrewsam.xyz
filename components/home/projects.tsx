@@ -38,7 +38,7 @@ export function Brew() {
       <ul>{packages.map((p) => <li key={p}>{p}</li>)}</ul>
       <button onClick={() => setSynced(!synced)}>{synced ? "Undo" : "Sync"}</button>
       <ul data-synced={synced}>
-        {packages.map((p, i) => <li key={p} data-new={i % 2 === 1 || i === 4} style={{ transitionDelay: `${i * 50}ms` }}>{p}</li>)}
+        {packages.map((p, i) => <li key={p} data-new={i % 2 === 1 || i === 4} aria-hidden={!synced && (i % 2 === 1 || i === 4)} style={{ transitionDelay: `${i * 50}ms` }}>{p}</li>)}
       </ul>
     </div>
   );

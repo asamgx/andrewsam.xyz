@@ -11,7 +11,7 @@
 .stamp[data-verdict="guilty"] { background: var(--pulse); color: var(--on-pulse); }
 .copy { background: var(--pick); color: var(--on-pick); font-size: 18px; font-weight: 700; letter-spacing: -.02em; padding: 13px 20px; border-radius: 7px; cursor: pointer; margin-top: 14px; }
 
-.box { position: relative; z-index: 3; display: grid; gap: 14px; }
+.box { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .box form { display: flex; gap: 8px; }
 .box input { flex: 1; min-width: 0; background: #fff; color: #1b1b2e; font-size: 20px; font-weight: 600; letter-spacing: -.02em; padding: 16px 20px; border-radius: 16px; }
 .box input::placeholder { color: #1b1b2e; opacity: .62; }
@@ -42,6 +42,7 @@
 @media (max-width: 760px) {
   .hints { flex-wrap: nowrap; overflow-x: auto; margin-inline: -18px; padding-inline: 18px; scrollbar-width: none; }
   .hints button { flex: none; }
+  .box input { font-size: 17px; padding: 16px 14px; }
   .box form button { min-width: 72px; padding: 0 16px; }
   .ask { padding: 90px 18px 84px; }
   .dial { width: 34vw; right: 18px; top: 80px; }

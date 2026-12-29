@@ -33,8 +33,8 @@
 .tag { margin-left: 14px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .suspects { background: var(--pulse); color: var(--on-pulse); padding: 22px; line-height: 1.3; }
 .suspects figcaption { font-size: 18px; font-weight: 600; margin-bottom: 14px; }
-.suspects button { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: baseline; width: 100%; padding: 15px 16px; margin-top: 5px; text-align: left; cursor: pointer; overflow: hidden; background: color-mix(in srgb, var(--on-pulse) 12%, transparent); }
-.suspects i { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--on-pulse) 17%, transparent); }
+.suspects button { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: baseline; width: 100%; padding: 15px 16px; margin-top: 5px; text-align: left; cursor: pointer; overflow: hidden; background: color-mix(in srgb, var(--on-pulse) 6%, transparent); }
+.suspects i { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--on-pulse) 9%, transparent); }
 .suspects :is(strong, span, em) { position: relative; }
 .suspects strong { font-size: 25px; font-weight: 800; letter-spacing: -.035em; }
 .suspects em { grid-column: 1 / -1; font-style: normal; font-size: 18px; animation: show .3s; }
@@ -61,7 +61,7 @@
 
 .post[data-style="loud"] header { position: relative; min-height: 100dvh; overflow: hidden; background: var(--hero); color: var(--text); padding: 100px 2.6vw 90px; display: flex; flex-direction: column; justify-content: space-between; }
 .post[data-style="loud"] h1 { color: var(--name); font-size: min(11.4vw, 21vh); line-height: .86; max-width: 8.2em; margin-left: -.04em; position: relative; z-index: 1; }
-.post[data-style="loud"] header p { font-size: 20px; font-weight: 600; }
+.post[data-style="loud"] header p { position: relative; z-index: 1; font-size: 20px; font-weight: 600; }
 .post[data-style="loud"] header img { position: absolute; right: 0; bottom: 0; width: auto; height: 50vh; image-rendering: pixelated; }
 .post[data-style="loud"] .body { padding: 13vh 0 140px; font-size: 21px; }
 .post[data-style="loud"] .body > * { width: min(690px, 100% - 36px); margin-inline: auto; }

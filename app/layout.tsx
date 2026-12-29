@@ -9,12 +9,15 @@ import "./globals.css";
 import "./palettes.css";
 import "@/components/unwrapped/glow.css";
 
+// Only blog posts use these two, so other pages do not load them.
 const geistSans = Geist({
+  preload: false,
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
 const geistMono = Geist_Mono({
+  preload: false,
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });

@@ -53,8 +53,8 @@
   .poster h1 { width: fit-content; font-size: 25vw; }
   .line { font-size: 7.4vw; }
   .picture { max-width: calc(100% - 36px); right: 18px; max-height: 34vh; }
-  .bird { height: auto; width: 88vw; bottom: 84px; }
-  .actions { left: 18px; bottom: auto; top: 46vh; }
+  .bird { height: auto; width: min(88vw, 46vh); }
+  .actions, .poster > header[data-photo="true"] .actions { position: relative; z-index: 1; left: 0; bottom: 0; margin-top: 22px; flex-wrap: wrap; gap: 14px 22px; }
   .why, .facts { padding: 90px 18px; }
   .why dl { grid-template-columns: 1fr; gap: 28px; margin-top: 60px; }
   .stage { padding: 80px 18px 0; }

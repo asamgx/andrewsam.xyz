@@ -9,4 +9,4 @@
 .posts > :only-child { grid-column: 1 / -1; }
 .none { font-size: 24px; padding: 6vh 0; }
 .none button { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; }
-@media (max-width: 760px) { .posts { grid-template-columns: minmax(0, 1fr); } .find input { flex-basis: 100%; max-width: none; } }
+@media (max-width: 760px) { .posts { grid-template-columns: minmax(0, 1fr); } .find input { flex-basis: 100%; min-width: 0; max-width: none; } }
