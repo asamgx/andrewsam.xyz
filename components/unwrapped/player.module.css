@@ -51,3 +51,17 @@
 :global([data-look="glow"]) .layer[inert] { opacity: 0; animation: leave .25s both; }
 @keyframes arrive { from { opacity: 0; } }
 @keyframes leave { from { opacity: 1; } }
+
+/* On phones the stories slide up and down, starting from where the finger let go. */
+@media (pointer: coarse) {
+  .player { overscroll-behavior: none; }
+  .stage[data-way] .layer:not([data-first="true"]) { mask: none; animation: from-below .5s cubic-bezier(.2, .8, .2, 1); }
+  .stage[data-way="down"] .layer:not([data-first="true"]) { animation-name: from-above; }
+  .stage[data-way] .layer[inert][inert] { opacity: 1; animation: to-above .5s cubic-bezier(.2, .8, .2, 1) both; }
+  .stage[data-way="down"] .layer[inert][inert] { animation-name: to-below; }
+}
+@keyframes from-below { from { translate: 0 100%; } }
+@keyframes from-above { from { translate: 0 -100%; } }
+@keyframes to-above { from { translate: 0 var(--let-go, 0px); } to { translate: 0 -100%; } }
+@keyframes to-below { from { translate: 0 var(--let-go, 0px); } to { translate: 0 100%; } }
+@media (pointer: coarse) and (prefers-reduced-motion: reduce) { .stage[data-way] .layer, .stage[data-way] .layer[inert][inert] { animation: none; } .stage[data-way] .layer[inert][inert] { visibility: hidden; } }

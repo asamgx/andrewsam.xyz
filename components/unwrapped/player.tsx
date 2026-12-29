@@ -7,6 +7,7 @@ import { hours, months } from "@/content/numbers";
 import { stories, type StoryId, type Visit } from "./data";
 import { Glow } from "./glow";
 import { Story } from "./stories";
+import { useSwipe } from "./swipe";
 import s from "./player.module.css";
 
 type State = {
@@ -97,6 +98,28 @@ export function Player({ className }: { className: string }) {
     return () => removeEventListener("keydown", onKey);
   });
 
+  // On a phone the stories go up and down with the finger. CSS takes over from where it let go.
+  const stage = useRef<HTMLDivElement>(null);
+  const [came] = state.layers;
+  const way = stories.findIndex((x) => x.id === came.story) > stories.findIndex((x) => x.id === now.story) ? "down" : "up";
+  const drag = (px: number, settling: boolean) => {
+    const layer = stage.current?.querySelector<HTMLElement>("section:not([inert])");
+    if (!layer) return;
+    layer.style.transition = settling ? "translate .3s cubic-bezier(.2, .8, .2, 1)" : "none";
+    layer.style.translate = `0 ${px}px`;
+    layer.style.setProperty("--let-go", `${px}px`);
+  };
+  const dragged = useRef(0);
+  const swipe = useSwipe({
+    move: (px) => { dragged.current = (px < 0 ? after : before) ? px : px * 0.2; drag(dragged.current, false); },
+    end: (by) => {
+      setPressing(false);
+      const to = by > 0 ? after : by < 0 ? before : undefined;
+      if (to) go(to);
+      else drag(0, true);
+    },
+  });
+
   const stopped = paused || pressing;
 
   return (
@@ -114,7 +137,10 @@ export function Player({ className }: { className: string }) {
     >
       {glow && <Glow className={s.glow} view={story.glow} data={heights[story.id]} paused={paused} />}
       <div
+        ref={stage}
         className={s.stage}
+        data-way={way}
+        {...swipe}
         onPointerDown={(e) => {
           press.current = { at: e.timeStamp, x: e.clientX, y: e.clientY };
           setPressing(true);
@@ -123,12 +149,13 @@ export function Player({ className }: { className: string }) {
         onPointerCancel={() => setPressing(false)}
         onPointerLeave={() => setPressing(false)}
         onTouchEnd={(e) => {
+          swipe.onTouchEnd(e);
           const dx = e.changedTouches[0].clientX - press.current.x;
-          if (Math.abs(dx) > 50) go(dx < 0 ? after : before);
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - press.current.y)) go(dx < 0 ? after : before);
         }}
         onClick={(e) => {
           const held = e.timeStamp - press.current.at > 350;
-          const moved = Math.abs(e.clientX - press.current.x) > 12;
+          const moved = Math.hypot(e.clientX - press.current.x, e.clientY - press.current.y) > 12;
           if (held || moved || (e.target as Element).closest("button, a")) return;
           go(e.clientX < innerWidth * 0.3 ? before : after);
         }}

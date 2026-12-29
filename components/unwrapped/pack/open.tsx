@@ -6,6 +6,7 @@ import { settings } from "@/content/settings";
 import { useClose } from "../door";
 import { PhotoCard } from "../deck/photo";
 import { shot } from "../deck/shots";
+import { byFinger, useSwipe } from "../swipe";
 import { looks, packDesign, themeOf, type Look } from "./look";
 import s from "./pack.module.css";
 
@@ -20,16 +21,19 @@ function load(stage: StageHandle, view: View) {
   });
 }
 
+/** How high the screen is in pack widths, and how far above its middle the cards sit. */
+const HIGH = PACK / FIT, REST = HIGH * 0.035;
+
 /** Where every card belongs in a view, for a screen of this size. Distances are in pack widths. */
 function arrange(stage: StageHandle, view: View, box: HTMLElement) {
   if (view.name === "sealed") return;
-  const high = PACK / FIT, across = (high * box.clientWidth) / box.clientHeight, cards = stage.cards, n = cards.length;
-  const big = Math.min((high * 0.8) / TALL, (across * 0.88) / CARD), y = high * 0.035;
+  const high = HIGH, across = (high * box.clientWidth) / box.clientHeight, cards = stage.cards, n = cards.length;
+  const big = Math.min((high * 0.8) / TALL, (across * 0.88) / CARD), y = REST, up = byFinger();
   const middle = { x: 0, y, z: 0, rotX: 0, rotZ: 0, scale: big, inPack: 0 };
   if (view.name === "stack") {
     cards.forEach((card, i) => {
       const left = i - view.at;
-      if (left < 0) void card.to({ ...middle, x: -across / 2 - CARD * big, y: y + 0.2, rotY: 2 * HALF, rotZ: 0.5 }, { stiffness: 60, order: 100 + i });
+      if (left < 0) void card.to({ ...middle, ...(up ? { y: y + high, rotZ: 0.05 } : { x: -across / 2 - CARD * big, y: y + 0.2, rotZ: 0.5 }), rotY: 2 * HALF }, { stiffness: 60, order: 100 + i });
       // The deck waits face down. A card turns over when it is its turn.
       else if (left === 0) void card.to({ ...middle, rotY: 2 * HALF }, { stiffness: 62, damping: 11, delay: 140, order: 60 });
       else void card.to({ ...middle, rotY: HALF, x: Math.min(left, 5) * 0.008, y: y - Math.min(left, 5) * 0.008, rotZ: left % 2 ? -0.012 : 0.014 }, { stiffness: 120, order: 50 - left });
@@ -85,6 +89,25 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
   // Next.js keeps this page alive after someone leaves. Put a new pack on the table, so it opens from the start.
   const [round, setRound] = useState(0);
   useLayoutEffect(() => () => { setView({ name: "sealed" }); setRound((n) => n + 1); }, []);
+  // On a phone the cards go up and down with the finger, like stories.
+  const swipe = useSwipe({
+    move: (px) => {
+      const cards = stage.current?.cards;
+      if (!cards || !box.current || view.name === "sealed") return;
+      const by = (-px / box.current.clientHeight) * HIGH, quick = { stiffness: 1400 };
+      if (view.name === "all") return void (view.held !== null && cards[view.held].to({ y: REST + by }, quick));
+      // Down brings the card before back from the top. There is nothing before the first.
+      const before = cards[view.at - 1];
+      // It waits right above the edge of the screen, so it shows as soon as the finger moves.
+      if (before) void before.to({ y: HIGH / 2 + (TALL * before.pose.scale) / 2 + Math.min(by, 0) }, quick);
+      void cards[view.at].to({ y: REST + (by > 0 ? by : before ? 0 : by * 0.2) }, quick);
+    },
+    end: (by) => {
+      if (by && view.name === "all" && view.held === null) { if (by < 0) show({ name: "stack", at: shot.length - 1 }); }
+      else if (by && view.name !== "sealed") step(by);
+      else show(view);
+    },
+  });
   const again = () => { setView({ name: "sealed" }); stage.current?.reset(); pack(); };
 
   useEffect(() => {
@@ -107,7 +130,7 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
 
   if (plain) return <main className={`${s.plain} ${className}`}><button className={s.close} onClick={close}>Close</button>{shot.map((card) => <div key={card.id}><PhotoCard card={card} layout="full" /></div>)}</main>;
   return (
-    <main ref={box} className={`${s.table} ${className}`} style={{ "--table": current ? `color-mix(in oklab, ${current.table ?? current.back} 38%, ${look === "night" ? "#17151c" : "#fff"})` : page, "--on": ink } as React.CSSProperties}
+    <main ref={box} {...swipe} data-view={view.name} className={`${s.table} ${className}`} style={{ "--table": current ? `color-mix(in oklab, ${current.table ?? current.back} 38%, ${look === "night" ? "#17151c" : "#fff"})` : page, "--on": ink } as React.CSSProperties}
       onClick={(e) => view.name === "all" && view.held !== null && !(e.target as HTMLElement).closest("button") && show({ name: "all", held: null, turned: false })}>
       <h1 className={s.hidden}>Andrew, unwrapped {year}</h1>
       {ready && (
@@ -126,11 +149,12 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
           ))}
         </Stage>
       )}
+      {view.name === "stack" && <div className={s.progress} aria-hidden>{shot.map((card, i) => <i key={card.id} data-on={i <= view.at} />)}</div>}
       <p className={s.hidden} aria-live="polite">{current ? `${current.title}. ${current.text}` : ""}</p>
       <button className={s.close} onClick={close}>Close</button>
       <nav className={s.bar}>
         {view.name === "sealed" && (Object.keys(looks) as Look[]).map((x) => <button key={x} aria-pressed={x === look} onClick={() => setLook(x)}><i style={{ background: looks[x].chip }} /><span>{looks[x].name}</span></button>)}
-        {view.name === "stack" && <button ref={next} data-main onClick={() => step(1)}>{view.at + 1 < shot.length ? "Next card" : "See them all"}</button>}
+        {view.name === "stack" && <button ref={next} data-main onClick={() => step(1)}>{view.at + 1 < shot.length ? <><span className={s.mouse}>Next card</span><span className={s.finger}>Swipe up</span></> : "See them all"}</button>}
         {view.name === "all" && (view.held === null ? <button onClick={again}>Open another pack</button> : <button onClick={() => show({ name: "all", held: null, turned: false })}>Put it back</button>)}
       </nav>
     </main>
