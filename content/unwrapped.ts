@@ -1,6 +1,11 @@
 import type { StoryId } from "@/components/unwrapped/data";
 import { activeDays, commitsIn, daysInYear, hours, months, rankOf, stars, streak, total, weekdays, year } from "./numbers";
 
+// The flag: what /unwrapped shows to everyone. "stories" is the first version, "pack" is the card pack.
+// While testing, both are always at /unwrapped/stories and /unwrapped/pack, with a small switch between them.
+export type Version = "stories" | "pack";
+export const version = "stories" as Version;
+
 // Worked out from the numbers, so the text stays right when they are updated.
 const december = Math.round((months[months.length - 1][1] / total) * 100);
 const clock = (h: number) => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;

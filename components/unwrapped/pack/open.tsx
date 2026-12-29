@@ -1,7 +1,8 @@
 "use client";
 
 import { rise, stack, Stage, StageCard, type StageHandle } from "foilpack";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useClose } from "../door";
 import { PhotoCard } from "../deck/photo";
 import { shot } from "../deck/shots";
 import { looks, packDesign, themeOf, type Look } from "./look";
@@ -79,6 +80,10 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
     if (view.name === "stack") step(1);
     else if (view.name === "all") show(view.held === i ? { ...view, turned: !view.turned } : { name: "all", held: i, turned: false });
   };
+  const close = useClose();
+  // Next.js keeps this page alive after someone leaves. Put a new pack on the table, so it opens from the start.
+  const [round, setRound] = useState(0);
+  useLayoutEffect(() => () => { setView({ name: "sealed" }); setRound((n) => n + 1); }, []);
   const again = () => { setView({ name: "sealed" }); stage.current?.reset(); pack(); };
 
   useEffect(() => {
@@ -86,7 +91,7 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
     const key = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
-      if (e.key === "Escape" && view.name === "all") show({ name: "all", held: null, turned: false });
+      if (e.key === "Escape") { if (view.name === "all" && view.held !== null) show({ name: "all", held: null, turned: false }); else close(); }
     };
     addEventListener("resize", size);
     addEventListener("keydown", key);
@@ -99,13 +104,13 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
   const current = view.name === "stack" ? shot[view.at] : view.name === "all" && view.held !== null ? shot[view.held] : null;
   const { page, ink } = looks[look];
 
-  if (plain) return <main className={`${s.plain} ${className}`}>{shot.map((card) => <div key={card.id}><PhotoCard card={card} layout="full" /></div>)}</main>;
+  if (plain) return <main className={`${s.plain} ${className}`}><button className={s.close} onClick={close}>Close</button>{shot.map((card) => <div key={card.id}><PhotoCard card={card} layout="full" /></div>)}</main>;
   return (
     <main ref={box} className={`${s.table} ${className}`} style={{ "--table": current ? `color-mix(in oklab, ${current.table ?? current.back} 38%, ${look === "night" ? "#17151c" : "#fff"})` : page, "--on": ink } as React.CSSProperties}
       onClick={(e) => view.name === "all" && view.held !== null && !(e.target as HTMLElement).closest("button") && show({ name: "all", held: null, turned: false })}>
       <h1 className={s.hidden}>Andrew, unwrapped {year}</h1>
       {ready && (
-        <Stage ref={stage} theme={theme} design={design} fit={FIT} aspect={PACK} cardWidth={CARD} cardResolution={sharp} label="Tear the pack open" className={s.stage}
+        <Stage key={round} ref={stage} theme={theme} design={design} fit={FIT} aspect={PACK} cardWidth={CARD} cardResolution={sharp} label="Tear the pack open" className={s.stage}
           onContext={(ok) => setPlain(!ok)}
           onTearStart={() => view.name === "sealed" && pack()}
           onOpen={async () => {
@@ -121,6 +126,7 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
         </Stage>
       )}
       <p className={s.hidden} aria-live="polite">{current ? `${current.title}. ${current.text}` : ""}</p>
+      <button className={s.close} onClick={close}>Close</button>
       <nav className={s.bar}>
         {view.name === "sealed" && (Object.keys(looks) as Look[]).map((x) => <button key={x} aria-pressed={x === look} onClick={() => setLook(x)}><i style={{ background: looks[x].chip }} /><span>{looks[x].name}</span></button>)}
         {view.name === "stack" && <button ref={next} data-main onClick={() => step(1)}>{view.at + 1 < shot.length ? "Next card" : "See them all"}</button>}

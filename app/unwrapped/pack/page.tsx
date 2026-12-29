@@ -1,13 +1,8 @@
-import { Archivo, Rethink_Sans } from "next/font/google";
-import { notFound } from "next/navigation";
-import { OpenPack } from "@/components/unwrapped/pack/open";
-import { year } from "@/content/numbers";
+import { TestVersion } from "@/components/unwrapped/version";
 
-const sans = Rethink_Sans({ subsets: ["latin"] });
-const wide = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--wide" });
+export const metadata = { robots: { index: false } };
 
-/** The card pack. It is on previews, but not on the live site yet. */
+/** The card pack, whatever the flag says. It does not exist on the live site. */
 export default function Page() {
-  if (process.env.VERCEL_ENV === "production") notFound();
-  return <OpenPack year={year} className={`${sans.className} ${wide.variable}`} wide={wide.style.fontFamily} sans={sans.style.fontFamily} />;
+  return <TestVersion version="pack" />;
 }

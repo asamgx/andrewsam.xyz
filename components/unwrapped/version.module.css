@@ -1,0 +1,4 @@
+.switch { position: fixed; z-index: 5; display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: #16141f; color: #fff; font-size: 14px; font-weight: 500; }
+.switch a { padding: 7px 11px; border-radius: 9px; } .switch a[aria-current] { background: #fff; color: #16141f; } .switch a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.switch[data-on="stories"] { bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; }
+.switch[data-on="pack"] { top: 14px; left: 14px; }
