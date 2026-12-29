@@ -1,5 +1,5 @@
-import type { FrameDraw, Theme } from "foilpack";
-import { flagship, defineTheme } from "foilpack";
+import type { FrameDraw, Theme } from "@asamgx/foilpack";
+import { flagship, defineTheme } from "@asamgx/foilpack";
 import { mark } from "@/lib/logo";
 import { shot, type Shot } from "../deck/shots";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { rise, stack, Stage, StageCard, type StageHandle } from "foilpack";
+import { rise, stack, Stage, StageCard, type StageHandle } from "@asamgx/foilpack";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { settings } from "@/content/settings";
 import { useClose } from "../door";
