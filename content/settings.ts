@@ -9,12 +9,13 @@ export const settings: Settings = {
   repaint: true,
 
   // Pages and sections
-  unwrapped: true,
+  unwrapped: "pack",
   blog: true,
   activity: true,
 
   // Details
   pack: "sunflower",
+  look: "glow",
   resume: "timeline",
   ai: true,
 };
@@ -26,16 +27,19 @@ type Settings = {
   mode: "system" | "light" | "dark";
   /** Whether visitors can try other colors from the menu. */
   repaint: boolean;
-  /** The card pack at /unwrapped, and every link to it. */
-  unwrapped: boolean;
+  /** What /unwrapped shows: "pack" (the card pack), "stories" (the story show), or "off" to hide it everywhere. */
+  unwrapped: Version | "off";
   /** The blog. Even when true, it only appears once a post is published. */
   blog: boolean;
   /** The GitHub chart on the homepage, with the "Play my year" door. */
   activity: boolean;
   /** The color of the card pack people see first. */
   pack: "sunflower" | "night" | "tomato" | "green";
+  /** The background of the Unwrapped stories. */
+  look: "glow" | "flat";
   /** The resume view people see first. */
   resume: "big" | "timeline" | "paper";
   /** Smart search and the pigeon's own answers. Without it, normal search and the ready-made questions still work. */
   ai: boolean;
 };
+export type Version = "stories" | "pack";

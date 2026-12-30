@@ -23,7 +23,7 @@ const disk = [
 
 const packages = ["ripgrep", "ghostty", "fzf", "spotify", "neovim"];
 
-function Disk() {
+export function Disk() {
   return (
     <div className={s.disk}>
       {disk.map(([name, size]) => <div key={name} style={{ flexGrow: size }}><span>{name}</span></div>)}
@@ -31,7 +31,7 @@ function Disk() {
   );
 }
 
-function Brew() {
+export function Brew() {
   const [synced, setSynced] = useState(false);
   return (
     <div className={s.brew}>

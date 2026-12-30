@@ -10,7 +10,7 @@ import s from "./door.module.css";
 
 const home = "/";
 const show = "/unwrapped";
-const off = !settings.unwrapped;
+const off = settings.unwrapped === "off";
 
 const pyramid: View = [1, 0.72, 0.5, 1, 1, 0.5];
 const year: View = [2, 0.5, 0.5, 1, 1, 0];

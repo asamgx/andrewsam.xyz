@@ -13,11 +13,25 @@ const it = years[year];
 const name = (i: number) => ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i];
 const weekday = (i: number) => ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][i];
 
-export const { total, hours, stars } = it;
+export const { total, hours, activeDays, streak, stars } = it;
+export const daysInYear = it.days.length;
 export const months = it.months.map((n, i) => [name(i), n] as const);
 export const weekdays = it.weekdays.map((n, i) => [weekday(i), n] as const);
+/** Commits in public repos this year, by each repo's main language. */
+export const languages = Object.entries(it.languages).slice(0, 5) as [string, number][];
 
-// How a repo is called on the site, when that is not its own name.
-const names: Record<string, string> = { storix: "Storix", snitchy: "Snitchy", simroll: "Simroll", brewsync: "BrewSync", "wtfsiw-cli": "wtfsiw" };
-const commits = Object.entries(it.commits as Record<string, number>);
-export const commitsIn = (project: string) => commits.find(([repo]) => (names[repo] ?? repo) === project)?.[1] ?? 0;
+// How each repo is called on the site, and where it leads.
+type Place = { name: string } & ({ href: string; story?: undefined } | { story: "tools" | "snitchy" | "simroll" | "wtfsiw"; href?: undefined });
+type Top = Place & { commits: number };
+const repos: Record<string, Place> = {
+  dotfiles: { name: "dotfiles", href: "https://github.com/asamgx/dotfiles" },
+  storix: { name: "Storix", story: "tools" },
+  snitchy: { name: "Snitchy", story: "snitchy" },
+  simroll: { name: "Simroll", story: "simroll" },
+  brewsync: { name: "BrewSync", story: "tools" },
+  "wtfsiw-cli": { name: "wtfsiw", story: "wtfsiw" },
+};
+const ranked: Top[] = Object.entries(it.commits as Record<string, number>).map(([repo, commits]) => ({ ...(repos[repo] ?? { name: repo, href: `https://github.com/asamgx/${repo}` }), commits }));
+export const top = ranked.slice(0, 5);
+export const commitsIn = (project: string) => ranked.find((p) => p.name === project)?.commits ?? 0;
+export const rankOf = (project: string) => ranked.findIndex((p) => p.name === project) + 1;

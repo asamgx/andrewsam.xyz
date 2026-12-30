@@ -21,5 +21,5 @@ const all: Place[] = [
 ];
 
 // What is switched off in the settings.
-const hidden = [!settings.unwrapped && "Unwrapped", !settings.repaint && "Repaint"];
+const hidden = [settings.unwrapped === "off" && "Unwrapped", !settings.repaint && "Repaint"];
 export const places = all.filter((p) => !hidden.includes(p.name));

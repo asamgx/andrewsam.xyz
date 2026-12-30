@@ -1,0 +1,9 @@
+:root[data-look="glow"] .unwrapped {
+  color-scheme: dark;
+  --page: var(--night); --ink: var(--moon); --soft: #b9b6c0; --sheet: color-mix(in srgb, var(--night) 93%, var(--moon)); --inset: var(--sheet);
+  --plain: transparent; --hero: transparent; --pulse: transparent; --watch: transparent; --disk: transparent; --snitchy: transparent;
+  --name: var(--moon); --text: var(--moon); --art: var(--moon); --on-pulse: var(--moon); --on-watch: var(--moon); --on-disk: var(--moon); --on-snitchy: var(--moon);
+  --block: var(--moon); --on-block: var(--night); --pick: var(--g3); --on-pick: var(--night); --mark: var(--g3);
+}
+:root[data-look="glow"] .unwrapped :is(p, nav, header, li > span) { text-shadow: 0 0 5px var(--night), 0 0 14px var(--night), 0 0 26px var(--night); }
+:root[data-look="glow"] .unwrapped dialog p { text-shadow: none; }
