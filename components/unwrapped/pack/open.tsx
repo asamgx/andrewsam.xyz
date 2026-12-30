@@ -28,6 +28,8 @@ const HIGH = PACK / FIT, REST = HIGH * 0.035;
 /** Where every card belongs in a view, for a screen of this size. Distances are in pack widths. */
 function arrange(stage: StageHandle, view: View, box: HTMLElement, wanted: () => boolean) {
   if (view.name === "sealed") return;
+  // foilpack lets clicks through the back of a card. Here the back turns it over again.
+  for (const card of stage.cards) card.overlay.style.backfaceVisibility = "visible";
   const high = HIGH, across = (high * box.clientWidth) / box.clientHeight, cards = stage.cards, n = cards.length;
   const big = Math.min((high * 0.8) / TALL, (across * 0.88) / CARD), y = REST, up = byFinger();
   const middle = { x: 0, y, z: 0, rotX: 0, rotZ: 0, scale: big, inPack: 0 };
