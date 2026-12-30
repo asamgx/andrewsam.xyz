@@ -26,8 +26,8 @@ ${me.intro}
 ## Pages
 
 - [Home](${me.url}): projects, work and activity
-- [Resume](${me.url}/resume): work experience, education and skills${settings.unwrapped === "off" ? "" : `
-- [Unwrapped](${me.url}/unwrapped): a year of coding, as a story`}
+- [Resume](${me.url}/resume): work experience, education and skills${!settings.unwrapped ? "" : `
+- [Unwrapped](${me.url}/unwrapped): a year of coding, as a pack of cards`}
 
 ## Projects
 

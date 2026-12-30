@@ -8,7 +8,6 @@ import { settings } from "@/content/settings";
 import "./globals.css";
 import "./palettes.css";
 import "./outside.css";
-import "@/components/unwrapped/glow.css";
 
 // Only blog posts use these two, so other pages do not load them.
 const geistSans = Geist({
@@ -39,7 +38,6 @@ const start = `(() => {
   const device = matchMedia("(prefers-color-scheme: dark)");
   const mode = () => { root.mode = localStorage.getItem("mode") || ${JSON.stringify(settings.mode === "system" ? null : settings.mode)} || (device.matches ? "dark" : "light"); };
   root.palette = sessionStorage.getItem("palette") || ${JSON.stringify(settings.palette)};
-  root.look = ${JSON.stringify(settings.look)};
   mode();
   device.addEventListener("change", mode);
 })()`;

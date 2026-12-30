@@ -4,8 +4,8 @@ import { rise, stack, Stage, StageCard, type StageHandle } from "@asamgx/foilpac
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { settings } from "@/content/settings";
 import { useClose } from "../door";
-import { PhotoCard } from "../deck/photo";
-import { shot } from "../deck/shots";
+import { PhotoCard } from "./photo";
+import { shot } from "./shots";
 import { byFinger, useSwipe } from "../swipe";
 import { looks, packDesign, themeOf, type Look } from "./look";
 import s from "./pack.module.css";
@@ -157,7 +157,7 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
   // Under a swiping finger, leaning cards catch the light and flash.
   const finger = byFinger();
 
-  if (plain) return <main className={`${s.plain} ${className}`}><button className={s.close} onClick={close}>Close</button>{shot.map((card) => <div key={card.id}><PhotoCard card={card} layout="full" /></div>)}</main>;
+  if (plain) return <main className={`${s.plain} ${className}`}><button className={s.close} onClick={close}>Close</button>{shot.map((card) => <div key={card.id}><PhotoCard card={card} /></div>)}</main>;
   return (
     <main ref={box} {...swipe} data-view={view.name} data-away={away} className={`${s.table} ${className}`} style={{ "--table": current ? `color-mix(in oklab, ${current.table ?? current.back} 38%, ${look === "night" ? "#17151c" : "#fff"})` : page, "--on": ink } as React.CSSProperties}
       onClick={(e) => view.name === "all" && view.held !== null && !(e.target as HTMLElement).closest("button") && show({ name: "all", held: null, turned: false })}>

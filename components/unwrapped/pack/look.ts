@@ -1,7 +1,7 @@
 import type { FrameDraw, Theme } from "@asamgx/foilpack";
 import { flagship, defineTheme } from "@asamgx/foilpack";
 import { mark } from "@/lib/logo";
-import { shot, type Shot } from "../deck/shots";
+import { shot, type Shot } from "./shots";
 
 /**
  * The pack comes in a few looks. `page` is the color of the table it lies on, `chip` its color on the button.
@@ -64,7 +64,7 @@ const face = (wide: string, sans: string): FrameDraw => (ctx, f) => {
   lines(ctx, card.text, 87 * u).forEach((line, i) => ctx.fillText(line, 6.4 * u, (119.4 + i * 6.3) * u));
   pyramid(ctx, 6.4 * u, 129.4 * u, 5 * u, card.ink);
   ctx.font = `500 ${3.7 * u}px ${sans}`;
-  const [name, value] = card.facts[0];
+  const [name, value] = card.fact;
   ctx.fillText(`${name} `, 13.8 * u, 133.3 * u);
   const past = ctx.measureText(`${name} `).width;
   ctx.font = `700 ${3.7 * u}px ${sans}`;
@@ -100,7 +100,7 @@ export function themeOf(look: Look, wide: string, sans: string): Theme {
   });
 }
 export const packDesign = (year: number, count: number) => ({
-  title: "Andrew,\nunwrapped", edition: `${year}`, smallPrint: `${count} cards inside`, logo, stamp: "mark" as const, lot: false as const,
+  title: "Andrew,\nunwrapped", edition: `${year}`, smallPrint: `${count} cards inside`, logo, stamp: "mark" as const, lot: false as const, creases: { pleats: 0 },
   layout: {
     mark: { x: 0.5, y: 0.36, size: 0.62 }, title: { x: 0.08, y: 0.69, size: 0.158, align: "left" as const },
     smallPrint: { x: 0.08, y: 0.885, size: 0.036 }, edition: { x: 0.92, y: 0.885, size: 0.036, align: "right" as const },

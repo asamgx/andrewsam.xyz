@@ -15,12 +15,8 @@ const looks = [
 ] as const;
 
 /** One photo cut into six film looks. Point at a slice to open it. */
-export function Looks({ className = "", onLook }: { className?: string; onLook?: (name: string) => void }) {
+export function Looks({ className = "" }: { className?: string }) {
   const [open, setOpen] = useState<number | null>(null);
-  const show = (i: number) => {
-    setOpen(i);
-    onLook?.(looks[i][1]);
-  };
   return (
     <div className={`${s.looks} ${className}`} onPointerLeave={() => setOpen(null)}>
       {looks.map(([file, name], i) => (
@@ -28,9 +24,9 @@ export function Looks({ className = "", onLook }: { className?: string; onLook?:
           key={file}
           style={{ "--i": i } as React.CSSProperties}
           data-open={open === i}
-          onPointerEnter={() => show(i)}
-          onClick={() => show(i)}
-          onFocus={() => show(i)}
+          onPointerEnter={() => setOpen(i)}
+          onClick={() => setOpen(i)}
+          onFocus={() => setOpen(i)}
           aria-label={`Show ${name}`}
         >
           <Image src={`/images/day-${file}.jpg`} alt="" fill sizes="100vw" unoptimized loading="eager" />

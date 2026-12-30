@@ -1,4 +1,6 @@
-import { deck, type CardId } from "./deck";
+import { cards } from "@/content/unwrapped";
+
+type CardId = keyof typeof cards;
 
 // Shot in Blender, one object per card: notes/cards-3d. `back` is the color of its backdrop, `ink` what is readable on it, `table` the page around it if not the backdrop.
 const shots: Record<CardId, { back: string; ink: string; alt: string; table?: string }> = {
@@ -16,6 +18,6 @@ const shots: Record<CardId, { back: string; ink: string; alt: string; table?: st
   hi: { back: "#a9dcf2", ink: "#3a0c08", alt: "A red telephone, off the hook" },
 };
 
-/** Every card with its photo, in the order they come out of the pack. */
-export const shot = deck.map((card, i) => ({ ...card, ...shots[card.id], number: `${i + 1} of ${deck.length}`, photo: `/images/cards/${card.id}.webp`, foil: `/images/cards/${card.id}-foil.webp` }));
+/** Every card with its photo and its words from content/unwrapped.ts, in the order they come out of the pack. */
+export const shot = (Object.keys(cards) as CardId[]).map((id, i, all) => ({ id, ...cards[id], ...shots[id], number: `${i + 1} of ${all.length}`, photo: `/images/cards/${id}.webp`, foil: `/images/cards/${id}-foil.webp` }));
 export type Shot = (typeof shot)[number];
