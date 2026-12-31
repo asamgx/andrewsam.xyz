@@ -13,7 +13,7 @@ export const generateStaticParams = () => {
   return ids.length ? ids : [{ id: "none" }];
 };
 
-const tones = { yellow: ["hero", "name"], coral: ["pulse", "on-pulse"], pink: ["watch", "on-watch"], green: ["disk", "on-disk"], white: ["sheet", "ink"] } as const;
+const tones = { yellow: ["hero", "name"], coral: ["pulse", "on-pulse"], pink: ["watch", "on-watch"], green: ["disk", "on-disk"], white: ["sheet", "ink"], mint: ["mint", "on-mint"] } as const;
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

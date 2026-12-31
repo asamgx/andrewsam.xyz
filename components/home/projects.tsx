@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { projects } from "@/content/projects";
 import type { Project } from "@/content/types";
 import { linkOf } from "@/lib/projects";
+import { Foil } from "@/components/site/foil/foil";
 import { Looks } from "@/components/site/looks";
 import { Pigeon } from "@/components/site/pigeon";
 import { Watch } from "@/components/site/watch";
@@ -61,6 +62,8 @@ function Panel({ project: p }: { project: Project }) {
       );
     case "pigeon":
       return <article className={`${s.snitchy} ${tone}`}>{title}<Pigeon className={s.pigeon} line={s.line} /></article>;
+    case "pack":
+      return <article className={`${s.foilpack} ${tone}`}>{title}<Foil /></article>;
     case "films":
       return <article className={`${s.wtfsiw} ${tone}`}><Link href={linkOf(p)}><p>{p.line}</p></Link><Watch /></article>;
     case "disk":

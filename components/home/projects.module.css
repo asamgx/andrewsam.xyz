@@ -15,6 +15,10 @@
 .simroll > a { position: absolute; left: 2.4vw; bottom: 2.6vw; color: #fff; text-shadow: 0 2px 22px #0007; z-index: 1; }
 @media (hover: hover) { .simroll button { cursor: pointer; } }
 .simroll [class*="looks"] span { top: 14px; bottom: auto; }
+.foilpack { width: min(86vw, 1360px); }
+.foilpack > a { position: relative; z-index: 1; display: block; width: max-content; max-width: 100%; }
+.track .foilpack > a > p { max-width: 19em; margin-top: 22px; }
+.foilpack > div { left: 46%; }
 .snitchy { width: min(70vw, 1100px); }
 .plain { width: min(58vw, 900px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .plain img { width: 100%; height: auto; min-height: 0; object-fit: contain; object-position: 0 100%; border-radius: 8px; }
@@ -52,6 +56,8 @@
   .track { width: 100%; flex-direction: column; gap: 8px; padding: 0 10px; will-change: auto; }
   .track article { width: 100% !important; height: 440px; padding: 20px; }
   .track .simroll { padding: 0; }
+  .track .foilpack { height: 600px; }
+  .foilpack > div { left: 0; top: 150px; }
   .simroll > a { left: 20px; bottom: 20px; }
   .track h3 { font-size: 16.6vw; }
   .line { font-size: 23px; margin-top: 12px; }

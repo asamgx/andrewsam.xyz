@@ -276,6 +276,11 @@ html, body { background: var(--page); }
 .tone-coral { background: var(--pulse); color: var(--on-pulse); }
 .tone-pink { background: var(--watch); color: var(--on-watch); }
 .tone-green { background: var(--disk); color: var(--on-disk); }
+/* foilpack's panel takes the color of the pack that is picked. */
+:root { --mint: #8fdcc0; --on-mint: #16141f; --ice: #b9c4ff; --on-ice: #16141f; }
+:root[data-mode="dark"] { --mint: #0f4d3d; --on-mint: #c4f5e1; --ice: #2b3274; --on-ice: #d9deff; }
+.tone-mint { background: var(--mint); color: var(--on-mint); transition: background-color .5s, color .5s; }
+.tone-mint:has([data-pack="machines"]) { background: var(--ice); color: var(--on-ice); }
 .tone-white { background: var(--sheet); color: var(--ink); }
 :root { --bird: #c9aaf8; }
 .tone-night { background: var(--pigeon, #1b1b2e); color: #c9aaf8; }

@@ -13,6 +13,15 @@ export const projects: Project[] = [
     toy: "looks",
   },
   {
+    id: "foilpack",
+    name: "foilpack",
+    line: "Foil card packs for the web that rip open like the real thing. Gum not included.",
+    site: "https://foilpack.andrewsam.xyz",
+    code: "https://github.com/asamgx/foilpack",
+    color: "mint",
+    toy: "pack",
+  },
+  {
     id: "snitchy",
     name: "Snitchy",
     line: "Your apps talk. Snitchy tells.",

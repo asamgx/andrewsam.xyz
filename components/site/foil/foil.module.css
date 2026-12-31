@@ -1,0 +1,12 @@
+@font-face { font-family: "Libre Caslon Condensed"; src: url("/fonts/libre-caslon-condensed-latin.woff2") format("woff2"); font-weight: 400 700; font-display: block; }
+@font-face { font-family: "Martian Mono"; src: url("/fonts/martian-mono-latin.woff2") format("woff2"); font-weight: 100 800; font-display: block; }
+.foil, .box { position: absolute; inset: 0; }
+.box { transition: opacity .25s; animation: in .5s; } .box[data-away="true"] { opacity: 0; }
+@keyframes in { from { opacity: 0; } }
+.stage { width: 100%; height: 100%; aspect-ratio: auto !important; }
+.bar { position: absolute; right: 2.4vw; bottom: 2.4vw; display: flex; gap: 6px; }
+.bar button { min-height: 44px; padding: 0 16px; border-radius: 6px; font-size: 16px; font-weight: 700; cursor: pointer; background: color-mix(in srgb, currentColor 14%, transparent); }
+.bar button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+.bar button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.plain { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 2.4vw; } .plain img { height: 60%; border-radius: 10px; }
+@media (max-width: 760px) { .bar { right: 14px; bottom: 14px; } }

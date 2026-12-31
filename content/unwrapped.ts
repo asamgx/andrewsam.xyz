@@ -48,6 +48,9 @@ export const say = {
 // Under the title in link previews and search results, when the card pack is on. The stories use say.start.line.
 export const intro = "One year of an engineer in Cairo, in twelve cards. Tear the pack open.";
 
+// The small link once all the cards are out.
+export const credit = { text: "Made with foilpack", href: "https://foilpack.andrewsam.xyz" };
+
 // TODO: Claude wrote these. Make them sound like you, and check the jokes are true enough.
 // The words on the cards, in the order they come out. `fact` is the small line at the bottom.
 export const cards = {

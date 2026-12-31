@@ -38,9 +38,9 @@ export type Project = {
   /** Source code, if it is public. */
   code?: string;
   /** Panel color. The exact shades follow the palette in content/settings.ts. */
-  color: "yellow" | "coral" | "pink" | "green" | "white" | "night";
+  color: "yellow" | "coral" | "pink" | "green" | "white" | "night" | "mint";
   /** The small interactive thing in its panel. Only for projects that have one. */
-  toy?: "looks" | "pigeon" | "films" | "disk" | "sync";
+  toy?: "looks" | "pigeon" | "films" | "disk" | "sync" | "pack";
   /** A picture from /public. Shown in the panel if there is no toy, and at the top of the project page. */
   image?: Picture;
   /** Add this to give the project its own page. */

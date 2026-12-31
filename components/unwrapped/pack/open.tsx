@@ -3,6 +3,7 @@
 import { rise, stack, Stage, StageCard, type StageHandle } from "@asamgx/foilpack";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { settings } from "@/content/settings";
+import { credit } from "@/content/unwrapped";
 import { useClose } from "../door";
 import { PhotoCard } from "./photo";
 import { shot } from "./shots";
@@ -185,7 +186,7 @@ export function OpenPack({ year, className, wide, sans }: { year: number; classN
       <nav className={s.bar}>
         {view.name === "sealed" && (Object.keys(looks) as Look[]).map((x) => <button key={x} aria-pressed={x === look} onClick={() => setLook(x)}><i style={{ background: looks[x].chip }} /><span>{looks[x].name}</span></button>)}
         {view.name === "stack" && <button ref={next} data-main onClick={() => step(1)}>{view.at + 1 < shot.length ? <><span className={s.mouse}>Next card</span><span className={s.finger}>Swipe up</span></> : "See them all"}</button>}
-        {view.name === "all" && (view.held === null ? <button onClick={again}>Open another pack</button> : <button onClick={() => show({ name: "all", held: null, turned: false })}>Put it back</button>)}
+        {view.name === "all" && (view.held === null ? <><button onClick={again}>Open another pack</button><a href={credit.href}>{credit.text}</a></> : <button onClick={() => show({ name: "all", held: null, turned: false })}>Put it back</button>)}
       </nav>
     </main>
   );
